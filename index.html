@@ -10,99 +10,323 @@
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ThreadGrab - Redirecting...</title>
-
-  <script>
-    (function() {
-      var COOKIE = 'tg_lang';
-      var STORE_KEY = 'threadgrab_lang';
-      var API_URL = 'https://ipapi.co/json/';
-
-      // Language path map
-      var LANG_MAP = { id: '/id/', pt: '/pt/', en: '/en/' };
-
-      // Country code → language
-      var COUNTRY_MAP = {
-        // Indonesian
-        ID: 'id',
-        // Portuguese
-        PT: 'pt', BR: 'pt', AO: 'pt', MZ: 'pt', CV: 'pt', GW: 'pt', ST: 'pt', TL: 'pt',
-      };
-
-      function getLang() {
-        // 1. Stored preference (localStorage)
-        var stored = localStorage.getItem(STORE_KEY);
-        if (stored && ['en','id','pt'].includes(stored)) return stored;
-
-        // 2. IP-based country (fetch async, redirect once resolved)
-        fetch(API_URL)
-          .then(function(r) { return r.json(); })
-          .then(function(data) {
-            var country = data && data.country_code;
-            var lang = (country && COUNTRY_MAP[country]) || 'en';
-            localStorage.setItem(STORE_KEY, lang);
-            var path = LANG_MAP[lang] || '/en/';
-            window.location.replace(path);
-          })
-          .catch(function() {
-            // Fallback to English on error
-            window.location.replace('/en/');
-          });
-
-        return null; // no sync redirect
-      }
-
-      // Check stored preference first — if set, redirect immediately (no delay)
-      var stored = localStorage.getItem(STORE_KEY);
-      if (stored && ['en','id','pt'].includes(stored)) {
-        window.location.replace(LANG_MAP[stored] || '/en/');
-        return;
-      }
-
-      // No stored pref — use IP detection
-      getLang();
-    })();
-  </script>
-
+  <title>ThreadGrab — Free Threads Video Downloader, No Watermark</title>
+  <meta name="description" content="Threads Grab: free Threads video downloader. No install, no watermark, works on any device. Save public posts, reels, and profile media in one click.">
+  <meta name="keywords" content="threads video downloader, threads download, save threads video, threads reel download, threads photo downloader">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="ThreadGrab">
+  <link rel="canonical" href="https://threadgrab.com/en/">
+  <link rel="alternate" hreflang="en" href="https://threadgrab.com/en/">
+  <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/">
+  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/en/">
+  <meta property="og:title" content="ThreadGrab - Free Threads Video Downloader">
+  <meta property="og:description" content="Threads Grab: free Threads video downloader. No install, no watermark, works on any device. Save public posts, reels, and profile media in one click.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://threadgrab.com/en/">
+  <meta property="og:site_name" content="ThreadGrab">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ThreadGrab - Free Threads Video Downloader">
+  <meta name="twitter:description" content="Download Threads videos and photos for free. No install, no watermark.">
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #0f0f0f;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      margin: 0;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .logo { font-size: 1.5rem; font-weight: 700; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
+    header { padding: 20px 24px; display: flex; align-items: center; gap: 10px; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; }
     .logo span { color: #20d5ec; }
-    p { color: #666; font-size: 0.9rem; margin: 0; }
-    .langs { display: flex; gap: 10px; }
-    .langs a {
-      color: #20d5ec;
-      text-decoration: none;
-      font-size: 0.82rem;
-      padding: 5px 14px;
-      border: 1px solid #2a2a2a;
-      border-radius: 6px;
-      transition: background 0.2s;
-    }
-    .langs a:hover { background: #1a1a1a; }
+    .lang-bar { margin-left: auto; display: flex; gap: 6px; }
+    .lang-bar a { color: #888; text-decoration: none; font-size: 0.85rem; padding: 4px 8px; border-radius: 4px; transition: all 0.2s; }
+    .lang-bar a:hover, .lang-bar a.active { color: #fff; background: #222; }
+    .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+    @media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
+    main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; text-align: center; }
+    h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); margin-bottom: 10px; line-height: 1.2; }
+    h1 span { color: #20d5ec; }
+    .subtitle { color: #888; font-size: 1.05rem; margin-bottom: 40px; max-width: 500px; }
+    .search-box { width: 100%; max-width: 580px; position: relative; margin-bottom: 16px; }
+    .search-box input { width: 100%; padding: 16px 20px; padding-right: 120px; font-size: 1rem; border-radius: 12px; border: 2px solid #222; background: #1a1a1a; color: #fff; outline: none; transition: border-color 0.2s; }
+    .search-box input:focus { border-color: #20d5ec; }
+    .search-box input::placeholder { color: #555; }
+    .search-box button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); padding: 10px 22px; background: #20d5ec; color: #000; font-weight: 600; font-size: 0.95rem; border: none; border-radius: 8px; cursor: pointer; transition: background 0.2s; }
+    .search-box button:hover { background: #1bc4d4; }
+    .search-box button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .hint { color: #555; font-size: 0.8rem; margin-bottom: 30px; }
+    .result-area { width: 100%; max-width: 580px; text-align: left; }
+    .result-card { background: #1a1a1a; border-radius: 12px; padding: 20px; margin-bottom: 12px; display: none; }
+    .result-card.show { display: block; }
+    .result-card .username { color: #20d5ec; font-weight: 600; margin-bottom: 8px; }
+    .result-card .bio { color: #aaa; font-size: 0.9rem; margin-bottom: 16px; }
+    .result-card .stats { display: flex; gap: 20px; margin-bottom: 16px; }
+    .result-card .stat { text-align: center; }
+    .result-card .stat .num { font-size: 1.2rem; font-weight: 700; }
+    .result-card .stat .label { color: #666; font-size: 0.75rem; }
+    .result-card video, .result-card img { width: 100%; border-radius: 8px; margin-bottom: 12px; max-height: 400px; object-fit: contain; background: #000; }
+    .download-btn { display: inline-block; width: 100%; padding: 12px; background: #20d5ec; color: #000; text-align: center; text-decoration: none; font-weight: 600; border-radius: 8px; margin-top: 8px; transition: background 0.2s; }
+    .download-btn:hover { background: #1bc4d4; }
+    .error-msg { color: #ff5757; font-size: 0.9rem; margin-top: 10px; display: none; }
+    .error-msg.show { display: block; }
+    .loader { border: 3px solid #222; border-top-color: #20d5ec; border-radius: 50%; width: 28px; height: 28px; animation: spin 0.8s linear infinite; margin: 30px auto; display: none; }
+    .loader.show { display: block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .content-section { max-width: 720px; width: 100%; margin: 60px auto 0; padding: 0 20px; text-align: left; }
+    .content-section h2 { color: #20d5ec; font-size: 1.5rem; margin-bottom: 16px; margin-top: 40px; }
+    .content-section h3 { color: #fff; font-size: 1.1rem; margin: 16px 0 8px; }
+    .content-section p, .content-section li { color: #ccc; line-height: 1.7; margin-bottom: 12px; font-size: 0.95rem; }
+    .content-section ul { padding-left: 24px; }
+    .faq-item { background: #1a1a1a; border-radius: 8px; padding: 16px 20px; margin-bottom: 12px; }
+    .faq-item strong { color: #20d5ec; display: block; margin-bottom: 6px; }
+    .legal-note { background: #1a1a1a; border-left: 3px solid #ff5757; padding: 16px 20px; border-radius: 4px; margin: 20px 0; font-size: 0.9rem; }
+    .legal-note strong { color: #ff5757; }
+    footer { text-align: center; padding: 40px 24px 24px; color: #444; font-size: 0.8rem; }
+    footer a { color: #666; text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: #20d5ec; }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "ThreadGrab",
+        "url": "https://threadgrab.com/"
+      },
+      {
+        "@type": "Organization",
+        "name": "ThreadGrab",
+        "url": "https://threadgrab.com/"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "ThreadGrab",
+        "description": "Free online tool to download Threads (Meta) videos and photos. No install, no watermark.",
+        "url": "https://threadgrab.com/en/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is ThreadGrab free to use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, ThreadGrab is completely free. There are no hidden fees, no premium tier, and no watermarks on downloaded videos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to install anything?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No installation required. ThreadGrab works directly in your browser on any device — desktop, tablet, or mobile. Just paste a Threads URL and download."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I download private Threads posts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. ThreadGrab only works with public Threads posts. If a post is set to a limited audience or the account is private, we cannot access the content."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What formats can I download?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Videos are saved in MP4 format (the original format used by Threads), and photos are saved in JPG or PNG depending on what was uploaded. Files keep their original quality."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is downloading Threads videos legal?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Downloading public content for personal use (saving something to watch later) is generally fine. However, you must respect copyright: do not re-upload someone else's content as your own, do not use it commercially without permission, and always credit the original creator if you share it. See our Terms below for details."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <div class="logo">Thread<span>Grab</span></div>
-  <p>Detecting your location...</p>
-  <div class="langs">
-    <a href="/en/">English</a>
-    <a href="/id/">Bahasa Indonesia</a>
-    <a href="/pt/">Português</a>
-  </div>
-  <p style="margin-top: 24px; font-size: 0.78rem; color: #555;">
-    <a href="https://about.me/jasonxmai" rel="me noopener" target="_blank" style="color:#20d5ec;text-decoration:none;">About the Author</a>
-  </p>
+  <header>
+    <div class="logo">Thread<span>Grab</span></div>
+    <div class="lang-bar">
+      <a href="/en/" class="active">EN</a>
+      <a href="/id/">ID</a>
+      <a href="/pt/">PT</a>
+    </div>
+  </header>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="/en/" class="active">Home</a>
+    <a href="/en/blog/">Blog</a>
+    <a href="/en/about/">About</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/#faq">FAQ</a>
+  </nav>
+
+  <main>
+    <h1>Download <span>Threads</span> Videos Instantly</h1>
+    <p class="subtitle">Paste any Threads URL below — we'll fetch the video or profile info for free, no install needed.</p>
+
+    <div class="search-box">
+      <input type="text" id="urlInput" placeholder="Paste Threads URL or @username..." autocomplete="off">
+      <button id="goBtn" onclick="handle()">Download</button>
+    </div>
+    <p class="hint">Supports public posts &amp; profiles · threads.net/@username or threads.net/p/xxx</p>
+
+    <div class="loader" id="loader"></div>
+    <p class="error-msg" id="errorMsg"></p>
+
+    <div class="result-area">
+      <div class="result-card" id="resultCard"></div>
+    </div>
+  </main>
+
+  <section class="content-section">
+    <h2>How to Download Threads Videos</h2>
+    <p>ThreadGrab makes it easy to save public Threads content to your device. Here's how:</p>
+    <ol style="padding-left: 24px; color: #ccc; line-height: 1.7;">
+      <li>Open Threads (threads.net) on your phone or computer and find the video you want to save.</li>
+      <li>Tap the share icon below the post, then choose "Copy link".</li>
+      <li>Paste the link into the box above and click "Download".</li>
+      <li>Within seconds, the video or photo will appear with a download button. Click it to save the file to your device.</li>
+    </ol>
+    <p>Works on any device with a modern browser — iPhone, Android, Windows, Mac, Linux, no app installation needed.</p>
+
+    <h2>Features</h2>
+    <ul>
+      <li><strong>Free forever</strong> — no hidden fees, no premium plans, no sign-up</li>
+      <li><strong>No watermarks</strong> — the file you download is the original, unmodified content</li>
+      <li><strong>No install</strong> — works directly in your browser</li>
+      <li><strong>HD quality</strong> — videos keep their original resolution, up to 1080p</li>
+      <li><strong>Photos supported</strong> — single images, carousels, and multi-photo posts</li>
+      <li><strong>Profile previews</strong> — paste @username to see follower count, bio, and avatar</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <strong>Is ThreadGrab free to use?</strong>
+      Yes, ThreadGrab is completely free. There are no hidden fees, no premium tier, and no watermarks on downloaded videos.
+    </div>
+    <div class="faq-item">
+      <strong>Do I need to install anything?</strong>
+      No installation required. ThreadGrab works directly in your browser on any device — desktop, tablet, or mobile.
+    </div>
+    <div class="faq-item">
+      <strong>Can I download private Threads posts?</strong>
+      No. ThreadGrab only works with public Threads posts. Private accounts and limited-audience posts cannot be accessed.
+    </div>
+    <div class="faq-item">
+      <strong>What formats are downloaded?</strong>
+      Videos are saved in MP4 (the original format), photos in JPG or PNG. Files keep their original quality.
+    </div>
+    <div class="faq-item">
+      <strong>Does it work on iPhone and Android?</strong>
+      Yes. ThreadGrab works in any mobile browser (Safari, Chrome, Firefox). For best results on iOS, use Safari and choose "Save to Files" when prompted.
+    </div>
+    <div class="faq-item">
+      <strong>Is downloading Threads videos legal?</strong>
+      Downloading public content for personal, non-commercial use (saving something to watch later) is generally acceptable. You may not re-upload, redistribute commercially, or claim others' content as your own. Always credit the original creator. See our Terms for the full policy.
+    </div>
+
+    <h2>Privacy & Data</h2>
+    <p>ThreadGrab is designed to minimize data collection. We do not require an account, do not store your downloads, and do not track which specific videos you save. Our servers only process the public URL you submit to fetch the corresponding media file, then immediately discard both the URL and the result. We do not log download history tied to any user identifier. Standard server logs (IP address, request timestamp) are retained for 7 days for abuse prevention and then deleted.</p>
+    <p>For full details, see our <a href="/en/privacy/" style="color:#20d5ec;">Privacy Policy</a>.</p>
+
+    <h2>Legal & Terms</h2>
+    <div class="legal-note">
+      <strong>⚠️ Copyright notice:</strong> Threads content is owned by its creators. ThreadGrab is a technical tool that fetches publicly accessible media files. You are responsible for how you use the downloaded content. By using this service, you agree:
+    </div>
+    <ul>
+      <li>You will only download content you have the right to download (your own posts, public posts where you have permission, or content explicitly licensed for reuse).</li>
+      <li>You will not re-upload, redistribute, or commercially exploit downloaded content without the creator's permission.</li>
+      <li>You will not use ThreadGrab to infringe copyright, harass, or violate any applicable law.</li>
+      <li>ThreadGrab is not affiliated with Meta, Threads, or Instagram. "Threads" is a trademark of Meta Platforms, Inc.</li>
+    </ul>
+  </section>
+
+  <footer>
+    © 2026 ThreadGrab · <a href="/en/">Home</a> · <a href="/en/blog/">Blog</a> · <a href="/en/about/">About</a> · <a href="/en/privacy/">Privacy</a> · <a href="/en/#faq">FAQ</a>
+    <br>Not affiliated with Meta or Threads.
+  </footer>
+
+  <script>
+    // Original tool logic
+    // Pages Function（统一 GitHub → Pages 部署）
+    const API_PATH = '/api/profile/';
+    const COOKIE = 'tg_lang';
+    const STORE_KEY = 'threadgrab_lang';
+
+    function showLoader(show) { document.getElementById('loader').classList.toggle('show', show); }
+
+    async function handle() {
+      const input = document.getElementById('urlInput').value.trim();
+      const card = document.getElementById('resultCard');
+      card.classList.remove('show');
+      if (!input) { showErr('Please paste a Threads URL or @username.'); return; }
+      showLoader(true); showErr(false);
+      try {
+        const username = parseUsername(input);
+        if (username) { await fetchProfile(username); }
+        else { showErr('Please paste a valid Threads URL (e.g. threads.net/@user/post/xxx) or @username.'); }
+      } catch (e) {
+        showErr('Failed to fetch. Make sure the post or profile is public and the URL is correct.');
+      } finally { showLoader(false); }
+    }
+
+    function parseUsername(input) {
+      input = input.replace(/^https?:\/\/(www\.)?threads\.(net|com)\//, '').replace(/^@/, '').trim();
+      const m = input.match(/^@?([a-zA-Z0-9._]{1,30})/);
+      return m ? m[1] : null;
+    }
+
+    async function fetchProfile(username) {
+      const card = document.getElementById('resultCard');
+      const resp = await fetch(API_PATH + encodeURIComponent(username));
+      if (!resp.ok) throw new Error('not found');
+      const data = await resp.json();
+      const user = data.user || data;
+      const verified = user.is_verified ? '✓' : '';
+      const bio = (user.biography || '').slice(0, 200);
+      const followers = (user.follower_count || 0).toLocaleString();
+      const avatar = user.profile_pic_url || '';
+      card.innerHTML = `
+        <div class="username">@${user.username} ${verified}</div>
+        <div class="bio">${bio || 'No bio'}</div>
+        <div class="stats">
+          <div class="stat"><div class="num">${followers}</div><div class="label">Followers</div></div>
+        </div>
+        ${avatar ? `<img src="${avatar}" alt="Avatar">` : ''}
+        <a class="download-btn" href="https://threads.net/@${user.username}" target="_blank">Open on Threads →</a>
+      `;
+      card.classList.add('show');
+    }
+
+    function showErr(msg) {
+      const el = document.getElementById('errorMsg');
+      el.textContent = msg;
+      el.classList.add('show');
+    }
+
+    document.getElementById('urlInput').addEventListener('keydown', e => { if (e.key === 'Enter') handle(); });
+  </script>
 </body>
 </html>
