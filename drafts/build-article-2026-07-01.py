@@ -276,7 +276,7 @@ def build_page(lang, title, desc, keywords, body, h1_base, h1_span, meta, breadc
   <meta name="keywords" content="{keywords}">
   <meta robots="index, follow">
   <meta name="author" content="ThreadGrab">
-  <link rel="canonical" href="https://threadgrab.com/{lang}/blog/{SLUG}.html">
+  <link rel="canonical" href="https://threadgrab.com/{lang}/blog/{SLUG}">
 {hreflangs}
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">

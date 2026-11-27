@@ -4,12 +4,29 @@
 Fixes the 2026-08-16 regression where sitemap dropped ID/PT coverage (130 missing URLs).
 Ground-truth model: one <url> entry per content piece (canonical + hreflang alternates),
 built by clustering each article's self-declared canonical/hreflang variant set.
+
+URL FORM (2026-11-26): the live site serves EXTENSIONLESS paths
+(/en/blog/<slug>, /en/about, /en/privacy) — Cloudflare Pages 308s every
+`*.html` URL to the extensionless one. The sitemap used to emit the
+`*.html` form, so 334 of 337 <loc> entries were redirects and Google saw
+"Page with redirect" / "Discovered - currently not indexed" (site-wide
+impressions collapsed to ~0). Every URL emitted here is now in the
+extensionless form that returns 200 directly.
 """
 import os, re, subprocess, sys
 
 ROOT = '/root/threadgrab-site'
 DOMAIN = 'https://threadgrab.com'
-TODAY = '2026-09-13'
+TODAY = '2026-11-26'
+
+def live_url(url):
+    """Canonical live form: no trailing .html, no trailing slash (except roots)."""
+    u = url.split('#')[0].split('?')[0]
+    if u.endswith('.html'):
+        u = u[:-5]
+    if u.endswith('/') and not re.search(r'/(en|pt|id)/?$', u):
+        u = u.rstrip('/')
+    return u
 
 def git_lastmod(relpath):
     try:
@@ -31,8 +48,8 @@ def xml_escape(s):
 # hreflang (en<->pt<->id trilingual cross-links). A one-way reference (e.g. an EN
 # page whose localized slugs don't exist on disk) is NOT a mutual link, so the
 # EN page and the one-way-referencing ID/PT pages stay in separate clusters.
-REAL_BLOG_RE = re.compile(rf'{DOMAIN}/(en|id|pt)/blog/([^/]+\.html)$')
-page_urls = []            # all real article page urls
+REAL_BLOG_RE = re.compile(rf'{DOMAIN}/(en|id|pt)/blog/([^/]+)\.html$')
+page_urls = []            # all real article page urls (in .html source form)
 mutual_of = {}            # page_url -> set of real page urls it mutually links to
 for lang in ['en', 'id', 'pt']:
     blog_dir = os.path.join(ROOT, lang, 'blog')
@@ -46,7 +63,7 @@ for lang in ['en', 'id', 'pt']:
         decl = {canon_m.group(1) if canon_m else url}
         for hl, href in re.findall(r'<link rel="alternate" hreflang="(en|pt|id)" href="([^"]+)"', c):
             decl.add(href)
-        # real URLs this page declares
+        # real URLs this page declares (source form, with .html)
         real_decl = {v for v in decl if REAL_BLOG_RE.match(v)}
         page_urls.append(url)
         mutual_of[url] = (real_decl - {url})  # candidate mutual partners (minus self)
@@ -104,24 +121,30 @@ def cluster_loc(pages):
 entry_blocks = []
 seen_locs = set()
 
-# Article clusters
+# Article clusters.
+# One <url> entry per LANGUAGE VARIANT (not per group) — every article URL
+# gets its own primary <loc> so all three languages are submitted for
+# indexing, and each entry carries the full hreflang set. (The previous
+# one-entry-per-group form left ID/PT reachable only via hreflang.)
 for root_node, pages in groups.items():
     real_variants = set(pages)
-    loc = cluster_loc(sorted(real_variants))
     ov = ordered_variants(real_variants)
     if not ov:
         continue
-    lastmod = git_lastmod(loc.replace(DOMAIN + '/', ''))
-    lines = ['  <url>', f'    <loc>{xml_escape(loc)}</loc>']
-    for v in ov:
-        lines.append(f'    <xhtml:link rel="alternate" hreflang="{lang_of(v)}" href="{xml_escape(v)}"/>')
-    lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{xml_escape(loc)}"/>')
-    lines.append(f'    <lastmod>{lastmod}</lastmod>')
-    lines.append('    <changefreq>monthly</changefreq>')
-    lines.append('    <priority>0.8</priority>')
-    lines.append('  </url>')
-    entry_blocks.append('\n'.join(lines))
-    seen_locs.add(loc)
+    ov_live = [live_url(v) for v in ov]
+    default_live = live_url(cluster_loc(sorted(real_variants)))
+    for v, v_live in zip(ov, ov_live):
+        lastmod = git_lastmod(v.replace(DOMAIN + '/', ''))
+        lines = ['  <url>', f'    <loc>{xml_escape(v_live)}</loc>']
+        for alt in ov_live:
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="{lang_of(alt)}" href="{xml_escape(alt)}"/>')
+        lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{xml_escape(default_live)}"/>')
+        lines.append(f'    <lastmod>{lastmod}</lastmod>')
+        lines.append(f'    <changefreq>monthly</changefreq>')
+        lines.append(f'    <priority>0.8</priority>')
+        lines.append('  </url>')
+        entry_blocks.append('\n'.join(lines))
+        seen_locs.add(v_live)
 
 # ---- 2. Language roots ----
 for lang in ['en', 'pt', 'id']:
@@ -132,8 +155,8 @@ for lang in ['en', 'pt', 'id']:
         lines.append(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{DOMAIN}/{l}/"/>')
     lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{DOMAIN}/en/"/>')
     lines.append(f'    <lastmod>{TODAY}</lastmod>')
-    lines.append('    <changefreq>weekly</changefreq>')
-    lines.append('    <priority>1.0</priority>')
+    lines.append(f'    <changefreq>weekly</changefreq>')
+    lines.append(f'    <priority>1.0</priority>')
     lines.append('  </url>')
     entry_blocks.append('\n'.join(lines))
     seen_locs.add(loc)
@@ -144,18 +167,18 @@ for lang in ['en', 'pt', 'id']:
         fp = os.path.join(ROOT, lang, f'{page}.html')
         if not os.path.isfile(fp):
             continue
-        loc = f'{DOMAIN}/{lang}/{page}.html'
+        loc = live_url(f'{DOMAIN}/{lang}/{page}.html')
         lastmod = git_lastmod(f'{lang}/{page}.html')
         # hreflang to same-page in other languages if those files exist
         alts = []
         for l2 in ['en', 'pt', 'id']:
             if os.path.isfile(os.path.join(ROOT, l2, f'{page}.html')):
-                alts.append(f'    <xhtml:link rel="alternate" hreflang="{l2}" href="{DOMAIN}/{l2}/{page}.html"/>')
+                alts.append(f'    <xhtml:link rel="alternate" hreflang="{l2}" href="{live_url(f"{DOMAIN}/{l2}/{page}.html")}"/>')
         lines = ['  <url>', f'    <loc>{xml_escape(loc)}</loc>'] + alts
-        lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{DOMAIN}/en/{page}.html"/>')
+        lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{live_url(f"{DOMAIN}/en/{page}.html")}"/>')
         lines.append(f'    <lastmod>{lastmod}</lastmod>')
-        lines.append('    <changefreq>monthly</changefreq>')
-        lines.append('    <priority>0.5</priority>')
+        lines.append(f'    <changefreq>monthly</changefreq>')
+        lines.append(f'    <priority>0.5</priority>')
         lines.append('  </url>')
         entry_blocks.append('\n'.join(lines))
         seen_locs.add(loc)
@@ -177,3 +200,47 @@ print(f"Article groups: {len(groups)}")
 # Verify no duplicate locs
 dupes = len(seen_locs), len(entry_blocks)
 print(f"unique locs / entries: {dupes}")
+
+# ---- 5. SELF-CHECK: every <loc> must be in the live URL form ----
+# This is the check that would have caught the 2026-11-20/22 defect (334 of
+# 337 locs were `*.html`, which the live site 308-redirects). Keep it here so
+# every regeneration fails loudly instead of shipping a broken sitemap.
+emitted = re.findall(r'<loc>([^<]+)</loc>', sitemap)
+bad_form = [u for u in emitted if u.endswith('.html')]
+print(f"SELF-CHECK: {len(emitted)} locs, {len(bad_form)} in .html (must be 0)")
+if bad_form:
+    print("  ERROR: locs still using the redirecting .html form, e.g.:")
+    for u in bad_form[:5]:
+        print("   ", u)
+    sys.exit(1)
+
+# Optional live check: --check-live fetches every loc without following
+# redirects and asserts HTTP 200. Use it before publishing.
+if '--check-live' in sys.argv:
+    import urllib.request, urllib.error
+    from concurrent.futures import ThreadPoolExecutor
+
+    class NoRedir(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k):
+            return None
+    opener = urllib.request.build_opener(NoRedir)
+
+    def probe(u):
+        try:
+            rq = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'})
+            with opener.open(rq, timeout=20) as r:
+                return (u, r.status, '')
+        except urllib.error.HTTPError as e:
+            return (u, e.code, e.headers.get('Location', ''))
+        except Exception as e:
+            return (u, 0, str(e))
+
+    with ThreadPoolExecutor(max_workers=16) as ex:
+        res = list(ex.map(probe, emitted))
+    bad = [x for x in res if x[1] != 200]
+    print(f"LIVE CHECK: {len(res)} locs probed, {len(bad)} non-200")
+    for u, s, loc in bad[:10]:
+        print(f"   {s} {u} -> {loc}")
+    if bad:
+        sys.exit(1)
+print("OK")
