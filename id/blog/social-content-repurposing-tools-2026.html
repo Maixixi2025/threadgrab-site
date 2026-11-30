@@ -101,7 +101,7 @@
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [{"@type": "Question", "name": "Apa itu repurposing konten dan mengapa penting di tahun 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Repurposing konten adalah praktik mengambil satu konten (posting blog, thread X, naskah video) dan mengadaptasinya untuk berbagai platform. Di tahun 2026, dengan rentang perhatian yang menyusut dan platform yang semakin beragam, repurposing memungkinkan Anda mempertahankan kehadiran yang konsisten di X, LinkedIn, Bluesky, newsletter, dan lainnya tanpa membuat konten unik untuk setiap platform dari awal."}}, {"@type": "Question", "name": "Apakah ConvertlyAI lebih baik dari Typefully untuk repurposing?", "acceptedAnswer": {"@type": "Answer", "text": "Tergantung alur kerja Anda. ConvertlyAI mendukung lebih banyak format (10+ vs 4 Typefully) dan lebih baik untuk kreator multi-platform. Typefully unggul untuk penulis native X yang membangun audiens newsletter — pipeline thread-ke-newsletter-nya lebih halus dan menyertakan analitik. Jika Anda posting ke 4+ platform, pilih ConvertlyAI. Jika Anda X-pertama dengan ambisi newsletter, pilih Typefully."}}, {"@type": "Question", "name": "Bisakah saya menggunakan ThreadGrab dengan alat repurposing ini bersama-sama?", "acceptedAnswer": {"@type": "Answer", "text": "Tentu — ThreadGrab dirancang sebagai lapisan input. Ambil thread X dan Articles sebagai Markdown bersih dengan ThreadGrab, lalu tempel atau API-feed Markdown ke ConvertlyAI, Typefully, Buffer, atau Canva untuk repurposing khusus platform. Alur kerja \"ambil lalu repurpose\" ini adalah pipeline konten paling efisien di tahun 2026."}}, {"@type": "Question", "name": "Apa pengaturan repurposing konten paling terjangkau?", "acceptedAnswer": {"@type": "Answer", "text": "Stack paling hemat biaya: ThreadGrab (gratis, 50 ambilan/hari) untuk mengambil konten sumber + ConvertlyAI tingkat gratis (5 repurpose/hari) untuk output multi-format. Ini mencakup kreator solo yang menerbitkan ke 3-4 platform setiap hari dengan biaya nol. Untuk tim, tambahkan Buffer seharga $6/bulan untuk penjadwalan otomatis."}}, {"@type": "Question", "name": "Apakah Magic Write Canva menggantikan alat repurposing khusus?", "acceptedAnswer": {"@type": "Answer", "text": "Untuk konten visual pendek (caption sosial, teks carousel, salinan banner), Magic Write sangat baik. Untuk repurposing panjang (newsletter lengkap, posting blog detail, thread teknis), alat khusus seperti ConvertlyAI atau Typefully menghasilkan lebih baik. Pengaturan ideal menggunakan keduanya: Canva untuk visual, alat khusus untuk teks."}}]
+    "mainEntity": [{"@type": "Question", "name": "Apa itu repurposing konten dan mengapa penting di tahun 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Repurposing konten adalah praktik mengambil satu konten (posting blog, thread X, naskah video) dan mengadaptasinya untuk berbagai platform. Di tahun 2026, dengan rentang perhatian yang menyusut dan platform yang semakin beragam, repurposing memungkinkan Anda mempertahankan kehadiran yang konsisten di X, LinkedIn, Bluesky, newsletter, dan lainnya tanpa membuat konten unik untuk setiap platform dari awal."}}, {"@type": "Question", "name": "Apakah ConvertlyAI lebih baik dari Typefully untuk repurposing?", "acceptedAnswer": {"@type": "Answer", "text": "Tergantung alur kerja Anda. ConvertlyAI mendukung lebih banyak format (10+ vs 4 Typefully) dan lebih baik untuk kreator multi-platform. Typefully unggul untuk penulis native X yang membangun audiens newsletter — pipeline thread-ke-newsletter-nya lebih halus dan menyertakan analitik. Jika Anda posting ke 4+ platform, pilih ConvertlyAI. Jika Anda X-pertama dengan ambisi newsletter, pilih Typefully."}}, {"@type": "Question", "name": "Bisakah saya menggunakan ThreadGrab dengan alat repurposing ini bersama-sama?", "acceptedAnswer": {"@type": "Answer", "text": "Tentu — ThreadGrab dirancang sebagai lapisan input. Ambil thread X dan Articles sebagai Markdown bersih dengan ThreadGrab, lalu tempel atau API-feed Markdown ke ConvertlyAI, Typefully, Buffer, atau Canva untuk repurposing khusus platform. Alur kerja \"ambil lalu repurpose\" ini adalah pipeline konten paling efisien di tahun 2026."}}, {"@type": "Question", "name": "Apa pengaturan repurposing konten paling terjangkau?", "acceptedAnswer": {"@type": "Answer", "text": "Stack paling hemat biaya: ThreadGrab (gratis, 3 unduhan/hari) untuk mengambil konten sumber + ConvertlyAI tingkat gratis (5 repurpose/hari) untuk output multi-format. Ini mencakup kreator solo yang menerbitkan ke 3-4 platform setiap hari dengan biaya nol. Untuk tim, tambahkan Buffer seharga $6/bulan untuk penjadwalan otomatis."}}, {"@type": "Question", "name": "Apakah Magic Write Canva menggantikan alat repurposing khusus?", "acceptedAnswer": {"@type": "Answer", "text": "Untuk konten visual pendek (caption sosial, teks carousel, salinan banner), Magic Write sangat baik. Untuk repurposing panjang (newsletter lengkap, posting blog detail, thread teknis), alat khusus seperti ConvertlyAI atau Typefully menghasilkan lebih baik. Pengaturan ideal menggunakan keduanya: Canva untuk visual, alat khusus untuk teks."}}]
   }
   </script>
 </head>
@@ -227,7 +227,7 @@ curl -X POST "https://threadgrab.com/api/save" \
 # ConvertlyAI, Typefully, Buffer, atau Canva semua menerima input Markdown</code></pre>
     <table>
       <tr><th>Aspek</th><th>Penilaian</th></tr>
-      <tr><td>Biaya</td><td>Gratis (50 ambil/hari)</td></tr>
+      <tr><td>Biaya</td><td>Gratis (3 unduhan/hari)</td></tr>
       <tr><td>Input</td><td>Thread X, X Articles, posting Bluesky</td></tr>
       <tr><td>Output</td><td>Markdown bersih — format input universal untuk alat lain</td></tr>
       <tr><td>Kecepatan</td><td>&lt;5 detik per thread</td></tr>
@@ -242,7 +242,7 @@ curl -X POST "https://threadgrab.com/api/save" \
       <tr><td>Typefully</td><td>Gratis-$29/bln</td><td>X, Newsletter, Blog</td><td>Native X</td><td>Sangat Baik</td><td>Sebagian</td><td>Penulis X</td></tr>
       <tr><td>Buffer</td><td>$6-$12/bln</td><td>X, LI, FB, IG, TT</td><td>Terjadwal</td><td>Baik</td><td>Ya</td><td>Tim penjadwalan</td></tr>
       <tr><td>Canva+MagicWrite</td><td>Gratis-$13/bln</td><td>Visual + Teks</td><td>Visual terbaik</td><td>Baik (pendek)</td><td>Ya</td><td>Kreator visual</td></tr>
-      <tr><td>ThreadGrab</td><td>Gratis (50/hari)</td><td>Markdown (sumber)</td><td>Input cepat</td><td>Sangat Baik</td><td>API</td><td>Pengambil konten</td></tr>
+      <tr><td>ThreadGrab</td><td>Gratis (3/hari)</td><td>Markdown (sumber)</td><td>Input cepat</td><td>Sangat Baik</td><td>API</td><td>Pengambil konten</td></tr>
     </table>
     <h2>Which Tool Should You Choose?</h2>
     <p>Pilih alat yang sesuai dengan jenis konten utama dan volume distribusi Anda:</p>
@@ -269,7 +269,7 @@ curl -X POST "https://threadgrab.com/api/save" \
     </div>
     <div class="faq-item">
       <strong>Apa pengaturan repurposing konten paling terjangkau?</strong>
-      <p>Stack paling hemat biaya: ThreadGrab (gratis, 50 ambilan/hari) untuk mengambil konten sumber + ConvertlyAI tingkat gratis (5 repurpose/hari) untuk output multi-format. Ini mencakup kreator solo yang menerbitkan ke 3-4 platform setiap hari dengan biaya nol. Untuk tim, tambahkan Buffer seharga $6/bulan untuk penjadwalan otomatis.</p>
+      <p>Stack paling hemat biaya: ThreadGrab (gratis, 3 unduhan/hari) untuk mengambil konten sumber + ConvertlyAI tingkat gratis (5 repurpose/hari) untuk output multi-format. Ini mencakup kreator solo yang menerbitkan ke 3-4 platform setiap hari dengan biaya nol. Untuk tim, tambahkan Buffer seharga $6/bulan untuk penjadwalan otomatis.</p>
     </div>
     <div class="faq-item">
       <strong>Apakah Magic Write Canva menggantikan alat repurposing khusus?</strong>
@@ -280,7 +280,7 @@ curl -X POST "https://threadgrab.com/api/save" \
     <p>Di situlah ThreadGrab berperan: ambil thread, artikel, posting — sebagai Markdown bersih — lalu biarkan ConvertlyAI, Typefully, Buffer, atau Canva mengubahnya menjadi 10+ format. Mulai dengan mengambil, akhiri dengan jangkauan.</p>
 
     <div class="cta">
-      <p><strong>Simpan konten sosial sebagai Markdown bersih dengan ThreadGrab — gratis hingga 50 ambilan per hari. Tanpa pendaftaran.</strong></p>
+      <p><strong>Simpan konten sosial sebagai Markdown bersih dengan ThreadGrab — gratis hingga 3 unduhan gratis per hari. Tanpa pendaftaran.</strong></p>
       <a class="btn" href="/id/">Coba ThreadGrab Gratis</a>
     </div>
   </main>

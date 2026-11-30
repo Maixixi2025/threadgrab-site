@@ -101,7 +101,7 @@
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [{"@type": "Question", "name": "O que é reaproveitamento de conteúdo e por que é importante em 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Reaproveitamento de conteúdo é a prática de pegar um conteúdo (post de blog, thread X, roteiro de vídeo) e adaptá-lo para múltiplas plataformas. Em 2026, com a diminuição da atenção e a diversificação das plataformas, o reaproveitamento permite manter uma presença consistente em X, LinkedIn, Bluesky, newsletters e muito mais sem criar conteúdo único para cada plataforma do zero."}}, {"@type": "Question", "name": "ConvertlyAI é melhor que Typefully para reaproveitamento?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do seu fluxo. ConvertlyAI suporta mais formatos (10+ contra 4 do Typefully) e é melhor para criadores multi-plataforma. Typefully é superior para escritores nativos do X que estão construindo uma audiência de newsletter — seu pipeline thread-para-newsletter é mais polido e inclui análises. Se você publica em 4+ plataformas, escolha ConvertlyAI. Se você é X-primeiro com ambições de newsletter, escolha Typefully."}}, {"@type": "Question", "name": "Posso usar ThreadGrab com essas ferramentas de reaproveitamento juntas?", "acceptedAnswer": {"@type": "Answer", "text": "Absolutamente — ThreadGrab foi projetado para ser a camada de entrada. Capture threads e Articles do X como Markdown limpo com ThreadGrab, depois cole ou alimente via API o Markdown no ConvertlyAI, Typefully, Buffer ou Canva para reaproveitamento específico de plataforma. Este fluxo \"capturar depois reaproveitar\" é o pipeline de conteúdo mais eficiente em 2026."}}, {"@type": "Question", "name": "Qual é a configuração de reaproveitamento mais acessível?", "acceptedAnswer": {"@type": "Answer", "text": "A combinação mais custo-efetiva: ThreadGrab (grátis, 50 capturas/dia) para capturar conteúdo fonte + ConvertlyAI nível gratuito (5 reaproveitamentos/dia) para saída multi-formato. Isso cobre um criador solo publicando em 3-4 plataformas diariamente com custo zero. Para equipes, adicione Buffer a $6/mês para agendamento automatizado."}}, {"@type": "Question", "name": "O Magic Write do Canva substitui ferramentas dedicadas de reaproveitamento?", "acceptedAnswer": {"@type": "Answer", "text": "Para conteúdo visual de formato curto (legendas sociais, texto de carrossel, cópia de banner), o Magic Write é excelente. Para reaproveitamento de formato longo (newsletters completas, posts de blog detalhados, threads técnicas), ferramentas dedicadas como ConvertlyAI ou Typefully produzem melhores resultados. A configuração ideal usa ambos: Canva para visuais, uma ferramenta dedicada para texto."}}]
+    "mainEntity": [{"@type": "Question", "name": "O que é reaproveitamento de conteúdo e por que é importante em 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Reaproveitamento de conteúdo é a prática de pegar um conteúdo (post de blog, thread X, roteiro de vídeo) e adaptá-lo para múltiplas plataformas. Em 2026, com a diminuição da atenção e a diversificação das plataformas, o reaproveitamento permite manter uma presença consistente em X, LinkedIn, Bluesky, newsletters e muito mais sem criar conteúdo único para cada plataforma do zero."}}, {"@type": "Question", "name": "ConvertlyAI é melhor que Typefully para reaproveitamento?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do seu fluxo. ConvertlyAI suporta mais formatos (10+ contra 4 do Typefully) e é melhor para criadores multi-plataforma. Typefully é superior para escritores nativos do X que estão construindo uma audiência de newsletter — seu pipeline thread-para-newsletter é mais polido e inclui análises. Se você publica em 4+ plataformas, escolha ConvertlyAI. Se você é X-primeiro com ambições de newsletter, escolha Typefully."}}, {"@type": "Question", "name": "Posso usar ThreadGrab com essas ferramentas de reaproveitamento juntas?", "acceptedAnswer": {"@type": "Answer", "text": "Absolutamente — ThreadGrab foi projetado para ser a camada de entrada. Capture threads e Articles do X como Markdown limpo com ThreadGrab, depois cole ou alimente via API o Markdown no ConvertlyAI, Typefully, Buffer ou Canva para reaproveitamento específico de plataforma. Este fluxo \"capturar depois reaproveitar\" é o pipeline de conteúdo mais eficiente em 2026."}}, {"@type": "Question", "name": "Qual é a configuração de reaproveitamento mais acessível?", "acceptedAnswer": {"@type": "Answer", "text": "A combinação mais custo-efetiva: ThreadGrab (grátis, 3 downloads/dia) para capturar conteúdo fonte + ConvertlyAI nível gratuito (5 reaproveitamentos/dia) para saída multi-formato. Isso cobre um criador solo publicando em 3-4 plataformas diariamente com custo zero. Para equipes, adicione Buffer a $6/mês para agendamento automatizado."}}, {"@type": "Question", "name": "O Magic Write do Canva substitui ferramentas dedicadas de reaproveitamento?", "acceptedAnswer": {"@type": "Answer", "text": "Para conteúdo visual de formato curto (legendas sociais, texto de carrossel, cópia de banner), o Magic Write é excelente. Para reaproveitamento de formato longo (newsletters completas, posts de blog detalhados, threads técnicas), ferramentas dedicadas como ConvertlyAI ou Typefully produzem melhores resultados. A configuração ideal usa ambos: Canva para visuais, uma ferramenta dedicada para texto."}}]
   }
   </script>
 </head>
@@ -227,7 +227,7 @@ curl -X POST "https://threadgrab.com/api/save" \
 # ConvertlyAI, Typefully, Buffer ou Canva aceitam entrada Markdown</code></pre>
     <table>
       <tr><th>Aspecto</th><th>Avaliação</th></tr>
-      <tr><td>Custo</td><td>Grátis (50 capturas/dia)</td></tr>
+      <tr><td>Custo</td><td>Grátis (3 downloads/dia)</td></tr>
       <tr><td>Entrada</td><td>Threads X, X Articles, posts Bluesky</td></tr>
       <tr><td>Saída</td><td>Markdown limpo — formato de entrada universal para outras ferramentas</td></tr>
       <tr><td>Velocidade</td><td>&lt;5 segundos por thread</td></tr>
@@ -242,7 +242,7 @@ curl -X POST "https://threadgrab.com/api/save" \
       <tr><td>Typefully</td><td>Grátis-$29/mês</td><td>X, Newsletter, Blog</td><td>Nativo X</td><td>Excelente</td><td>Parcial</td><td>Escritores X</td></tr>
       <tr><td>Buffer</td><td>$6-$12/mês</td><td>X, LI, FB, IG, TT</td><td>Agendado</td><td>Boa</td><td>Sim</td><td>Equipes de agendamento</td></tr>
       <tr><td>Canva+MagicWrite</td><td>Grátis-$13/mês</td><td>Visual + Texto</td><td>Visual melhor</td><td>Boa (curto)</td><td>Sim</td><td>Criadores visuais</td></tr>
-      <tr><td>ThreadGrab</td><td>Grátis (50/dia)</td><td>Markdown (fonte)</td><td>Entrada rápida</td><td>Excelente</td><td>API</td><td>Capturadores de conteúdo</td></tr>
+      <tr><td>ThreadGrab</td><td>Grátis (3/dia)</td><td>Markdown (fonte)</td><td>Entrada rápida</td><td>Excelente</td><td>API</td><td>Capturadores de conteúdo</td></tr>
     </table>
     <h2>Which Tool Should You Choose?</h2>
     <p>Escolha a ferramenta que se encaixa no seu tipo principal de conteúdo e volume de distribuição:</p>
@@ -269,7 +269,7 @@ curl -X POST "https://threadgrab.com/api/save" \
     </div>
     <div class="faq-item">
       <strong>Qual é a configuração de reaproveitamento mais acessível?</strong>
-      <p>A combinação mais custo-efetiva: ThreadGrab (grátis, 50 capturas/dia) para capturar conteúdo fonte + ConvertlyAI nível gratuito (5 reaproveitamentos/dia) para saída multi-formato. Isso cobre um criador solo publicando em 3-4 plataformas diariamente com custo zero. Para equipes, adicione Buffer a $6/mês para agendamento automatizado.</p>
+      <p>A combinação mais custo-efetiva: ThreadGrab (grátis, 3 downloads/dia) para capturar conteúdo fonte + ConvertlyAI nível gratuito (5 reaproveitamentos/dia) para saída multi-formato. Isso cobre um criador solo publicando em 3-4 plataformas diariamente com custo zero. Para equipes, adicione Buffer a $6/mês para agendamento automatizado.</p>
     </div>
     <div class="faq-item">
       <strong>O Magic Write do Canva substitui ferramentas dedicadas de reaproveitamento?</strong>
@@ -280,7 +280,7 @@ curl -X POST "https://threadgrab.com/api/save" \
     <p>É aí que o ThreadGrab se encaixa: capture a thread, o artigo, o post — como Markdown limpo — e deixe ConvertlyAI, Typefully, Buffer ou Canva transformá-lo em 10+ formatos. Comece com a captura, termine com o alcance.</p>
 
     <div class="cta">
-      <p><strong>Salve conteúdo social como Markdown limpo com ThreadGrab — grátis por até 50 capturas por dia. Sem cadastro necessário.</strong></p>
+      <p><strong>Salve conteúdo social como Markdown limpo com ThreadGrab — grátis por até 3 downloads gratuitos por dia. Sem cadastro necessário.</strong></p>
       <a class="btn" href="/pt/">Experimente ThreadGrab Grátis</a>
     </div>
   </main>
