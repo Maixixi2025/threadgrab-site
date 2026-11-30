@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reddit Mematikan RSS pada 13 November 2026: Penggantinya</title>
+  <meta name="description" content="Reddit menghentikan RSS pada 13 November 2026 tanpa pengganti pembaca feed. Arctic Shift, Devvit, dan jalur /rss baru Bluesky: apa yang bekerja.">
+  <meta name="keywords" content="penghentian RSS Reddit, migrasi API Reddit, arsip feed RSS, Arctic Shift, Devvit Reddit, RSS Bluesky, pengarsipan konten sosial, ThreadGrab">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="ThreadGrab">
+  <link rel="canonical" href="https://threadgrab.com/id/blog/reddit-rss-shutdown-archive-alternatives-2026">
+  <link rel="alternate" hreflang="en" href="https://threadgrab.com/en/blog/reddit-rss-shutdown-archive-alternatives-2026">
+  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/blog/reddit-rss-shutdown-archive-alternatives-2026">
+  <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/blog/reddit-rss-shutdown-archive-alternatives-2026">
+  <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/en/blog/reddit-rss-shutdown-archive-alternatives-2026">
+  <meta property="og:title" content="Reddit Mematikan RSS pada 13 November 2026: Penggantinya">
+  <meta property="og:description" content="Reddit menghentikan RSS pada 13 November 2026 tanpa pengganti pembaca feed. Arctic Shift, Devvit, dan jalur /rss baru Bluesky: apa yang bekerja.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://threadgrab.com/id/blog/reddit-rss-shutdown-archive-alternatives-2026">
+  <meta property="og:site_name" content="ThreadGrab">
+  <meta property="og:locale" content="id_ID">
+  <meta property="article:published_time" content="2026-11-28">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Reddit Mematikan RSS pada 13 November 2026: Penggantinya">
+  <meta name="twitter:description" content="Reddit menghentikan RSS pada 13 November 2026 tanpa pengganti pembaca feed. Arctic Shift, Devvit, dan jalur /rss baru Bluesky: apa yang bekerja.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; line-height: 1.6; }
+    header { padding: 20px 24px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1a1a1a; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .logo span { color: #20d5ec; }
+    .lang-bar { margin-left: auto; display: flex; gap: 6px; }
+    .lang-bar a { color: #888; text-decoration: none; font-size: 0.85rem; padding: 4px 8px; border-radius: 4px; }
+    .lang-bar a:hover, .lang-bar a.active { color: #fff; background: #222; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+    .breadcrumb { color: #666; font-size: 0.85rem; margin-bottom: 24px; }
+    .breadcrumb a { color: #20d5ec; text-decoration: none; }
+    h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.25; margin-bottom: 12px; }
+    h1 span { color: #20d5ec; }
+    .meta { color: #888; font-size: 0.9rem; margin-bottom: 32px; }
+    h2 { font-size: 1.4rem; margin: 36px 0 16px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 12px; }
+    p { margin-bottom: 16px; color: #ccc; }
+    a { color: #20d5ec; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #222; }
+    th { color: #20d5ec; font-weight: 600; }
+    td { color: #ccc; }
+    pre { background: #1a1a1a; border-radius: 8px; padding: 16px; overflow-x: auto; margin: 16px 0 24px; }
+    pre code { font-family: 'SF Mono', Monaco, monospace; font-size: 0.85rem; color: #e0e0e0; }
+    ul { margin: 0 0 16px 20px; color: #ccc; }
+    li { margin-bottom: 8px; }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+    .faq-item p { color: #aaa; font-size: 0.95rem; }
+    .related { background: #141414; border: 1px solid #1f1f1f; border-radius: 10px; padding: 18px 22px; margin: 28px 0; }
+    .related h3 { margin-top: 0; }
+    .related ul { list-style: none; padding: 0; margin: 0; }
+    .related a { text-decoration: none; }
+    .cta { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border-radius: 12px; padding: 28px; margin: 32px 0 24px; }
+    .cta h3 { margin-top: 0; margin-bottom: 8px; color: #fff; }
+    .cta-btn { display: inline-block; margin-top: 12px; padding: 10px 22px; background: #20d5ec; color: #000; font-weight: 600; border-radius: 6px; text-decoration: none; }
+    footer { border-top: 1px solid #1a1a1a; padding: 24px; text-align: center; color: #666; font-size: 0.85rem; }
+    footer a { color: #888; text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: #20d5ec; }
+    .sources { color: #777; font-size: 0.88rem; line-height: 1.7; }
+    .sources a { color: #20d5ec; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="/id/">Thread<span>Grab</span></a>
+    <div class="lang-bar">
+      <a href="https://threadgrab.com/en/blog/reddit-rss-shutdown-archive-alternatives-2026">EN</a>
+      <a href="https://threadgrab.com/pt/blog/reddit-rss-shutdown-archive-alternatives-2026">PT</a>
+      <a href="https://threadgrab.com/id/blog/reddit-rss-shutdown-archive-alternatives-2026" class="active">ID</a>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb">
+      <a href="/id/">Home</a> &rsaquo; <a href="/id/blog/">Blog</a> &rsaquo; Reddit Mematikan RSS pada 13 November 2026: Penggantinya
+    </div>
+
+    <h1>Reddit Mematikan RSS pada 13 November 2026: <span>Penggantinya</span></h1>
+    <p class="meta">28 November 2026 &middot; 11 menit baca &middot; Panduan</p>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Reddit Mematikan RSS pada 13 November 2026: Penggantinya",
+  "description": "Reddit menghentikan RSS pada 13 November 2026 tanpa pengganti pembaca feed. Arctic Shift, Devvit, dan jalur /rss baru Bluesky: apa yang bekerja.",
+  "datePublished": "2026-11-28",
+  "dateModified": "2026-11-28",
+  "author": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/id/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/id/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://threadgrab.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://threadgrab.com/id/blog/reddit-rss-shutdown-archive-alternatives-2026"
+  }
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://threadgrab.com/id/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://threadgrab.com/id/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Reddit Mematikan RSS pada 13 November 2026: Penggantinya",
+      "item": "https://threadgrab.com/id/blog/reddit-rss-shutdown-archive-alternatives-2026"
+    }
+  ]
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Apakah Reddit menutup RSS untuk selamanya?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ya. Endpoint feed subreddit kini mengembalikan HTTP 404 Not Found. Reddit menetapkan tanggal penutupan 13 November 2026 dan menyatakan dengan tegas bahwa tidak ada pengganti bagi pembaca feed di luar komunitas yang Anda moderasi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bisakah saya masih mengambil data Reddit setelah migrasi API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bisa, dengan aplikasi terdaftar di Platform Pengembang Reddit. Permintaan baru untuk akses API publik sudah tidak diterima sejak 31 Oktober 2026. Penghapusan dimulai 12 Januari 2027 bagi aplikasi dan pengguna yang tidak mendaftar, dan seluruh akses publik berakhir pada Maret 2027."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apakah pembaca feed saya akan menyadari, atau akan rusak diam-diam?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rusak diam-diam dengan cara terburuk. old.reddit.com masih menjawab HTTP 200 tetapi menyajikan halaman HTML, bukan feed. Pembaca yang hanya memeriksa kode status akan tetap menyimpan langganan yang tidak pernah diperbarui lagi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apakah RSS Bluesky juga berubah?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ya. Jalur lama mengembalikan HTML untuk setiap handle, termasuk handle yang tidak ada. Feed sekarang berada di jalur berbeda dan mengembalikan dokumen RSS 2.0 yang sesungguhnya. Panduan RSS kami dari Juni 2026 masih menampilkan jalur lama, dan kami memperbaikinya di artikel ini."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apakah pengganti Discord Relay berfungsi untuk pembaca biasa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tidak. Discord Relay adalah aplikasi Devvit untuk tim moderator. Reddit menyatakan eksplisit bahwa tidak ada pengganti untuk feed RSS yang dipakai di luar komunitas yang Anda moderasi, jadi pengarsipan umum harus turun ke lapisan data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Arsip Reddit pihak ketiga mana yang masih merespons?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Arctic Shift merespons dan mengembalikan unggahan serta komentar bertanggal 28 November 2026 saat kami mengujinya. PullPush membatasi permintaan saat pengujian, dan endpoint PushShift lama kini mengembalikan HTTP 403."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apa yang harus saya ubah lebih dulu di pipeline saya sendiri?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ubah pemeriksaan kesehatan lebih dulu. Pastikan pada tipe konten dan isi respons, bukan hanya kode status, dan buat pipeline gagal ketika URL feed berhenti mengembalikan dokumen dengan elemen akar feed."
+      }
+    }
+  ]
+}
+    </script>
+
+<p>Pada 30 September 2026, Reddit menerbitkan pengumuman yang sama dua kali: sekali kepada moderator di r/modnews dan sekali kepada pengembang di r/redditdev. Kedua unggahan itu memuat satu tenggat yang lebih penting daripada yang lain. Reddit akan berhenti mendukung feed RSS pada <strong>13 November 2026</strong>, dan memberi pembaca feed itu 44 hari untuk menyadari.</p>
+
+<p>Lima belas hari setelah tenggat itu, URL feed-nya hilang. Permintaan ke <code>https://www.reddit.com/r/programming/.rss</code> mengembalikan HTTP 404 Not Found, dan hal yang sama berlaku untuk feed listing per subreddit. Perubahan itu tidak datang dengan header deprecation, banner sunset, atau pengalihan ke endpoint baru. Tidak ada tujuan untuk dialihkan. Changelog Reddit sendiri meringkasnya dalam satu kalimat: <em>"If you use RSS for feeds outside of a community you moderate, there is no replacement."</em></p>
+
+<p>Bagian inilah yang penting bagi siapa pun yang mengarsipkan konten sosial. Pembaca feed dan klien API hidup di dua dunia yang berbeda, dan Reddit baru saja menutup pintu salah satunyawhile memperketat yang lain secara diam-diam. Konsekuensi praktisnya bukan Reddit menghilang. melainkan jalur ingesti tertentu yang mungkin Anda andalkan selama bertahun-tahun tidak ada lagi, dan pipeline di sekelilingnya perlu turun satu lapis, dari feed ke data.</p>
+
+<p>Di bawah ini adalah apa yang benar-benar terjadi, seperti apa garis waktu migrasi API, arsip pihak ketiga mana yang masih merespons, dan dua mode kegagalan yang akan merusak arsip Anda secara diam-diam bila Anda hanya memeriksa kode status HTTP.</p>
+
+<h2>Apa yang terjadi pada 13 November 2026</h2>
+
+<p>Changelog Reddit 8 Oktober 2026 memuat dua entri berbeda yang sering dibaca orang sebagai satu hal. Keduanya tidak sama, dan perbedaan itulah yang menentukan apa yang perlu Anda perbaiki.</p>
+
+<p>Entri pertama, berjudul "RSS feed support ending", menyatakan Reddit akan berhenti mendukung feed RSS pada 13 November 2026, mengarahkan tim moderator ke aplikasi Devvit Discord Relay untuk peringatan moderasi umum, dan menambahkan kalimat tentang tidak adanya pengganti bagi siapa pun yang memakai RSS di luar komunitas yang mereka moderasi. Entri kedua, "Moving API apps and bots to the Developer Platform", membahas Data API dan memuat garis waktu tiga tahap yang sepenuhnya terpisah.</p>
+
+<p>Alasan resmi penghentian RSS adalah alasan yang sama dengan existência migrasi API. Pengumuman di r/modnews menggambarkan RSS sebagai permukaan yang telah menjadi sasaran umum pen scraping massal dan penyalahgunaan otomatis, dan changelog menyebut perpindahan API sebagai bagian dari upaya mengurangi scraping dan penyalahgunaan. Pergantian ini bukan meninggalkan scraping sebagai kebijakan. Justru sebaliknya: Reddit menutup pintu murah, tanpa autentikasi, dan mudah ditemukan publik, lalu memusatkan akses pada aplikasi terdaftar di Platform Pengembang milik mereka sendiri, di mana setiap permintaan membawa token dan identitas aplikasi.</p>
+
+<p>Garis waktunya tidak dimulai pada September. Pada 28 Mei 2026, seorang administrator Reddit memposting di r/modnews meminta tim moderator menjelaskan bagaimana mereka memakai feed RSS, dengan mencatat bahwa feed merupakan satu permukaan umum lain untuk scraping. Survei itu adalah gerakan pembuka, dan penghentian 30 September adalah penutupnya. Tulisan Open RSS tanggal 22 Juni 2026 membahas pendahulu ini secara detail dan membuat pola sebelumnya terlihat: Reddit sudah menaikkan harga akses terbuka untuk pengembang pada 2025, memotong gelombang klien pihak ketiga, dan menghapus beberapa endpoint data dalam pengumuman bulan Mei.</p>
+
+<h2>Migrasi API punya jam tiga tahap sendiri</h2>
+
+<p>Jika ingesti Anda berjalan melalui Data API dan bukan RSS, Anda punya waktu lebih banyak, tetapi tanggalnya mengikat dan yang pertama sudah lewat.</p>
+
+<table>
+<thead><tr><th>Tanggal</th><th>Yang terjadi</th><th>Artinya bagi Anda</th></tr></thead>
+<tbody>
+<tr><td>31 Oktober 2026</td><td>Permintaan baru untuk akses API publik tidak lagi diterima</td><td>Pendaftaran ditutup untuk pendatang baru. Tanggal ini sudah lewat 28 hari lalu, jadi aplikasi baru sama sekali tidak bisa mendapat akses publik.</td></tr>
+<tr><td>12 Januari 2027</td><td>Penghapusan akses API dimulai bagi aplikasi dan pengguna yang tidak mendaftar atau menjawab outreach Reddit</td><td>45 hari dari sekarang. Klien yang tidak terdaftar mulai kehilangan akses secara bertahap.</td></tr>
+<tr><td>Maret 2027</td><td>Seluruh akses publik yang tersisa berakhir</td><td>Antara 93 dan 123 hari dari sekarang, tergantung tanggal persisnya di dalam Maret.</td></tr>
+</tbody>
+</table>
+
+<p>Tujuannya adalah Devvit, Platform Pengembang Reddit, dan migrasinya bukan salinan alur OAuth lama. Aplikasi dideklarasikan dalam berkas <code>devvit.json</code>, dan aplikasi yang perlu memanggil layanan eksternal memakai kemampuan External Endpoints: token callback untuk pekerjaan yang hasilnya kembali belakangan, token terkelola untuk layanan yang memanggil aplikasi Anda. Kedua jenis token diawali <code>devvit_at_</code>. Endpoint eksternal menerima badan permintaan hingga 10 megabyte dan dibatasi 5 permintaan per detik, dan kemampuannya bersifat akses terbatas, jadi Anda harus memintanya lewat formulir, bukan sekadar menyalakannya.</p>
+
+<p>Tim moderator mendapat pengganti yang benar-benar berfungsi berupa Discord Relay, aplikasi Devvit yang mendorong peringatan antrean moderasi ke kanal Discord atau Slack. Panduan pengaturan Reddit menyatakan tidak diperlukan kemampuan pemrograman dan penyiapan memakan waktu sekitar 15 hingga 20 menit setelah akses diperoleh. Itu jalur migrasi yang nyata, dan cakupannya juga sempit: moderasi. Itu tidak menyelesaikan pengarsipan umum.</p>
+
+<h2>Dua jebakan yang merusak pipeline secara diam-diam</h2>
+
+<p>Inilah mode kegagalan yang layak dijadikan pusat perhatian. Ketika URL feed mati, biasanya ia tidak mati dengan berantakan. Ia mati dalam salah satu dari dua cara, dan keduanya bisa membuat Anda yakin arsip Anda sehat.</p>
+
+<table>
+<thead><tr><th>Endpoint</th><th>Status</th><th>Tipe konten</th><th>Benarkah feed?</th></tr></thead>
+<tbody>
+<tr><td>www.reddit.com/r/programming/.rss</td><td>404 Not Found</td><td>tidak ada</td><td>Tidak. Kegagalan yang berisik, setidaknya.</td></tr>
+<tr><td>old.reddit.com/r/programming/.rss</td><td>200 OK</td><td>text/html</td><td>Tidak. Menyajikan halaman HTML 342 KB berjudul "Welcome to Reddit".</td></tr>
+<tr><td>bsky.app/profile/handle.rss</td><td>200 OK</td><td>text/html</td><td>Tidak. Mengembalikan shell aplikasi 27.903 byte yang sama untuk semua handle, termasuk handle yang tidak ada.</td></tr>
+<tr><td>bsky.app/profile/handle/rss</td><td>200 OK</td><td>application/xml</td><td>Ya. Dokumen RSS 2.0 yang sesungguhnya.</td></tr>
+</tbody>
+</table>
+
+<p>Kasus old.reddit.com adalah yang lebih licik, karena mengembalikan 200. Pembaca feed yang hanya memeriksa kode status akan dengan senang hati mempertahankan langganan yang tidak pernah diperbarui lagi, dan karena halaman itu adalah dokumen HTML yang sah dengan judul dan bilah navigasi, beberapa parser bahkan tidak akan memunculkan error. Kasus Bluesky adalah varian dari jebakan yang sama dengan jalur penemuan yang lebih ramah, dan itulah alasan pemeriksaan kesehatan di bawah memeriksa isi badan respons, bukan hanya statusnya.</p>
+
+<p>Jadi perubahan pertama pada pipeline mana pun bukan mencari URL feed baru. Itu membuat pemeriksaan yang sudah ada jujur. Endpoint feed harus divalidasi dengan mencari elemen akar feed pada badan respons.</p>
+
+<pre><code>#!/usr/bin/env bash
+# 1. Verify a feed endpoint by CONTENT, not by status code.
+#    old.reddit.com/r/PROG/.rss returns 200 with an HTML page - this catches it.
+check_feed() {
+  local url="$1"
+  local body
+  body=$(curl -sL --max-time 20 -A "Mozilla/5.0" "$url")
+  if printf '%s' "$body" | head -c 400 | grep -qE "&lt;(rss|feed)[ &gt;]"; then
+    echo "OK    $url"
+  else
+    echo "DEAD  $url (no feed root element)"
+  fi
+}
+
+check_feed "https://www.reddit.com/r/programming/.rss"
+check_feed "https://old.reddit.com/r/programming/.rss"
+check_feed "https://bsky.app/profile/bsky.app.rss"
+check_feed "https://bsky.app/profile/bsky.app/rss"
+check_feed "https://mastodon.social/@Gargron.rss"</code></pre>
+
+<h2>Yang masih merespons: lapisan arsip</h2>
+
+<p>Feed-nya hilang, tetapi data unggahan dan komentar di baliknya tidak ikut hilang. Lapisan itulah yang sebenarnya dibutuhkan alat pengarsipan sosial, karena feed memberi Anda jendela bergulir dari item terbaru, sedangkan arsip memberi Anda sejarah lengkap dengan cap waktu, skor, dan jumlah komentar.</p>
+
+<table>
+<thead><tr><th>Layanan</th><th>Bentuk endpoint</th><th>Status pada 28 November 2026</th></tr></thead>
+<tbody>
+<tr><td>Arctic Shift</td><td>API JSON publik, unggahan dan komentar, dapat disaring menurut subreddit dan tanggal</td><td>Berfungsi. Mengembalikan unggahan dan komentar bertanggal beberapa jam sebelum pengujian, termasuk komentar bertanggal 28 November 2026 pukul 02:11 UTC.</td></tr>
+<tr><td>PullPush</td><td>API JSON publik, submission dan komentar</td><td>Hidup, tetapi membatasi permintaan. Kedua keluarga endpoint mengembalikan HTTP 429 selama pengujian.</td></tr>
+<tr><td>PushShift lama</td><td>Endpoint pencarian api.pushshift.io</td><td>Mati untuk keperluan ini. Mengembalikan HTTP 403 Forbidden; domain utama pushshift.io kini menyajikan halaman NCRI yang tidak berkaitan.</td></tr>
+<tr><td>Reddit Data API</td><td>oauth.reddit.com, memerlukan token</td><td>Berfungsi untuk aplikasi terdaftar. Penghapusan dimulai 12 Januari 2027 bagi klien yang tidak terdaftar.</td></tr>
+</tbody>
+</table>
+
+<p>Arctic Shift adalah yang menjawab dengan bersih selama pengujian, dan bentuk responsnya persis seperti yang Anda harapkan dari arsip sungguhan, bukan dari feed. Setiap catatan unggahan memuat id, subreddit, author, title, created_utc, score, num_comments, dan permalink, dan setiap catatan komentar memuat body, author, serta pengenalnya sendiri. Anda dapat menyaring menurut tanggal dengan parameter after, dan itulah yang dibutuhkan pekerjaan pengisian ulang riwayat.</p>
+
+<p>Mastodon, sebagai pembanding, tetap menjaga RSS-nya berfungsi. Feed instance di <code>https://mastodon.social/@Gargron.rss</code> masih mengembalikan dokumen <code>application/rss+xml</code> yang sesungguhnya. Web sosial tidak mematikan feed. Reddit mematikan feed-nya sendiri.</p>
+
+<h2>Memigrasikan pipeline pengarsipan</h2>
+
+<p>Migrasi ini punya dua bagian, dan sebaiknya dikerjakan dalam urutan ini. Pertama, buat pemeriksaan kesehatan mendeteksi kegagalan dengan benar, karena sampai Anda melakukannya Anda tidak bisa membedakan kegagalan migrasi dari pipeline yang sunyi. Kedua, arahkan ulang feed yang bertahan hidup, yang sebagian besar berarti perubahan jalur Bluesky.</p>
+
+<p>Untuk perpindahan Bluesky, perubahannya kecil dan radius dampaknya besar. Jalur mendapat satu garis miring sebelum segmen feed, dan jalur lama tidak mengembalikan error, itulah sebabnya arsip tetap berjalan sambil diam-diam mengumpulkan tidak ada.</p>
+
+<pre><code>#!/usr/bin/env python3
+# 2. Pull Reddit history from the archive layer, not from a feed.
+#    Arctic Shift returns full post records with timestamps and scores.
+import json
+import urllib.parse
+import urllib.request
+
+API = "https://arctic-shift.photon-reddit.com/api/posts/search"
+params = urllib.parse.urlencode({
+    "subreddit": "programming",
+    "after": "2026-11-01",
+    "limit": 50,
+})
+req = urllib.request.Request(API + "?" + params, headers={"User-Agent": "Mozilla/5.0"})
+with urllib.request.urlopen(req, timeout=30) as resp:
+    posts = json.loads(resp.read().decode("utf-8")).get("data", [])
+
+for post in posts:
+    print(post.get("created_utc"), post.get("author"), post.get("title", "")[:60])
+print("fetched", len(posts), "posts")</code></pre>
+
+<p>Untuk Reddit sendiri, ganti pengambilan feed dengan kueri bertanggal terhadap arsip atau aplikasi terdaftar, dan tulis respons mentah ke disk sebelum mengurai. Menjaga JSON mentah berarti perbaikan parser di kemudian hari tidak mengharuskan mengambil ulang riwayat yang mungkin sudah tidak bisa Anda minta.</p>
+
+<pre><code>#!/usr/bin/env bash
+# 3. Store the RAW payload plus provenance next to every archived item.
+#    Keep the JSON so a future parser fix never needs a re-fetch.
+set -euo pipefail
+
+mkdir -p archive/reddit/programming
+STAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+OUT="archive/reddit/programming/${STAMP}.json"
+
+curl -sL --max-time 30 -A "Mozilla/5.0"   "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=programming&amp;limit=50&amp;sort=desc"   -o "$OUT"
+
+cat &gt; "${OUT%.json}.provenance.yml" &lt;&lt;EOF
+source_url: https://arctic-shift.photon-reddit.com/api/posts/search
+subreddit: programming
+captured_at: ${STAMP}
+raw_payload: $(basename "$OUT")
+EOF
+
+echo "wrote $OUT"
+echo "wrote ${OUT%.json}.provenance.yml"</code></pre>
+
+<p>Dua kebiasaan membuat perbedaan antara arsip yang bisa Anda percaya dan yang tidak. Arsipkan respons API alih-alih halaman yang dirender, supaya Anda menyimpan bidang yang Anda butuhkan tanpa bergantung pada tata letak. Dan catat provenance di samping setiap artefak, karena ketika sebuah URL tidak lagi ter-resolve, pertanyaan yang penting bukan apa yang dikatakan halaman itu, melainkan kapan Anda mengambilnya dan dari mana.</p>
+
+<h2>Memperbaiki panduan RSS kami dari Juni 2026</h2>
+
+<p>ThreadGrab menerbitkan <a href="/id/blog/rss-revival-2026-bluesky-feeds">Kebangkitan RSS 2026: Bluesky Selamatkan Web Terbuka</a> pada 28 Juni 2026. Tulisan itu berargumen bahwa RSS kembali karena platform-platform tempat orang bermigrasi telah menerapkannya, dan mendokumentasikan endpoint feed Bluesky sebagai <code>https://bsky.app/profile/{handle}.rss</code>.</p>
+
+<p>Dua hal dalam tulisan itu kini salah, dan keduanya penting. Jalurnya berubah, dan dalam pengujian kami jalur lama mengembalikan shell HTML dengan HTTP 200 untuk semua handle, yang lebih buruk daripada 404 karena tidak memberitahu apa pun. Dan secara lebih luas, kerangka "RSS kembali" kehilangan kasus terpentingnya pada kuartal yang sama: Reddit, platform sosial terbesar yang pernah menyediakan feed yang bisa dipakai, mematikan feed-nya sendiri pada 13 November 2026 tanpa pengganti bagi pembaca.</p>
+
+<p>Kami membiarkan artikel aslinya tetap ada alih-alih menulis ulang diam-diam, karena penalaran di dalamnya masuk akal ketika ditulis dan dunia berubah di bawahnya. Namun panduan di dalamnya tidak boleh diikuti sebagaimana dipublikasikan, dan endpoint Bluesky di dalamnya adalah bagian yang paling mungkin mengirim pembaca ke jalur rusak.</p>
+
+<h2>Di mana ini masuk ke alur kerja konten sosial</h2>
+
+<p>Pelajaran yang lebih luas adalah tentang tempat Anda menaruh dependensi. Feed adalah lapisan kenyamanan di atas lapisan data, dan lapisan kenyamanan ditarik oleh platform yang memilikinya. Reddit melakukannya dengan santun, dengan pemberitahuan 44 hari dan jalur migrasi terdokumentasi bagi pengembang, tetapi penarikannya tetap merusak setiap pembaca yang bukan moderator.</p>
+
+<p>Bagi siapa pun yang mengarsipkan konten sosial, pola yang tahan lama adalah pola yang selamat dari kejadian ini: ambil di lapisan API atau arsip, simpan muatan mentah, catat URL sumber dan waktu pengambilan bersama setiap artefak, dan perlakukan setiap URL feed sebagai cache, bukan sistem catatan. Feed bagus untuk penemuan dan buruk untuk arsip, dan Reddit baru saja membuat perbedaan itu bisa ditegakkan.</p>
+
+<h2>FAQ</h2>
+
+<div class="faq-item"><h3>Apakah Reddit menutup RSS untuk selamanya?</h3><p>Ya. Endpoint feed subreddit kini mengembalikan HTTP 404 Not Found. Reddit menetapkan tanggal penutupan 13 November 2026 dan menyatakan dengan tegas bahwa tidak ada pengganti bagi pembaca feed di luar komunitas yang Anda moderasi.</p></div>
+<div class="faq-item"><h3>Bisakah saya masih mengambil data Reddit setelah migrasi API?</h3><p>Bisa, dengan aplikasi terdaftar di Platform Pengembang Reddit. Permintaan baru untuk akses API publik sudah tidak diterima sejak 31 Oktober 2026. Penghapusan dimulai 12 Januari 2027 bagi aplikasi dan pengguna yang tidak mendaftar, dan seluruh akses publik berakhir pada Maret 2027.</p></div>
+<div class="faq-item"><h3>Apakah pembaca feed saya akan menyadari, atau akan rusak diam-diam?</h3><p>Rusak diam-diam dengan cara terburuk. old.reddit.com masih menjawab HTTP 200 tetapi menyajikan halaman HTML, bukan feed. Pembaca yang hanya memeriksa kode status akan tetap menyimpan langganan yang tidak pernah diperbarui lagi.</p></div>
+<div class="faq-item"><h3>Apakah RSS Bluesky juga berubah?</h3><p>Ya. Jalur lama mengembalikan HTML untuk setiap handle, termasuk handle yang tidak ada. Feed sekarang berada di jalur berbeda dan mengembalikan dokumen RSS 2.0 yang sesungguhnya. Panduan RSS kami dari Juni 2026 masih menampilkan jalur lama, dan kami memperbaikinya di artikel ini.</p></div>
+<div class="faq-item"><h3>Apakah pengganti Discord Relay berfungsi untuk pembaca biasa?</h3><p>Tidak. Discord Relay adalah aplikasi Devvit untuk tim moderator. Reddit menyatakan eksplisit bahwa tidak ada pengganti untuk feed RSS yang dipakai di luar komunitas yang Anda moderasi, jadi pengarsipan umum harus turun ke lapisan data.</p></div>
+<div class="faq-item"><h3>Arsip Reddit pihak ketiga mana yang masih merespons?</h3><p>Arctic Shift merespons dan mengembalikan unggahan serta komentar bertanggal 28 November 2026 saat kami mengujinya. PullPush membatasi permintaan saat pengujian, dan endpoint PushShift lama kini mengembalikan HTTP 403.</p></div>
+<div class="faq-item"><h3>Apa yang harus saya ubah lebih dulu di pipeline saya sendiri?</h3><p>Ubah pemeriksaan kesehatan lebih dulu. Pastikan pada tipe konten dan isi respons, bukan hanya kode status, dan buat pipeline gagal ketika URL feed berhenti mengembalikan dokumen dengan elemen akar feed.</p></div>
+
+<h2>Poin akhirnya</h2>
+
+<p>Penghentian RSS Reddit sudah selesai, dan itu bukan throttle sementara. URL feed per subreddit mengembalikan 404, padanannya di old.reddit.com mengembalikan 200 sambil menyajikan HTML, dan jalur API menyempit secara bertahap menuju penghapusan 12 Januari 2027 untuk klien tidak terdaftar serta penutupan publik penuh pada Maret 2027.</p>
+
+<p>Jika pipeline Anda membaca feed, hal pertama yang harus diperbaiki adalah pemeriksaan kesehatan, karena dua dari tiga jalur mati tampak hidup oleh pemeriksaan berbasis kode status. Yang kedua adalah mengarahkan Bluesky ke jalur baru. Yang ketiga adalah menurunkan ingesti Reddit ke arsip JSON seperti Arctic Shift, atau ke aplikasi Devvit terdaftar bila Anda memilikinya. Jika Anda mendaftar sebelum 31 Oktober, Anda punya ruang bernapas. Jika tidak, lapisan arsip adalah jalur praktisnya.</p>
+
+<p>Dan jika Anda mengarsipkan feed karena seseorang memberi tahu bahwa feed adalah pilihan yang tahan banting, saran itu sudah kedaluwarsa. Reddit adalah feed sosial terbesar yang masih dikirim pada 2026, dan mematikan feed-nya sendiri dengan satu entri changelog dan satu kalimat yang menjelaskan bahwa tidak ada pengganti.</p>
+<div class="related"><h3>Related on ThreadGrab</h3><ul><li><a href="/id/blog/rss-revival-2026-bluesky-feeds">Kebangkitan RSS 2026: Bluesky Selamatkan Web Terbuka</a></li>
+<li><a href="/id/blog/social-media-content-backup-strategy-2026">Strategi Cadangan Konten Media Sosial 2026</a></li>
+<li><a href="/id/blog/x-thread-archiving-tools-2026">Pengarsipan Thread X 2026: 5 Alat Dibandingkan</a></li>
+<li><a href="/id/blog/bluesky-post-archiving-solutions-2026">Pengarsipan Postingan Bluesky 2026: 5 Cara Menyimpan Postingan, Thread & Feed</a></li>
+<li><a href="/id/blog/tweet-md-stable-archive-landscape-2026">Tweet.md Stabil 2026: Pelajaran dari Minggu Sepi</a></li></ul></div>
+
+<div class="cta">
+  <h3>Arsipkan respons API, bukan feed</h3>
+  <p style="margin-bottom: 8px;">ThreadGrab menyimpan halaman sosial yang telah dirender beserta URL sumber dan waktu pengambilan, sehingga URL feed yang rusak tidak pernah berarti unggahan yang hilang.</p>
+  <a href="/id/" class="cta-btn">Coba ThreadGrab</a>
+</div>
+
+<div class="sources">
+<p><strong>Sumber primer</strong></p>
+<ul>
+<li><a href="https://support.reddithelp.com/hc/en-us/articles/54353370049684-Changelog-October-8-2026">Pusat Bantuan Reddit &mdash; Changelog 8 Oktober 2026: "RSS feed support ending" dan "Moving API apps and bots to the Developer Platform"</a></li>
+<li><a href="https://support.reddithelp.com/hc/en-us/articles/54058188280852-Setting-up-mod-alerts-in-Discord-or-Slack">Pusat Bantuan Reddit &mdash; Menyiapkan peringatan moderasi di Discord atau Slack (panduan Discord Relay)</a></li>
+<li><a href="https://www.reddit.com/r/modnews/comments/1wubgvt/continuing_our_infrastructure_updates_whats/">r/modnews &mdash; Continuing our infrastructure updates (pengumuman untuk moderator, 30 September 2026)</a></li>
+<li><a href="https://www.reddit.com/r/redditdev/comments/1wubcvf/moving_data_api_apps_to_the_developer_platform/">r/redditdev &mdash; Moving Data API apps to the Developer Platform (garis waktu migrasi)</a></li>
+<li><a href="https://developers.reddit.com/docs/">Reddit for Developers &mdash; Dokumentasi Devvit (Reddit Developer Platform)</a></li>
+<li><a href="https://developers.reddit.com/docs/capabilities/server/external-endpoints">Reddit for Developers &mdash; External Endpoints: token callback dan terkelola, batas permintaan</a></li>
+<li><a href="https://developers.reddit.com/app-registration">Reddit for Developers &mdash; Pendaftaran aplikasi</a></li>
+<li><a href="https://developers.reddit.com/apps/discord-relay">Reddit for Developers &mdash; Discord Relay (aplikasi Devvit untuk peringatan moderasi)</a></li>
+<li><a href="https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=programming&limit=1">Arctic Shift &mdash; API arsip Reddit publik (unggahan dan komentar, diuji langsung 28 November 2026)</a></li>
+<li><a href="https://bsky.app/profile/bsky.app/rss">Bluesky &mdash; feed RSS pada jalur saat ini /profile/handle/rss</a></li>
+<li><a href="https://mastodon.social/@Gargron.rss">Mastodon &mdash; feed RSS instance, tidak berubah dan masih menyajikan application/rss+xml</a></li>
+</ul>
+<p><strong>Pembacaan sekunder</strong></p>
+<ul>
+<li><a href="https://openrss.org/blog/go-easy-on-the-feeds-reddit">Open RSS &mdash; Go easy on the feeds, Reddit (22 Juni 2026; membahas unggatan survei moderator 28 Mei 2026)</a></li>
+<li><a href="https://gattyworks.com/news/reddit-ends-rss-feeds-and-public-api">GattyWorks &mdash; Reddit RSS and Public API Shutdown Dates (2026)</a></li>
+</ul>
+</div>
+
+  </main>
+  <footer>
+    <a href="/id/">Home</a>
+    <a href="/id/blog/">Blog</a>
+    <a href="/id/about/">About</a>
+    <a href="/id/privacy/">Privacy</a>
+    <span style="margin-left:12px;">&copy; 2026 ThreadGrab</span>
+  </footer>
+</body>
+</html>

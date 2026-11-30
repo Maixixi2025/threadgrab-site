@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reddit Encerrou o RSS em 13 de Novembro de 2026: O Que Substitui</title>
+  <meta name="description" content="O Reddit encerrou o RSS em 13 de novembro de 2026 sem substituto para leitores de feed. Arctic Shift, Devvit e o novo /rss do Bluesky: o que funciona.">
+  <meta name="keywords" content="encerramento RSS Reddit, migração API Reddit, arquivo de feed RSS, Arctic Shift, Devvit Reddit, RSS do Bluesky, arquivamento de conteúdo social, ThreadGrab">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="ThreadGrab">
+  <link rel="canonical" href="https://threadgrab.com/pt/blog/reddit-rss-shutdown-archive-alternatives-2026">
+  <link rel="alternate" hreflang="en" href="https://threadgrab.com/en/blog/reddit-rss-shutdown-archive-alternatives-2026">
+  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/blog/reddit-rss-shutdown-archive-alternatives-2026">
+  <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/blog/reddit-rss-shutdown-archive-alternatives-2026">
+  <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/en/blog/reddit-rss-shutdown-archive-alternatives-2026">
+  <meta property="og:title" content="Reddit Encerrou o RSS em 13 de Novembro de 2026: O Que Substitui">
+  <meta property="og:description" content="O Reddit encerrou o RSS em 13 de novembro de 2026 sem substituto para leitores de feed. Arctic Shift, Devvit e o novo /rss do Bluesky: o que funciona.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://threadgrab.com/pt/blog/reddit-rss-shutdown-archive-alternatives-2026">
+  <meta property="og:site_name" content="ThreadGrab">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-11-28">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Reddit Encerrou o RSS em 13 de Novembro de 2026: O Que Substitui">
+  <meta name="twitter:description" content="O Reddit encerrou o RSS em 13 de novembro de 2026 sem substituto para leitores de feed. Arctic Shift, Devvit e o novo /rss do Bluesky: o que funciona.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; line-height: 1.6; }
+    header { padding: 20px 24px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1a1a1a; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .logo span { color: #20d5ec; }
+    .lang-bar { margin-left: auto; display: flex; gap: 6px; }
+    .lang-bar a { color: #888; text-decoration: none; font-size: 0.85rem; padding: 4px 8px; border-radius: 4px; }
+    .lang-bar a:hover, .lang-bar a.active { color: #fff; background: #222; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+    .breadcrumb { color: #666; font-size: 0.85rem; margin-bottom: 24px; }
+    .breadcrumb a { color: #20d5ec; text-decoration: none; }
+    h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.25; margin-bottom: 12px; }
+    h1 span { color: #20d5ec; }
+    .meta { color: #888; font-size: 0.9rem; margin-bottom: 32px; }
+    h2 { font-size: 1.4rem; margin: 36px 0 16px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 12px; }
+    p { margin-bottom: 16px; color: #ccc; }
+    a { color: #20d5ec; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #222; }
+    th { color: #20d5ec; font-weight: 600; }
+    td { color: #ccc; }
+    pre { background: #1a1a1a; border-radius: 8px; padding: 16px; overflow-x: auto; margin: 16px 0 24px; }
+    pre code { font-family: 'SF Mono', Monaco, monospace; font-size: 0.85rem; color: #e0e0e0; }
+    ul { margin: 0 0 16px 20px; color: #ccc; }
+    li { margin-bottom: 8px; }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+    .faq-item p { color: #aaa; font-size: 0.95rem; }
+    .related { background: #141414; border: 1px solid #1f1f1f; border-radius: 10px; padding: 18px 22px; margin: 28px 0; }
+    .related h3 { margin-top: 0; }
+    .related ul { list-style: none; padding: 0; margin: 0; }
+    .related a { text-decoration: none; }
+    .cta { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border-radius: 12px; padding: 28px; margin: 32px 0 24px; }
+    .cta h3 { margin-top: 0; margin-bottom: 8px; color: #fff; }
+    .cta-btn { display: inline-block; margin-top: 12px; padding: 10px 22px; background: #20d5ec; color: #000; font-weight: 600; border-radius: 6px; text-decoration: none; }
+    footer { border-top: 1px solid #1a1a1a; padding: 24px; text-align: center; color: #666; font-size: 0.85rem; }
+    footer a { color: #888; text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: #20d5ec; }
+    .sources { color: #777; font-size: 0.88rem; line-height: 1.7; }
+    .sources a { color: #20d5ec; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="/pt/">Thread<span>Grab</span></a>
+    <div class="lang-bar">
+      <a href="https://threadgrab.com/en/blog/reddit-rss-shutdown-archive-alternatives-2026">EN</a>
+      <a href="https://threadgrab.com/pt/blog/reddit-rss-shutdown-archive-alternatives-2026" class="active">PT</a>
+      <a href="https://threadgrab.com/id/blog/reddit-rss-shutdown-archive-alternatives-2026">ID</a>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb">
+      <a href="/pt/">Home</a> &rsaquo; <a href="/pt/blog/">Blog</a> &rsaquo; Reddit Encerrou o RSS em 13 de Novembro de 2026: O Que Substitui
+    </div>
+
+    <h1>O Reddit Encerrou o RSS em 13 de Novembro de 2026: <span>O Que Substitui</span></h1>
+    <p class="meta">28 de Novembro, 2026 &middot; 11 min de leitura &middot; Guia</p>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Reddit Encerrou o RSS em 13 de Novembro de 2026: O Que Substitui",
+  "description": "O Reddit encerrou o RSS em 13 de novembro de 2026 sem substituto para leitores de feed. Arctic Shift, Devvit e o novo /rss do Bluesky: o que funciona.",
+  "datePublished": "2026-11-28",
+  "dateModified": "2026-11-28",
+  "author": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/pt/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/pt/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://threadgrab.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://threadgrab.com/pt/blog/reddit-rss-shutdown-archive-alternatives-2026"
+  }
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://threadgrab.com/pt/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://threadgrab.com/pt/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Reddit Encerrou o RSS em 13 de Novembro de 2026: O Que Substitui",
+      "item": "https://threadgrab.com/pt/blog/reddit-rss-shutdown-archive-alternatives-2026"
+    }
+  ]
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O Reddit encerrou o RSS de vez?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. O endpoint de feed de subreddit agora retorna HTTP 404 Not Found. O Reddit definiu o encerramento para 13 de novembro de 2026 e afirma com todas as letras que não há substituto para leitores de feed fora de uma comunidade que você modere."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ainda consigo extrair dados do Reddit depois da migração da API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim, com um aplicativo registrado na Plataforma de Desenvolvedores do Reddit. Novos pedidos de acesso à API pública deixaram de ser aceitos em 31 de outubro de 2026. A remoção começa em 12 de janeiro de 2027 para aplicativos e usuários que não se registraram, e o acesso público restante termina em março de 2027."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Meu leitor de feed vai perceber ou vai quebrar em silêncio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vai quebrar em silêncio, do pior jeito. O old.reddit.com ainda responde com HTTP 200, mas entrega uma página HTML em vez de um feed. Um leitor que verifica apenas o código de status mantém uma assinatura que nunca mais atualiza."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O RSS do Bluesky também mudou?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. O caminho antigo devolve HTML para qualquer handle, inclusive handles que não existem. O feed agora fica em outro caminho e devolve um documento RSS 2.0 de verdade. Nosso guia de RSS de junho de 2026 ainda mostra o caminho antigo, e corrigimos isso neste artigo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O substituto Discord Relay funciona para leitores comuns?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. O Discord Relay é um aplicativo Devvit para equipes de moderação. O Reddit é explícito: não há substituto para feeds RSS usados fora de uma comunidade que você modere. Quem faz arquivamento em geral precisa descer para a camada de dados."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quais arquivos de terceiros do Reddit ainda respondem?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O Arctic Shift responde e devolvia posts e comentários datados de 28 de novembro de 2026 no momento do teste. O PullPush estava limitando requisições durante o teste, e o endpoint legado do PushShift agora retorna HTTP 403."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que eu mudo primeiro no meu próprio pipeline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mude a verificação de saúde primeiro. Valide o tipo de conteúdo e o corpo da resposta, não apenas o código de status, e faça o pipeline falhar quando uma URL de feed deixar de devolver um documento com elemento raiz de feed."
+      }
+    }
+  ]
+}
+    </script>
+
+<p>Em 30 de setembro de 2026, o Reddit publicou o mesmo anúncio duas vezes: uma vez para moderadores no r/modnews e outra para desenvolvedores no r/redditdev. Os dois posts carregavam um prazo que importava mais do que todos os outros. O Reddit pararia de dar suporte a feeds RSS em <strong>13 de novembro de 2026</strong>, e deu 44 dias para os leitores perceberem.</p>
+
+<p>Quinze dias depois desse prazo, as URLs de feed sumiram. Uma requisição para <code>https://www.reddit.com/r/programming/.rss</code> retorna HTTP 404 Not Found, e o mesmo vale para os feeds de listagem por subreddit. A mudança não veio com cabeçalho de depreciação, banner de encerramento ou redirecionamento para um novo endpoint. Não há para onde redirecionar. O changelog do próprio Reddit resume em uma frase: <em>"If you use RSS for feeds outside of a community you moderate, there is no replacement."</em></p>
+
+<p>É esse trecho que importa para quem arquiva conteúdo social. Leitores de feed e clientes de API vivem em dois mundos diferentes, e o Reddit acabou de fechar a porta de um deles enquanto estreitava discretamente o outro. A consequência prática não é que o Reddit sumiu. É que um caminho de ingestão específico, do qual talvez você dependesse há anos, deixou de existir, e o pipeline em volta dele precisa descer um nível, de feeds para dados.</p>
+
+<p>Abaixo está o que aconteceu de fato, como está a linha do tempo da migração da API, quais arquivos de terceiros ainda respondem e os dois modos de falha que vão corromper seu arquivo silenciosamente se você verificar apenas códigos de status HTTP.</p>
+
+<h2>O que aconteceu em 13 de novembro de 2026</h2>
+
+<p>O changelog do Reddit de 8 de outubro de 2026 traz duas entradas diferentes, que as pessoas costumam ler como uma só. Não são a mesma coisa, e a diferença decide o que você precisa corrigir.</p>
+
+<p>A primeira entrada, sob o título "RSS feed support ending", diz que o Reddit deixará de dar suporte a feeds RSS em 13 de novembro de 2026, indica equipes de moderação para o aplicativo Devvit Discord Relay como forma de alertas comuns de moderação e acrescenta a frase sobre não haver substituto para quem usa RSS fora de uma comunidade que modera. A segunda entrada, "Moving API apps and bots to the Developer Platform", trata da Data API e carrega uma linha do tempo totalmente separada, em três etapas.</p>
+
+<p>A razão declarada para o encerramento do RSS é a mesma que justifica a migração da API. O anúncio no r/modnews caracterizou o RSS como uma superfície que se tornou alvo comum de coleta em larga escala e abuso automatizado, e o changelog descreve a mudança da API como parte de esforços para reduzir coleta e abuso. A virada não é o abandono da coleta como política. É o contrário: o Reddit está fechando as portas baratas, sem autenticação e publicamente descobríveis, e concentrando o acesso em aplicativos registrados em sua própria Plataforma de Desenvolvedores, onde cada requisição carrega um token e uma identidade de aplicativo.</p>
+
+<p>A linha do tempo não começou em setembro. Em 28 de maio de 2026, um administrador do Reddit publicou no r/modnews pedindo que equipes de moderação descrevessem como usavam feeds RSS, observando que os feeds eram mais uma superfície comum para coleta. Essa pesquisa foi o movimento de abertura, e o encerramento de 30 de setembro foi o fechamento. O texto da Open RSS de 22 de junho de 2026 cobre esse antecedente em detalhe e torna visível o padrão anterior: o Reddit já havia encarecido o acesso aberto para desenvolvedores em 2025, cortando uma onda de clientes de terceiros, e havia removido alguns endpoints de dados no anúncio de maio.</p>
+
+<h2>A migração da API tem seu próprio relógio de três etapas</h2>
+
+<p>Se a sua ingestão passa pela Data API e não por RSS, você tem mais tempo, mas as datas são rígidas e a primeira já passou.</p>
+
+<table>
+<thead><tr><th>Data</th><th>O que acontece</th><th>O que significa para você</th></tr></thead>
+<tbody>
+<tr><td>31 de outubro de 2026</td><td>Novos pedidos de acesso à API pública deixam de ser aceitos</td><td>O registro está fechado para novatos. Esta data passou há 28 dias, então um aplicativo novo não consegue mais obter acesso público.</td></tr>
+<tr><td>12 de janeiro de 2027</td><td>A remoção do acesso à API começa para aplicativos e usuários que não se registraram nem responderam ao contato do Reddit</td><td>45 dias a partir de hoje. Clientes não registrados começam a perder acesso em etapas.</td></tr>
+<tr><td>Março de 2027</td><td>Todo o acesso público restante termina</td><td>Entre 93 e 123 dias a partir de hoje, dependendo da data exata dentro de março.</td></tr>
+</tbody>
+</table>
+
+<p>O destino é o Devvit, a Plataforma de Desenvolvedores do Reddit, e a migração não é uma cópia do fluxo OAuth antigo. Aplicativos são declarados em um arquivo <code>devvit.json</code>, e aplicativos que precisam chamar um serviço externo usam a capacidade External Endpoints: tokens de callback para trabalhos que retornam um resultado depois, tokens gerenciados para serviços que chamam o seu aplicativo. Os dois tipos de token começam com <code>devvit_at_</code>. Endpoints externos aceitam corpos de requisição de até 10 megabytes e são limitados a 5 requisições por segundo, e a capacidade tem acesso limitado, então é preciso solicitar por um formulário em vez de simplesmente ativá-la.</p>
+
+<p>Equipes de moderação ganham um substituto que funciona de verdade no Discord Relay, um aplicativo Devvit que envia alertas da fila de moderação para um canal do Discord ou do Slack. O guia de configuração do Reddit diz que não é preciso saber programar e que a configuração leva cerca de 15 a 20 minutos depois de obter o acesso. Esse é um caminho de migração real, e também tem escopo bem apertado: moderação. Ele não resolve arquivamento em geral.</p>
+
+<h2>As duas armadilhas que quebram um pipeline em silêncio</h2>
+
+<p>Este é o modo de falha que vale a pena desenhar em volta. Quando uma URL de feed morre, normalmente ela não morre com alarde. Ela morre de uma de duas formas, e as duas podem deixar você achando que seu arquivo está saudável.</p>
+
+<table>
+<thead><tr><th>Endpoint</th><th>Status</th><th>Tipo de conteúdo</th><th>É um feed de verdade?</th></tr></thead>
+<tbody>
+<tr><td>www.reddit.com/r/programming/.rss</td><td>404 Not Found</td><td>nenhum</td><td>Não. Falha barulhenta, pelo menos.</td></tr>
+<tr><td>old.reddit.com/r/programming/.rss</td><td>200 OK</td><td>text/html</td><td>Não. Serve uma página HTML de 342 KB com o título "Welcome to Reddit".</td></tr>
+<tr><td>bsky.app/profile/handle.rss</td><td>200 OK</td><td>text/html</td><td>Não. Devolve o mesmo shell de app de 27.903 bytes para qualquer handle, inclusive handles inexistentes.</td></tr>
+<tr><td>bsky.app/profile/handle/rss</td><td>200 OK</td><td>application/xml</td><td>Sim. Um documento RSS 2.0 de verdade.</td></tr>
+</tbody>
+</table>
+
+<p>O caso do old.reddit.com é o mais traiçoeiro, porque devolve 200. Um leitor de feed que verifica apenas o código de status vai manter com alegria uma assinatura que nunca mais atualiza, e como a página é um documento HTML válido com título e barra de navegação, alguns parsers nem sequer acusam erro. O caso do Bluesky é uma variante da mesma armadilha com uma história de descoberta mais amigável, e é o motivo pelo qual a verificação de saúde abaixo olha o corpo da resposta e não apenas o status.</p>
+
+<p>Então a primeira mudança em qualquer pipeline não é encontrar uma nova URL de feed. É tornar a verificação existente honesta. Um endpoint de feed precisa ser validado procurando um elemento raiz de feed no corpo da resposta.</p>
+
+<pre><code>#!/usr/bin/env bash
+# 1. Verify a feed endpoint by CONTENT, not by status code.
+#    old.reddit.com/r/PROG/.rss returns 200 with an HTML page - this catches it.
+check_feed() {
+  local url="$1"
+  local body
+  body=$(curl -sL --max-time 20 -A "Mozilla/5.0" "$url")
+  if printf '%s' "$body" | head -c 400 | grep -qE "&lt;(rss|feed)[ &gt;]"; then
+    echo "OK    $url"
+  else
+    echo "DEAD  $url (no feed root element)"
+  fi
+}
+
+check_feed "https://www.reddit.com/r/programming/.rss"
+check_feed "https://old.reddit.com/r/programming/.rss"
+check_feed "https://bsky.app/profile/bsky.app.rss"
+check_feed "https://bsky.app/profile/bsky.app/rss"
+check_feed "https://mastodon.social/@Gargron.rss"</code></pre>
+
+<h2>O que ainda responde: a camada de arquivo</h2>
+
+<p>O feed sumiu, mas os dados de posts e comentários por baixo dele não sumiram junto. É essa camada que ferramentas de arquivamento social realmente querem, porque um feed entrega uma janela móvel dos itens mais recentes, enquanto um arquivo entrega histórico com carimbos de tempo, pontuações e contagens de comentários.</p>
+
+<table>
+<thead><tr><th>Serviço</th><th>Formato do endpoint</th><th>Status em 28 de novembro de 2026</th></tr></thead>
+<tbody>
+<tr><td>Arctic Shift</td><td>API JSON pública, posts e comentários, filtrável por subreddit e data</td><td>Funcionando. Devolveu posts e comentários com data de poucas horas antes do teste, incluindo um comentário datado de 28 de novembro de 2026 às 02:11 UTC.</td></tr>
+<tr><td>PullPush</td><td>API JSON pública, submissões e comentários</td><td>Vivo, mas limitando requisições. As duas famílias de endpoint retornaram HTTP 429 durante o teste.</td></tr>
+<tr><td>PushShift legado</td><td>Endpoints de busca api.pushshift.io</td><td>Morto para esse uso. Retorna HTTP 403 Forbidden; o domínio principal pushshift.io agora serve uma página NCRI sem relação.</td></tr>
+<tr><td>Reddit Data API</td><td>oauth.reddit.com, exige token</td><td>Funcionando para aplicativos registrados. A remoção começa em 12 de janeiro de 2027 para clientes não registrados.</td></tr>
+</tbody>
+</table>
+
+<p>O Arctic Shift é o que respondeu de forma limpa durante o teste, e o formato da resposta é o que você esperaria de um arquivo de verdade, e não de um feed. Cada registro de post traz id, subreddit, author, title, created_utc, score, num_comments e permalink, e cada registro de comentário traz body, author e seus próprios identificadores. Dá para filtrar por data com um parâmetro after, que é exatamente o que um job de backfill precisa.</p>
+
+<p>O Mastodon, em contraste, manteve seu RSS funcionando. O feed da instância em <code>https://mastodon.social/@Gargron.rss</code> ainda devolve um documento <code>application/rss+xml</code> genuíno. A web social não desligou os feeds. O Reddit desligou o seu.</p>
+
+<h2>Migrando um pipeline de arquivo</h2>
+
+<p>A migração tem duas metades, e vale a pena fazer nesta ordem. Primeiro, faça a verificação de saúde detectar a falha corretamente, porque até você fazer isso não dá para distinguir uma falha de migração de um pipeline silencioso. Segundo, aponte os feeds que sobreviveram, o que na prática significa a mudança de caminho do Bluesky.</p>
+
+<p>Para a mudança do Bluesky, a alteração é pequena e o raio de impacto é grande. O caminho ganhou uma barra antes do segmento do feed, e o caminho antigo não retorna erro, e é por isso que os arquivos continuam funcionando enquanto coletam nada em silêncio.</p>
+
+<pre><code>#!/usr/bin/env python3
+# 2. Pull Reddit history from the archive layer, not from a feed.
+#    Arctic Shift returns full post records with timestamps and scores.
+import json
+import urllib.parse
+import urllib.request
+
+API = "https://arctic-shift.photon-reddit.com/api/posts/search"
+params = urllib.parse.urlencode({
+    "subreddit": "programming",
+    "after": "2026-11-01",
+    "limit": 50,
+})
+req = urllib.request.Request(API + "?" + params, headers={"User-Agent": "Mozilla/5.0"})
+with urllib.request.urlopen(req, timeout=30) as resp:
+    posts = json.loads(resp.read().decode("utf-8")).get("data", [])
+
+for post in posts:
+    print(post.get("created_utc"), post.get("author"), post.get("title", "")[:60])
+print("fetched", len(posts), "posts")</code></pre>
+
+<p>Para o próprio Reddit, substitua a leitura do feed por uma consulta com data contra um arquivo ou um aplicativo registrado, e grave a resposta bruta em disco antes de fazer o parse. Manter o JSON bruto significa que uma correção futura de parser não exige refazer o histórico que talvez você já não consiga pedir.</p>
+
+<pre><code>#!/usr/bin/env bash
+# 3. Store the RAW payload plus provenance next to every archived item.
+#    Keep the JSON so a future parser fix never needs a re-fetch.
+set -euo pipefail
+
+mkdir -p archive/reddit/programming
+STAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+OUT="archive/reddit/programming/${STAMP}.json"
+
+curl -sL --max-time 30 -A "Mozilla/5.0"   "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=programming&amp;limit=50&amp;sort=desc"   -o "$OUT"
+
+cat &gt; "${OUT%.json}.provenance.yml" &lt;&lt;EOF
+source_url: https://arctic-shift.photon-reddit.com/api/posts/search
+subreddit: programming
+captured_at: ${STAMP}
+raw_payload: $(basename "$OUT")
+EOF
+
+echo "wrote $OUT"
+echo "wrote ${OUT%.json}.provenance.yml"</code></pre>
+
+<p>Dois hábitos fazem a diferença entre um arquivo em que você pode confiar e um em que não pode. Arquive a resposta da API em vez da página renderizada, para guardar os campos de que você precisa sem depender de um layout. E registre a proveniência ao lado de cada artefato, porque quando uma URL deixa de resolver, a pergunta que importa não é o que a página dizia, e sim quando você capturou e de onde veio.</p>
+
+<h2>Corrigindo nosso guia de RSS de junho de 2026</h2>
+
+<p>O ThreadGrab publicou <a href="/pt/blog/rss-revival-2026-bluesky-feeds">Revival do RSS 2026: Como o Bluesky Salvou a Web</a> em 28 de junho de 2026. O texto argumenta que o RSS estava voltando porque as plataformas para as quais as pessoas fugiam tinham implementado, e documenta o endpoint de feed do Bluesky como <code>https://bsky.app/profile/{handle}.rss</code>.</p>
+
+<p>Duas coisas nesse texto agora estão erradas, e ambas importam. O caminho mudou, e nos nossos testes o caminho antigo devolve um shell HTML com HTTP 200 para qualquer handle, o que é uma falha pior que um 404 porque não se anuncia. E, no plano mais amplo, o enquadramento de "o RSS voltou" perdeu justamente o caso mais importante no mesmo trimestre: o Reddit, a maior plataforma social que já entregou um feed utilizável, desligou os próprios feeds em 13 de novembro de 2026 sem substituto para leitores.</p>
+
+<p>Estamos deixando o artigo original no lugar em vez de reescrevê-lo silenciosamente, porque o raciocínio dele era sólido quando foi escrito e o mundo mudou embaixo dele. Mas a orientação dentro dele não deve ser seguida como publicada, e o endpoint do Bluesky é a coisa mais provável, em todo o texto, de mandar um leitor para um caminho quebrado.</p>
+
+<h2>Onde isso se encaixa em um fluxo de conteúdo social</h2>
+
+<p>A lição mais ampla é sobre onde você coloca a dependência. Um feed é uma camada de conveniência sobre uma camada de dados, e camadas de conveniência são retiradas pela plataforma que as possui. O Reddit fez isso com educação, com 44 dias de aviso e um caminho de migração documentado para desenvolvedores, mas a retirada ainda quebrou todo leitor que não fosse moderador.</p>
+
+<p>Para quem arquiva conteúdo social, o padrão durável é o que sobreviveu a isso: capture na camada de API ou de arquivo, guarde os payloads brutos, guarde a URL de origem e o horário de captura com cada artefato, e trate qualquer URL de feed como cache, e não como sistema de registro. Feeds são ótimos para descoberta e péssimos para arquivos, e o Reddit acabou de tornar essa distinção aplicável.</p>
+
+<h2>FAQ</h2>
+
+<div class="faq-item"><h3>O Reddit encerrou o RSS de vez?</h3><p>Sim. O endpoint de feed de subreddit agora retorna HTTP 404 Not Found. O Reddit definiu o encerramento para 13 de novembro de 2026 e afirma com todas as letras que não há substituto para leitores de feed fora de uma comunidade que você modere.</p></div>
+<div class="faq-item"><h3>Ainda consigo extrair dados do Reddit depois da migração da API?</h3><p>Sim, com um aplicativo registrado na Plataforma de Desenvolvedores do Reddit. Novos pedidos de acesso à API pública deixaram de ser aceitos em 31 de outubro de 2026. A remoção começa em 12 de janeiro de 2027 para aplicativos e usuários que não se registraram, e o acesso público restante termina em março de 2027.</p></div>
+<div class="faq-item"><h3>Meu leitor de feed vai perceber ou vai quebrar em silêncio?</h3><p>Vai quebrar em silêncio, do pior jeito. O old.reddit.com ainda responde com HTTP 200, mas entrega uma página HTML em vez de um feed. Um leitor que verifica apenas o código de status mantém uma assinatura que nunca mais atualiza.</p></div>
+<div class="faq-item"><h3>O RSS do Bluesky também mudou?</h3><p>Sim. O caminho antigo devolve HTML para qualquer handle, inclusive handles que não existem. O feed agora fica em outro caminho e devolve um documento RSS 2.0 de verdade. Nosso guia de RSS de junho de 2026 ainda mostra o caminho antigo, e corrigimos isso neste artigo.</p></div>
+<div class="faq-item"><h3>O substituto Discord Relay funciona para leitores comuns?</h3><p>Não. O Discord Relay é um aplicativo Devvit para equipes de moderação. O Reddit é explícito: não há substituto para feeds RSS usados fora de uma comunidade que você modere. Quem faz arquivamento em geral precisa descer para a camada de dados.</p></div>
+<div class="faq-item"><h3>Quais arquivos de terceiros do Reddit ainda respondem?</h3><p>O Arctic Shift responde e devolvia posts e comentários datados de 28 de novembro de 2026 no momento do teste. O PullPush estava limitando requisições durante o teste, e o endpoint legado do PushShift agora retorna HTTP 403.</p></div>
+<div class="faq-item"><h3>O que eu mudo primeiro no meu próprio pipeline?</h3><p>Mude a verificação de saúde primeiro. Valide o tipo de conteúdo e o corpo da resposta, não apenas o código de status, e faça o pipeline falhar quando uma URL de feed deixar de devolver um documento com elemento raiz de feed.</p></div>
+
+<h2>O ponto final</h2>
+
+<p>O encerramento do RSS do Reddit acabou, e não foi uma limitação temporária. As URLs de feed por subreddit retornam 404, as equivalentes no old.reddit.com retornam 200 servindo HTML, e o caminho da API está se estreitando em etapas até uma remoção em 12 de janeiro de 2027 para clientes não registrados e um desligamento público completo em março de 2027.</p>
+
+<p>Se o seu pipeline lê feeds, a primeira coisa a fazer é consertar a verificação de saúde, porque dois dos três caminhos mortos parecem vivos para uma verificação por código de status. A segunda é apontar o Bluesky para o novo caminho. A terceira é descer a ingestão do Reddit para um arquivo JSON como o Arctic Shift, ou para um aplicativo Devvit registrado, se você tiver um. Se você se registrou antes de 31 de outubro, tem fôlego. Se não, a camada de arquivo é o caminho prático.</p>
+
+<p>E se você arquivava feeds porque alguém disse que feed era a escolha resistente, essa orientação expirou. O Reddit era o maior feed social ainda sendo entregue em 2026, e desligou o próprio com uma entrada de changelog e uma frase explicando que não há substituto.</p>
+<div class="related"><h3>Related on ThreadGrab</h3><ul><li><a href="/pt/blog/rss-revival-2026-bluesky-feeds">Revival do RSS 2026: Como o Bluesky Salvou a Web</a></li>
+<li><a href="/pt/blog/social-media-content-backup-strategy-2026">Estratégia de Backup de Conteúdo de Mídias Sociais 2026</a></li>
+<li><a href="/pt/blog/x-thread-archiving-tools-2026">Arquivamento de Threads do X em 2026: 5 Ferramentas Comparadas</a></li>
+<li><a href="/pt/blog/bluesky-post-archiving-solutions-2026">Arquivamento de Posts do Bluesky 2026: 5 Maneiras de Salvar Posts, Threads e Feeds</a></li>
+<li><a href="/pt/blog/tweet-md-stable-archive-landscape-2026">Tweet.md Estável 2026: Quando Nada Mudou, o que Aprendemos?</a></li></ul></div>
+
+<div class="cta">
+  <h3>Arquive a resposta da API, não o feed</h3>
+  <p style="margin-bottom: 8px;">O ThreadGrab guarda páginas sociais renderizadas com a URL de origem e o horário de captura, então uma URL de feed quebrada nunca significa um post perdido.</p>
+  <a href="/pt/" class="cta-btn">Testar o ThreadGrab</a>
+</div>
+
+<div class="sources">
+<p><strong>Fontes primárias</strong></p>
+<ul>
+<li><a href="https://support.reddithelp.com/hc/en-us/articles/54353370049684-Changelog-October-8-2026">Central de Ajuda do Reddit &mdash; Changelog de 8 de outubro de 2026: "RSS feed support ending" e "Moving API apps and bots to the Developer Platform"</a></li>
+<li><a href="https://support.reddithelp.com/hc/en-us/articles/54058188280852-Setting-up-mod-alerts-in-Discord-or-Slack">Central de Ajuda do Reddit &mdash; Como configurar alertas de moderação no Discord ou Slack (guia do Discord Relay)</a></li>
+<li><a href="https://www.reddit.com/r/modnews/comments/1wubgvt/continuing_our_infrastructure_updates_whats/">r/modnews &mdash; Continuando nossas atualizações de infraestrutura (anúncio aos moderadores, 30 de setembro de 2026)</a></li>
+<li><a href="https://www.reddit.com/r/redditdev/comments/1wubcvf/moving_data_api_apps_to_the_developer_platform/">r/redditdev &mdash; Moving Data API apps to the Developer Platform (linha do tempo da migração)</a></li>
+<li><a href="https://developers.reddit.com/docs/">Reddit for Developers &mdash; Documentação do Devvit (Reddit Developer Platform)</a></li>
+<li><a href="https://developers.reddit.com/docs/capabilities/server/external-endpoints">Reddit for Developers &mdash; External Endpoints: tokens de callback e gerenciados, limites de requisição</a></li>
+<li><a href="https://developers.reddit.com/app-registration">Reddit for Developers &mdash; Registro de aplicativo</a></li>
+<li><a href="https://developers.reddit.com/apps/discord-relay">Reddit for Developers &mdash; Discord Relay (aplicativo Devvit para alertas de moderação)</a></li>
+<li><a href="https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=programming&limit=1">Arctic Shift &mdash; API pública de arquivamento do Reddit (posts e comentários, testado ao vivo em 28 de novembro de 2026)</a></li>
+<li><a href="https://bsky.app/profile/bsky.app/rss">Bluesky &mdash; feed RSS no caminho atual /profile/handle/rss</a></li>
+<li><a href="https://mastodon.social/@Gargron.rss">Mastodon &mdash; feed RSS da instância, inalterado e ainda servindo application/rss+xml</a></li>
+</ul>
+<p><strong>Leitura secundária</strong></p>
+<ul>
+<li><a href="https://openrss.org/blog/go-easy-on-the-feeds-reddit">Open RSS &mdash; Go easy on the feeds, Reddit (22 de junho de 2026; cobre a postagem de pesquisa de 28 de maio de 2026)</a></li>
+<li><a href="https://gattyworks.com/news/reddit-ends-rss-feeds-and-public-api">GattyWorks &mdash; Reddit RSS and Public API Shutdown Dates (2026)</a></li>
+</ul>
+</div>
+
+  </main>
+  <footer>
+    <a href="/pt/">Home</a>
+    <a href="/pt/blog/">Blog</a>
+    <a href="/pt/about/">About</a>
+    <a href="/pt/privacy/">Privacy</a>
+    <span style="margin-left:12px;">&copy; 2026 ThreadGrab</span>
+  </footer>
+</body>
+</html>
