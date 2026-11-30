@@ -1,0 +1,143 @@
+// Shared helpers for magic-link auth (ThreadGrab).
+// Pages Functions runtime: Web Crypto + D1 + KV bindings from env.
+// Files starting with _ are ignored by the Pages Functions router.
+
+export function nowSec() {
+  return Math.floor(Date.now() / 1000);
+}
+
+export function randomToken() {
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  let s = '';
+  for (const b of bytes) s += String.fromCharCode(b);
+  return btoa(s).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+}
+
+export async function sha256Hex(text) {
+  const data = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(data)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+export function jsonResponse(body, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  });
+}
+
+export function sessionCookie(token) {
+  return `tg_session=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000`;
+}
+
+export function parseSessionCookie(request) {
+  const cookie = request.headers.get('Cookie') || '';
+  const m = cookie.match(/(?:^|;\s*)tg_session=([^;]+)/);
+  return m ? m[1] : null;
+}
+
+export async function getOrCreateUser(db, email) {
+  const existing = await db.prepare('SELECT * FROM users WHERE email = ?').bind(email).first();
+  if (existing) return existing;
+  const id = crypto.randomUUID();
+  try {
+    await db.prepare(
+      "INSERT INTO users (id, email, created_at, plan, credits_balance) VALUES (?, ?, ?, 'free', 0)"
+    ).bind(id, email, nowSec()).run();
+  } catch (_) {
+    // Lost a race with a parallel sign-in for the same email; re-read.
+    const raced = await db.prepare('SELECT * FROM users WHERE email = ?').bind(email).first();
+    if (raced) return raced;
+    throw _;
+  }
+  return { id, email };
+}
+
+export async function createMagicToken(db, userId) {
+  const raw = randomToken();
+  const hash = await sha256Hex(raw);
+  await db.prepare(
+    'INSERT INTO magic_tokens (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)'
+  ).bind(hash, userId, nowSec(), nowSec() + 15 * 60).run();
+  return raw;
+}
+
+export async function createSession(db, userId) {
+  const raw = randomToken();
+  const hash = await sha256Hex(raw);
+  await db.prepare(
+    'INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)'
+  ).bind(hash, userId, nowSec(), nowSec() + 30 * 24 * 3600).run();
+  return raw;
+}
+
+export async function getSession(db, request) {
+  const raw = parseSessionCookie(request);
+  if (!raw) return null;
+  const hash = await sha256Hex(raw);
+  const row = await db.prepare('SELECT * FROM sessions WHERE token_hash = ?').bind(hash).first();
+  if (!row || row.expires_at <= nowSec()) return null;
+  // Rolling expiry: extend when under 7 days remain.
+  if (row.expires_at - nowSec() < 7 * 24 * 3600) {
+    await db.prepare('UPDATE sessions SET expires_at = ? WHERE token_hash = ?')
+      .bind(nowSec() + 30 * 24 * 3600, hash).run();
+  }
+  const user = await db.prepare('SELECT * FROM users WHERE id = ?').bind(row.user_id).first();
+  return user ? { user, tokenHash: hash } : null;
+}
+
+const FROM_EMAIL = 'noreply@threadgrab.com';
+const MAGIC_SUBJECT = 'Sign in to ThreadGrab';
+
+function magicBody(link) {
+  return `Click this link to sign in to ThreadGrab (expires in 15 minutes):\n\n${link}\n\nIf you did not request this, ignore this email.`;
+}
+
+async function sendViaResend(env, email, link) {
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: `ThreadGrab <${FROM_EMAIL}>`,
+      to: [email],
+      subject: MAGIC_SUBJECT,
+      text: magicBody(link),
+    }),
+  });
+  return res.ok;
+}
+
+async function sendViaMailChannels(email, link) {
+  const res = await fetch('https://api.mailchannels.net/tx/v1/send', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      personalizations: [{ to: [{ email }] }],
+      from: { email: FROM_EMAIL, name: 'ThreadGrab' },
+      subject: MAGIC_SUBJECT,
+      content: [{ type: 'text/plain', value: magicBody(link) }],
+    }),
+  });
+  return res.ok;
+}
+
+// Returns { ok: true } or { ok: false, reason: 'not_configured' | 'send_failed' }.
+// Resend wins when RESEND_API_KEY is set; otherwise MailChannels (Cloudflare
+// Email Sending) is attempted. Both need dashboard setup first:
+// - Resend: verified sending domain + RESEND_API_KEY Pages secret.
+// - MailChannels: Email Sending enabled + SPF/DKIM for threadgrab.com.
+// Neither is configured as of 2026-11-30 (no Resend key exists; DNS has no
+// MailChannels SPF/DKIM), so sends fail closed until one is set up.
+export async function sendMagicLink(env, email, link) {
+  try {
+    if (env.RESEND_API_KEY) {
+      return (await sendViaResend(env, email, link)) ? { ok: true } : { ok: false, reason: 'send_failed' };
+    }
+    return (await sendViaMailChannels(email, link)) ? { ok: true } : { ok: false, reason: 'not_configured' };
+  } catch (_) {
+    return { ok: false, reason: 'send_failed' };
+  }
+}

@@ -45,7 +45,7 @@ function jsonResponse(body, status = 200, extraHeaders = {}) {
  * silently allow unlimited upstream calls.
  */
 async function checkRateLimit(env, clientIp) {
-  if (!env.RATE_LIMIT) {
+  if (!env.THREADGRAB_KV) {
     return { success: false, failClosed: true };
   }
   const key = `rl:${clientIp}`;
@@ -54,7 +54,7 @@ async function checkRateLimit(env, clientIp) {
 
   let current = 0;
   try {
-    const stored = await env.RATE_LIMIT.get(key);
+    const stored = await env.THREADGRAB_KV.get(key);
     current = stored ? parseInt(stored, 10) : 0;
     if (Number.isNaN(current)) current = 0;
   } catch (err) {
@@ -66,7 +66,7 @@ async function checkRateLimit(env, clientIp) {
     // Compute reset time from metadata.expiration if available, else now + ttl
     let resetAt = Date.now() + ttl * 1000;
     try {
-      const meta = await env.RATE_LIMIT.getWithMetadata(key);
+      const meta = await env.THREADGRAB_KV.getWithMetadata(key);
       if (meta?.metadata?.resetAt) resetAt = meta.metadata.resetAt;
     } catch (_) { /* ignore */ }
     return { success: false, remaining: 0, resetAt };
@@ -76,7 +76,7 @@ async function checkRateLimit(env, clientIp) {
   const next = current + 1;
   const resetAt = Date.now() + ttl * 1000;
   try {
-    await env.RATE_LIMIT.put(key, String(next), {
+    await env.THREADGRAB_KV.put(key, String(next), {
       expirationTtl: ttl,
       metadata: { resetAt },
     });

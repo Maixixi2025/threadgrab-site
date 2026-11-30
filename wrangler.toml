@@ -19,3 +19,15 @@ pages_build_output_dir = "."
 # [[kv_namespaces]]
 # binding = "RATE_LIMIT"
 # id = "b974e269f43f4e49b0aaa06fb824477b"
+
+# D1 + KV bindings (2026-11-30): created via API after token permissions
+# were granted. Dashboard binding (Pages project Settings > Functions)
+# still pending — wrangler.toml alone does not bind for Pages deploys.
+[[d1_databases]]
+binding = "DB"
+database_name = "threadgrab-db"
+database_id = "ec98f771-73b9-4910-8170-d07f7ed1ac30"
+
+[[kv_namespaces]]
+binding = "THREADGRAB_KV"
+id = "07dcff6431c34e03976c64ce56ddf85b"
