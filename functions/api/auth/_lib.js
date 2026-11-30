@@ -110,9 +110,11 @@ async function sendViaResend(env, email, link) {
   return res.ok;
 }
 
-// Cloudflare Email Sending binding (wrangler.toml [[send_email]] EMAIL).
-// Enabled in the dashboard 2026-11-30. The direct MailChannels tx API
-// without an API key returns 401, so the binding is the only working path.
+// Cloudflare Email Sending binding (EMAIL). Pages wrangler.toml does NOT
+// support send_email (build fails validation) -- add the binding in the
+// dashboard (Settings > Bindings). Until then env.EMAIL is undefined and
+// sends fail closed. The direct MailChannels tx API without an API key
+// returns 401, so the binding is the only working path.
 async function sendViaEmailBinding(env, email, link) {
   if (!env.EMAIL) return false;
   const mime = [
@@ -129,11 +131,13 @@ async function sendViaEmailBinding(env, email, link) {
 
 // Returns { ok: true } or { ok: false, reason: 'not_configured' | 'send_failed' }.
 // Resend wins when RESEND_API_KEY is set; otherwise the Cloudflare Email
-// Sending binding (env.EMAIL, wrangler.toml [[send_email]]) is used.
+// Sending binding (env.EMAIL, added in the dashboard) is used.
 // - Resend: verified sending domain + RESEND_API_KEY Pages secret.
 // - Email Sending: enabled in the dashboard 2026-11-30 (Sending status:
 //   Enabled, DNS records: Configured). The direct MailChannels tx API
 //   without an API key returns 401, so the binding is the only working path.
+//   NOTE: wrangler.toml cannot declare it (Pages validator rejects
+//   send_email); the binding itself must be added in the dashboard.
 // Free tier sends only to verified destination addresses; Workers Paid
 // lifts that limit. No Resend key exists as of 2026-11-30.
 export async function sendMagicLink(env, email, link) {
