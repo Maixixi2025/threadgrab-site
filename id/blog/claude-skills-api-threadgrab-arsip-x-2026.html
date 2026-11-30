@@ -9,6 +9,8 @@
   gtag('config', 'G-FGX6DV7YDB');
 </script>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Claude Skills API + ThreadGrab: Skill Arsip X | ThreadGrab</title>
   <meta name="description" content="Skills API Anthropic keluar beta pada 20 Agu 2026. Bungkus endpoint arsip X ThreadGrab sebagai Claude Skill yang bisa dipakai ulang dengan version-pinning dan sandbox code execution.">
@@ -87,9 +89,9 @@
   </header>
 
   <div class="lang-bar">
-    <a href="/en/blog/claude-skills-api-threadgrab-x-archive-2026.html">EN</a>
-    <a href="/pt/blog/claude-skills-api-threadgrab-arquivo-x-2026.html">PT</a>
-    <a href="/id/blog/claude-skills-api-threadgrab-arsip-x-2026.html" class="active">ID</a>
+    <a href="/en/blog/claude-skills-api-threadgrab-x-archive-2026">EN</a>
+    <a href="/pt/blog/claude-skills-api-threadgrab-arquivo-x-2026">PT</a>
+    <a href="/id/blog/claude-skills-api-threadgrab-arsip-x-2026" class="active">ID</a>
   </div>
 
   <main>
@@ -327,7 +329,7 @@ response = client.messages.create(
 
     <h2>Bagaimana ThreadGrab muat di tumpukan agen yang lebih luas</h2>
 
-    <p>ThreadGrab adalah endpoint arsip read-only. ThreadGrab tidak menulis ke X, tidak memerlukan OAuth, dan mengekspos satu bentuk JSON per panggilan. Itu menjadikannya blok alami untuk Skill, server MCP, dan harness agen hosted yang butuh data sosial tanpa overhead compliance memegang token pengguna. Endpoint yang sama menggerakkan aplikasi web publik ThreadGrab &mdash; pelengkap read-side dari X MCP hosted yang baru, yang <a href="/id/blog/x-hosted-mcp-creator-workflow-2026.html" rel="noopener">kami liput di awal bulan ini</a> untuk otomatisasi write-side.</p>
+    <p>ThreadGrab adalah endpoint arsip read-only. ThreadGrab tidak menulis ke X, tidak memerlukan OAuth, dan mengekspos satu bentuk JSON per panggilan. Itu menjadikannya blok alami untuk Skill, server MCP, dan harness agen hosted yang butuh data sosial tanpa overhead compliance memegang token pengguna. Endpoint yang sama menggerakkan aplikasi web publik ThreadGrab &mdash; pelengkap read-side dari X MCP hosted yang baru, yang <a href="/id/blog/x-hosted-mcp-creator-workflow-2026" rel="noopener">kami liput di awal bulan ini</a> untuk otomatisasi write-side.</p>
 
     <p>Kalau Anda membangun agen berbasis Skill yang menyentuh X, pola praktisnya: ThreadGrab untuk arsip read-side (Skill ini), X MCP hosted untuk otomatisasi write-side (permukaan terpisah), dan Files API untuk menyerahkan artefak kembali ke pengguna. Ketiganya menyusun diri dalam satu panggilan <code>/v1/messages</code> &mdash; Skill dan alat code execution menumpang di blok <code>container</code>, MCP hosted menumpang di <code>mcp_servers</code>, dan Files API memunculkan JSON yang disimpan.</p>
 
@@ -376,10 +378,10 @@ response = client.messages.create(
     <div class="related">
       <h3>Panduan terkait</h3>
       <ul>
-        <li><a href="/id/blog/x-to-markdown-3-methods-2026.html">X ke Markdown: 3 Metode Dibandingkan (2026)</a></li>
-        <li><a href="/id/blog/x-thread-archiving-tools-2026.html">Alat Pengarsipan Thread X 2026: Perbandingan</a></li>
-        <li><a href="/id/blog/x-hosted-mcp-creator-workflow-2026.html">X MCP Hosted untuk Alur Kreator 2026</a></li>
-        <li><a href="/id/blog/cf-browser-run-concurrency-throughput-threadgrab-2026.html">CF Browser Run Concurrency 2026: Throughput ThreadGrab Naik Dua Kali Lipat</a></li>
+        <li><a href="/id/blog/x-to-markdown-3-methods-2026">X ke Markdown: 3 Metode Dibandingkan (2026)</a></li>
+        <li><a href="/id/blog/x-thread-archiving-tools-2026">Alat Pengarsipan Thread X 2026: Perbandingan</a></li>
+        <li><a href="/id/blog/x-hosted-mcp-creator-workflow-2026">X MCP Hosted untuk Alur Kreator 2026</a></li>
+        <li><a href="/id/blog/cf-browser-run-concurrency-throughput-threadgrab-2026">CF Browser Run Concurrency 2026: Throughput ThreadGrab Naik Dua Kali Lipat</a></li>
       </ul>
     </div>
   </main>
@@ -387,7 +389,7 @@ response = client.messages.create(
   <footer>
     <a href="/id/">Beranda</a> &middot;
     <a href="/id/blog/">Blog</a> &middot;
-    <a href="/id/blog/x-to-markdown-3-methods-2026.html">X ke Markdown</a>
+    <a href="/id/blog/x-to-markdown-3-methods-2026">X ke Markdown</a>
     <br>
     ThreadGrab adalah alat independen. Tidak berafiliasi dengan X Corp., Twitter, atau layanan mana pun yang ditampilkan.
     <br>

@@ -9,6 +9,8 @@
   gtag('config', 'G-FGX6DV7YDB');
 </script>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shadowbroker MCP 2026: <span>OSINT Dashboard for Social Creators</span></title>
   <meta name="description" content="Build a 2026 MCP-powered OSINT dashboard for X, Bluesky, LinkedIn, RSS, and 15+ sources — the Shadowbroker pattern for social content creators.">
@@ -140,9 +142,9 @@
   <header>
     <a class="logo" href="/en/">Thread<span>Grab</span></a>
     <div class="lang-bar">
-      <a href="/en/blog/shadowbroker-mcp-osint-social-creators-2026.html" class="active">EN</a>
-      <a href="/pt/blog/shadowbroker-mcp-osint-social-creators-2026.html">PT</a>
-      <a href="/id/blog/shadowbroker-mcp-osint-social-creators-2026.html">ID</a>
+      <a href="/en/blog/shadowbroker-mcp-osint-social-creators-2026" class="active">EN</a>
+      <a href="/pt/blog/shadowbroker-mcp-osint-social-creators-2026">PT</a>
+      <a href="/id/blog/shadowbroker-mcp-osint-social-creators-2026">ID</a>
     </div>
   </header>
 
@@ -276,7 +278,7 @@ the abstract. Save the result to ./research-brief.md.
 
     <p><strong>Step 3: Draft.</strong> This is where you, the human writer, take over. The discovery and quote-pull are mechanical. The synthesis &mdash; picking a hook, finding the angle, choosing the structure &mdash; is the part MCP cannot do for you. But the <em>inputs</em> to that synthesis are now an order of magnitude richer, because you saw 15 sources in 60 seconds instead of 3 sources in 30 minutes.</p>
 
-    <p><strong>Step 4: Cross-post with platform-specific formatting.</strong> Once you have the draft, the distribution phase is its own MCP story (we covered that in our <a href="/en/blog/x-hosted-mcp-creator-workflow-2026.html">X Hosted MCP article</a> and the <a href="/en/blog/openrouter-mcp-server-social-content-creators-2026.html">OpenRouter MCP server article</a>). Shadowbroker handles ingestion; X / OpenRouter MCPs handle routing and posting.</p>
+    <p><strong>Step 4: Cross-post with platform-specific formatting.</strong> Once you have the draft, the distribution phase is its own MCP story (we covered that in our <a href="/en/blog/x-hosted-mcp-creator-workflow-2026">X Hosted MCP article</a> and the <a href="/en/blog/openrouter-mcp-server-social-content-creators-2026">OpenRouter MCP server article</a>). Shadowbroker handles ingestion; X / OpenRouter MCPs handle routing and posting.</p>
 
     <h2>How Shadowbroker Compares to Other MCP Servers</h2>
     <p>Shadowbroker is one of a growing list of MCP servers targeting social content creators. The 2026 landscape has three main archetypes:</p>
@@ -359,7 +361,7 @@ async def search_bluesky(query: str, limit: int = 10) -> list:
     <p>Zapier and IFTTT are <em>trigger-based automation</em>: a new post matching a rule causes a downstream action. Shadowbroker is <em>agent-queryable ingestion</em>: the agent asks for a digest on demand, in real time, with structured results. The mental model is different. Zapier moves data between apps. Shadowbroker gives an LLM a unified view of the open web.</p>
 
     <h3>Can I use Shadowbroker for posting, or is it read-only?</h3>
-    <p>Read-only. Shadowbroker is an ingestion / research tool. For posting, layer in a different MCP server &mdash; X Hosted MCP for X, the Bluesky API for Bluesky (write your own thin MCP wrapper), and similar for LinkedIn. We covered the X side in our <a href="/en/blog/x-hosted-mcp-creator-workflow-2026.html">X Hosted MCP article</a>.</p>
+    <p>Read-only. Shadowbroker is an ingestion / research tool. For posting, layer in a different MCP server &mdash; X Hosted MCP for X, the Bluesky API for Bluesky (write your own thin MCP wrapper), and similar for LinkedIn. We covered the X side in our <a href="/en/blog/x-hosted-mcp-creator-workflow-2026">X Hosted MCP article</a>.</p>
 
     <h3>How do I avoid X rate limits?</h3>
     <p>Get a bearer token from the X developer portal. Shadowbroker reads it from the <code>X_BEARER_TOKEN</code> env var. The free tier gets 100 reads per 15 minutes; the basic paid tier gets more. For most creator research sessions, that is plenty.</p>
@@ -377,7 +379,7 @@ async def search_bluesky(query: str, limit: int = 10) -> list:
 
     <p>For ThreadGrab readers specifically, the natural pairing is Shadowbroker for ingestion + OpenRouter MCP for multi-model drafting + X Hosted MCP for distribution. That three-layer stack covers the full creator loop from research to publication, all from inside your editor, all without leaving the keyboard for the browser.</p>
 
-    <p>Read the related pieces for the other layers of the stack: <a href="/en/blog/openrouter-mcp-server-social-content-creators-2026.html">OpenRouter MCP for multi-model drafting</a>, <a href="/en/blog/x-hosted-mcp-creator-workflow-2026.html">X Hosted MCP for direct agent posting</a>, and our <a href="/en/blog/caliper-ai-agent-reliability-2026.html">Caliper AI agent reliability article</a> for the eval / drift tracking layer that closes the loop.</p>
+    <p>Read the related pieces for the other layers of the stack: <a href="/en/blog/openrouter-mcp-server-social-content-creators-2026">OpenRouter MCP for multi-model drafting</a>, <a href="/en/blog/x-hosted-mcp-creator-workflow-2026">X Hosted MCP for direct agent posting</a>, and our <a href="/en/blog/caliper-ai-agent-reliability-2026">Caliper AI agent reliability article</a> for the eval / drift tracking layer that closes the loop.</p>
   </main>
 
   <footer>

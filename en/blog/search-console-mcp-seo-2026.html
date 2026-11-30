@@ -9,6 +9,8 @@
   gtag('config', 'G-FGX6DV7YDB');
 </script>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SC-MCP 2026: <span>Claude Reads Your X Post SEO</span></title>
   <meta name="description" content="Google Search Console MCP lets Claude pull GSC data directly. A creator's guide to wiring SC-MCP into your X and Bluesky post-publish SEO workflow.">
@@ -33,7 +35,7 @@
 {"@context": "https://schema.org", "@type": "Article", "headline": "SC-MCP 2026: Claude Reads Your X Post SEO", "description": "Google Search Console MCP lets Claude pull GSC data directly. A creator's guide to wiring SC-MCP into your X and Bluesky post-publish SEO workflow.", "author": {"@type": "Organization", "name": "ThreadGrab"}, "publisher": {"@type": "Organization", "name": "ThreadGrab", "logo": {"@type": "ImageObject", "url": "https://threadgrab.com/logo.png"}}, "datePublished": "2026-07-08", "dateModified": "2026-07-08", "mainEntityOfPage": "https://threadgrab.com/en/blog/search-console-mcp-seo-2026.html", "inLanguage": "en"}
   </script>
   <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://threadgrab.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://threadgrab.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "SC-MCP 2026: Claude Reads Your X Post SEO", "item": "https://threadgrab.com/en/blog/search-console-mcp-seo-2026.html"}]}
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://threadgrab.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://threadgrab.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "SC-MCP 2026: Claude Reads Your X Post SEO", "item": "https://threadgrab.com/en/blog/search-console-mcp-seo-2026"}]}
   </script>
   <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does SC-MCP work with the new social/video panel that GSC shipped on July 7, 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with the July 7 release tag. The previous version only exposed web search data; the current release adds the social/video platform filter as a first-class dimension, which means you can ask for X_SEARCH, YOUTUBE_SEARCH, TIKTOK_SEARCH, and LINKEDIN_SEARCH impressions alongside traditional web search in the same query. If you cloned the repo before July 7, pull the latest release tag and restart the MCP server."}}, {"@type": "Question", "name": "Do I need a paid Claude plan to use Search Console MCP?", "acceptedAnswer": {"@type": "Answer", "text": "No. SC-MCP runs against the MCP protocol, which Claude Code, Codex, Cline, Continue, and Roo Code all speak. The free Claude Code plan works for ad-hoc queries; a paid plan is only needed if you want to run long cross-platform audit sessions that exceed the rate limit on the free tier (about 50 GSC API calls per day, which is enough for a weekly creator workflow)."}}, {"@type": "Question", "name": "Is my GSC data sent anywhere when I use SC-MCP?", "acceptedAnswer": {"@type": "Answer", "text": "No. SC-MCP runs locally on your machine. The flow is: your MCP client (Claude Code, etc.) calls a tool on the local SC-MCP server, the server calls the Google Search Console API directly using your service account key, and the response goes back to your local chat. Google sees the request come from your service account, not from any third-party service. There is no relay, no log shipping, no analytics middleware. The repo has no telemetry code, and the MIT license lets you audit every line."}}, {"@type": "Question", "name": "What is the rate limit on the GSC API, and does SC-MCP handle it?", "acceptedAnswer": {"@type": "Answer", "text": "The Search Analytics API allows about 1,200 queries per minute per service account, with a 5-queries-per-second practical ceiling for a single property. SC-MCP has built-in rate limiting that throttles to 4 queries per second by default, which stays comfortably under the API ceiling. If you are running 90-day cross-platform audits with the new social/video panel, expect the rate limit to be the bottleneck, not the MCP layer. The README documents a GSC_RATE_LIMIT_QPS env var you can lower if your service account shares a project with other GSC consumers."}}, {"@type": "Question", "name": "Can SC-MCP write to GSC, or is it read-only?", "acceptedAnswer": {"@type": "Answer", "text": "Read-only. The server implements the Search Analytics query endpoint and the site list endpoint, and nothing else. It cannot submit sitemaps, request indexing, remove URLs, or change any GSC setting. That is a feature, not a limitation: it keeps the security surface tiny, makes the service account permission Restricted safe (the minimum read scope), and means a compromised agent cannot accidentally break your GSC property."}}, {"@type": "Question", "name": "How does this compare to the existing threadgrab MCP and OpenRouter MCP coverage on this site?", "acceptedAnswer": {"@type": "Answer", "text": "SC-MCP closes the read-side loop that X-Hosted MCP (distribution), OpenRouter MCP (model routing), and ThreadGrab itself (mirroring) leave open. The 3-layer stack now reads: ThreadGrab mirrors the publish, X-Hosted MCP distributes it, OpenRouter MCP routes the model that drafts the next post, and SC-MCP reads the discovery data back. Each layer is a separate MCP server; together they are the working creator stack for the second half of 2026."}}]}
@@ -85,9 +87,9 @@
   <header>
     <a class="logo" href="/en/">Thread<span>Grab</span></a>
     <div class="lang-bar">
-      <a class="active" href="/en/blog/search-console-mcp-seo-2026.html">EN</a>
-      <a class="" href="/pt/blog/search-console-mcp-seo-2026.html">PT</a>
-      <a class="" href="/id/blog/search-console-mcp-seo-2026.html">ID</a>
+      <a class="active" href="/en/blog/search-console-mcp-seo-2026">EN</a>
+      <a class="" href="/pt/blog/search-console-mcp-seo-2026">PT</a>
+      <a class="" href="/id/blog/search-console-mcp-seo-2026">ID</a>
     </div>
   </header>
 
@@ -268,7 +270,7 @@ They should match exactly.</code></pre>
 </div>
 <div class="faq-item">
   <strong>How does this compare to the existing threadgrab MCP and OpenRouter MCP coverage on this site?</strong>
-  <p>SC-MCP closes the read-side loop that <a href="/en/blog/x-hosted-mcp-creator-workflow-2026.html">X-Hosted MCP</a> (distribution), <a href="/en/blog/openrouter-mcp-server-social-content-creators-2026.html">OpenRouter MCP</a> (model routing), and ThreadGrab itself (mirroring) leave open. The 3-layer stack now reads: ThreadGrab mirrors the publish, X-Hosted MCP distributes it, OpenRouter MCP routes the model that drafts the next post, and SC-MCP reads the discovery data back. Each layer is a separate MCP server; together they are the working creator stack for the second half of 2026.</p>
+  <p>SC-MCP closes the read-side loop that <a href="/en/blog/x-hosted-mcp-creator-workflow-2026">X-Hosted MCP</a> (distribution), <a href="/en/blog/openrouter-mcp-server-social-content-creators-2026">OpenRouter MCP</a> (model routing), and ThreadGrab itself (mirroring) leave open. The 3-layer stack now reads: ThreadGrab mirrors the publish, X-Hosted MCP distributes it, OpenRouter MCP routes the model that drafts the next post, and SC-MCP reads the discovery data back. Each layer is a separate MCP server; together they are the working creator stack for the second half of 2026.</p>
 </div>
 
 <div class="cta">

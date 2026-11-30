@@ -9,6 +9,8 @@
   gtag('config', 'G-FGX6DV7YDB');
 </script>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Skilldocs 2026: The Collab Layer Your Archive Was Missing | ThreadGrab</title>
   <meta name="description" content="Skilldocs (launched Aug 12, 2026) closes the X to Markdown to agent loop. Live MCP server, CRDT, OAuth. Where it fits next to threadgrab.">
@@ -96,7 +98,7 @@
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://threadgrab.com/en/" },
       { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://threadgrab.com/en/blog/" },
-      { "@type": "ListItem", "position": 3, "name": "Skilldocs 2026", "item": "https://threadgrab.com/en/blog/skilldocs-threadgrab-markdown-collab-loop-2026.html" }
+      { "@type": "ListItem", "position": 3, "name": "Skilldocs 2026", "item": "https://threadgrab.com/en/blog/skilldocs-threadgrab-markdown-collab-loop-2026" }
     ]
   }
   </script>
@@ -165,16 +167,16 @@
   </header>
 
   <div class="lang-bar">
-    <a href="/en/blog/skilldocs-threadgrab-markdown-collab-loop-2026.html" class="active">EN</a>
-    <a href="/pt/blog/skilldocs-threadgrab-markdown-collab-loop-2026.html">PT</a>
-    <a href="/id/blog/skilldocs-threadgrab-markdown-collab-loop-2026.html">ID</a>
+    <a href="/en/blog/skilldocs-threadgrab-markdown-collab-loop-2026" class="active">EN</a>
+    <a href="/pt/blog/skilldocs-threadgrab-markdown-collab-loop-2026">PT</a>
+    <a href="/id/blog/skilldocs-threadgrab-markdown-collab-loop-2026">ID</a>
   </div>
 
   <main>
     <h1>Skilldocs 2026: <span>The Collab Layer Your Archive Was Missing</span></h1>
     <div class="meta">August 29, 2026 &middot; 7 min read &middot; Workflow</div>
 
-    <p>The X-to-Markdown stack in 2026 has three layers, not two. The capture layer (<a href="/en/blog/x-to-markdown-3-methods-2026.html">tweet.md, ThreadGrab, tweet-grab</a>) turns a thread into plain Markdown. The agent layer (Claude Code, Cursor, Gemini CLI) reads the file and does work. The piece that has been missing &mdash; the one every team reinvents with Notion comments, Google Docs threads, or PR review noise &mdash; is the <strong>collaboration layer</strong>: somewhere a team can edit a SKILL.md together with anchored comments, hand it to an agent, and have the agent actually understand the feedback.</p>
+    <p>The X-to-Markdown stack in 2026 has three layers, not two. The capture layer (<a href="/en/blog/x-to-markdown-3-methods-2026">tweet.md, ThreadGrab, tweet-grab</a>) turns a thread into plain Markdown. The agent layer (Claude Code, Cursor, Gemini CLI) reads the file and does work. The piece that has been missing &mdash; the one every team reinvents with Notion comments, Google Docs threads, or PR review noise &mdash; is the <strong>collaboration layer</strong>: somewhere a team can edit a SKILL.md together with anchored comments, hand it to an agent, and have the agent actually understand the feedback.</p>
 
     <p><a href="https://skilldocs.dev/tour">Skilldocs</a>, which launched on 12 August 2026, is the first tool I have seen that is built for exactly this loop. Its own tagline is the right one: <em>a collaboration layer for the markdown your agents run on</em>. The rest of this post is the architecture, the live workflow I tested, and where Skilldocs fits next to ThreadGrab.</p>
 
@@ -300,7 +302,7 @@
 
     <h2>Where this fits next to tweet.md</h2>
 
-    <p>tweet.md, which I wrote about on 28 August, is the right tool for converting a single X post, thread, Article, or profile into Markdown for an Obsidian vault. Its product surface is narrower than the homepage implies: only X, plain text output, no Bluesky or LinkedIn. The <a href="/en/blog/tweet-md-stable-archive-landscape-2026.html">landscape retrospective</a> maps where tweet.md fits.</p>
+    <p>tweet.md, which I wrote about on 28 August, is the right tool for converting a single X post, thread, Article, or profile into Markdown for an Obsidian vault. Its product surface is narrower than the homepage implies: only X, plain text output, no Bluesky or LinkedIn. The <a href="/en/blog/tweet-md-stable-archive-landscape-2026">landscape retrospective</a> maps where tweet.md fits.</p>
 
     <p>Skilldocs sits one layer up: it is the collaborative review of whatever Markdown you already have, whether that came from tweet.md, ThreadGrab, Panache lint, or a hand-written SKILL.md. The three together are the complete 2026 stack for archivists who want a reviewed, agent-ready Markdown archive:</p>
 
@@ -369,11 +371,11 @@
     <div class="related-posts">
       <h3>Related guides</h3>
       <ul>
-        <li><a href="/en/blog/tweet-md-stable-archive-landscape-2026.html">Tweet.md Stable 2026: When Nothing Changed, What Did We Learn?</a></li>
-        <li><a href="/en/blog/x-to-markdown-3-methods-2026.html">X to Markdown 2026: 3 Ways to Save X Threads</a></li>
-        <li><a href="/en/blog/panache-lint-x-thread-markdown-2026.html">Panache for X Threads 2026: Format &amp; Lint Grabbed Markdown</a></li>
-        <li><a href="/en/blog/social-content-cross-posting-workflow-2026.html">Social Content Cross-Posting Workflow 2026</a></li>
-        <li><a href="/en/blog/openrouter-mcp-server-social-content-creators-2026.html">OpenRouter MCP Server for Social Content Creators 2026</a></li>
+        <li><a href="/en/blog/tweet-md-stable-archive-landscape-2026">Tweet.md Stable 2026: When Nothing Changed, What Did We Learn?</a></li>
+        <li><a href="/en/blog/x-to-markdown-3-methods-2026">X to Markdown 2026: 3 Ways to Save X Threads</a></li>
+        <li><a href="/en/blog/panache-lint-x-thread-markdown-2026">Panache for X Threads 2026: Format &amp; Lint Grabbed Markdown</a></li>
+        <li><a href="/en/blog/social-content-cross-posting-workflow-2026">Social Content Cross-Posting Workflow 2026</a></li>
+        <li><a href="/en/blog/openrouter-mcp-server-social-content-creators-2026">OpenRouter MCP Server for Social Content Creators 2026</a></li>
       </ul>
     </div>
 
@@ -381,7 +383,7 @@
   </main>
 
   <footer>
-    <a href="/en/">ThreadGrab</a> &middot; <a href="/en/blog/">Blog</a> &middot; <a href="/pt/blog/skilldocs-threadgrab-markdown-collab-loop-2026.html">Português</a> &middot; <a href="/id/blog/skilldocs-threadgrab-markdown-collab-loop-2026.html">Bahasa Indonesia</a>
+    <a href="/en/">ThreadGrab</a> &middot; <a href="/en/blog/">Blog</a> &middot; <a href="/pt/blog/skilldocs-threadgrab-markdown-collab-loop-2026">Português</a> &middot; <a href="/id/blog/skilldocs-threadgrab-markdown-collab-loop-2026">Bahasa Indonesia</a>
   </footer>
 </body>
 </html>

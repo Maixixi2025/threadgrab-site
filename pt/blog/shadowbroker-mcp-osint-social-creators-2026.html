@@ -9,6 +9,8 @@
   gtag('config', 'G-FGX6DV7YDB');
 </script>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shadowbroker MCP 2026: <span>OSINT para Criadores Sociais</span></title>
   <meta name="description" content="Painel OSINT MCP 2026 para X, Bluesky, LinkedIn, RSS e 15+ fontes — o padr&atilde;o Shadowbroker explicado para criadores.">
@@ -140,9 +142,9 @@
   <header>
     <a class="logo" href="/pt/">Thread<span>Grab</span></a>
     <div class="lang-bar">
-      <a href="/en/blog/shadowbroker-mcp-osint-social-creators-2026.html">EN</a>
-      <a href="/pt/blog/shadowbroker-mcp-osint-social-creators-2026.html" class="active">PT</a>
-      <a href="/id/blog/shadowbroker-mcp-osint-social-creators-2026.html">ID</a>
+      <a href="/en/blog/shadowbroker-mcp-osint-social-creators-2026">EN</a>
+      <a href="/pt/blog/shadowbroker-mcp-osint-social-creators-2026" class="active">PT</a>
+      <a href="/id/blog/shadowbroker-mcp-osint-social-creators-2026">ID</a>
     </div>
   </header>
 
@@ -276,7 +278,7 @@ the abstract. Save the result to ./research-brief.md.
 
     <p><strong>Passo 3: Rascunho.</strong> Aqui &eacute; onde voc&ecirc;, o escritor humano, assume. A descoberta e a extra&ccedil;&atilde;o de cita&ccedil;&otilde;es s&atilde;o mec&acirc;nicas. A s&iacute;ntese &mdash; escolher um gancho, encontrar o &acirc;ngulo, escolher a estrutura &mdash; &eacute; a parte que o MCP n&atilde;o pode fazer por voc&ecirc;. Mas os <em>inputs</em> dessa s&iacute;ntese agora s&atilde;o uma ordem de grandeza mais ricos, porque voc&ecirc; viu 15 fontes em 60 segundos em vez de 3 fontes em 30 minutos.</p>
 
-    <p><strong>Passo 4: Cross-post com formata&ccedil;&atilde;o espec&iacute;fica por plataforma.</strong> Uma vez que voc&ecirc; tem o rascunho, a fase de distribui&ccedil;&atilde;o &eacute; sua pr&oacute;pria hist&oacute;ria MCP (n&oacute;s cobrimos isso no nosso <a href="/pt/blog/x-hosted-mcp-creator-workflow-2026.html">artigo sobre X Hosted MCP</a> e no <a href="/pt/blog/openrouter-mcp-server-social-content-creators-2026.html">artigo sobre OpenRouter MCP server</a>). O Shadowbroker cuida da ingest&atilde;o; o X / OpenRouter MCPs cuidam do roteamento e postagem.</p>
+    <p><strong>Passo 4: Cross-post com formata&ccedil;&atilde;o espec&iacute;fica por plataforma.</strong> Uma vez que voc&ecirc; tem o rascunho, a fase de distribui&ccedil;&atilde;o &eacute; sua pr&oacute;pria hist&oacute;ria MCP (n&oacute;s cobrimos isso no nosso <a href="/pt/blog/x-hosted-mcp-creator-workflow-2026">artigo sobre X Hosted MCP</a> e no <a href="/pt/blog/openrouter-mcp-server-social-content-creators-2026">artigo sobre OpenRouter MCP server</a>). O Shadowbroker cuida da ingest&atilde;o; o X / OpenRouter MCPs cuidam do roteamento e postagem.</p>
 
     <h2>Como o Shadowbroker Se Compara a Outros Servidores MCP</h2>
     <p>O Shadowbroker &eacute; um de uma lista crescente de servidores MCP voltados para criadores de conte&uacute;do social. O cen&aacute;rio 2026 tem tr&ecirc;s arqu&eacute;tipos principais:</p>
@@ -359,7 +361,7 @@ async def search_bluesky(query: str, limit: int = 10) -> list:
     <p>Zapier e IFTTT s&atilde;o <em>automa&ccedil;&atilde;o baseada em gatilhos</em>: um novo post correspondendo a uma regra causa uma a&ccedil;&atilde;o downstream. Shadowbroker &eacute; <em>ingest&atilde;o consult&aacute;vel por agente</em>: o agente pede um digest sob demanda, em tempo real, com resultados estruturados. O modelo mental &eacute; diferente. Zapier move dados entre apps. Shadowbroker d&aacute; a um LLM uma vis&atilde;o unificada da web aberta.</p>
 
     <h3>Posso usar o Shadowbroker para postar, ou &eacute; somente leitura?</h3>
-    <p>Somente leitura. Shadowbroker &eacute; uma ferramenta de ingest&atilde;o / pesquisa. Para postar, adicione uma camada com um servidor MCP diferente &mdash; X Hosted MCP para X, a API do Bluesky para Bluesky (escreva seu pr&oacute;prio wrapper MCP fino), e similar para LinkedIn. Cobrimos o lado X no nosso <a href="/pt/blog/x-hosted-mcp-creator-workflow-2026.html">artigo X Hosted MCP</a>.</p>
+    <p>Somente leitura. Shadowbroker &eacute; uma ferramenta de ingest&atilde;o / pesquisa. Para postar, adicione uma camada com um servidor MCP diferente &mdash; X Hosted MCP para X, a API do Bluesky para Bluesky (escreva seu pr&oacute;prio wrapper MCP fino), e similar para LinkedIn. Cobrimos o lado X no nosso <a href="/pt/blog/x-hosted-mcp-creator-workflow-2026">artigo X Hosted MCP</a>.</p>
 
     <h3>Como evito os rate limits do X?</h3>
     <p>Obtenha um bearer token no portal de desenvolvedor do X. O Shadowbroker l&ecirc; da vari&aacute;vel de ambiente <code>X_BEARER_TOKEN</code>. O tier gr&aacute;tis d&aacute; 100 leituras a cada 15 minutos; o tier b&aacute;sico pago d&aacute; mais. Para a maioria das sess&otilde;es de pesquisa de criadores, isso &eacute; suficiente.</p>
@@ -377,7 +379,7 @@ async def search_bluesky(query: str, limit: int = 10) -> list:
 
     <p>Para os leitores do ThreadGrab especificamente, o pareamento natural &eacute; Shadowbroker para ingest&atilde;o + OpenRouter MCP para rascunhos multi-modelo + X Hosted MCP para distribui&ccedil;&atilde;o. Esse stack de tr&ecirc;s camadas cobre o loop completo do criador de pesquisa a publica&ccedil;&atilde;o, tudo de dentro do seu editor, tudo sem sair do teclado para o navegador.</p>
 
-    <p>Leia as pe&ccedil;as relacionadas para as outras camadas do stack: <a href="/pt/blog/openrouter-mcp-server-social-content-creators-2026.html">OpenRouter MCP para rascunhos multi-modelo</a>, <a href="/pt/blog/x-hosted-mcp-creator-workflow-2026.html">X Hosted MCP para postagem direta pelo agente</a>, e nosso <a href="/pt/blog/caliper-ai-agent-reliability-2026.html">artigo sobre Caliper AI agent reliability</a> para a camada de eval / drift tracking que fecha o loop.</p>
+    <p>Leia as pe&ccedil;as relacionadas para as outras camadas do stack: <a href="/pt/blog/openrouter-mcp-server-social-content-creators-2026">OpenRouter MCP para rascunhos multi-modelo</a>, <a href="/pt/blog/x-hosted-mcp-creator-workflow-2026">X Hosted MCP para postagem direta pelo agente</a>, e nosso <a href="/pt/blog/caliper-ai-agent-reliability-2026">artigo sobre Caliper AI agent reliability</a> para a camada de eval / drift tracking que fecha o loop.</p>
   </main>
 
   <footer>

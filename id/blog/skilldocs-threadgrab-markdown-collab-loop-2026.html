@@ -9,6 +9,8 @@
   gtag('config', 'G-FGX6DV7YDB');
 </script>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Skilldocs 2026: Lapisan Kolaborasi yang Hilang | ThreadGrab</title>
   <meta name="description" content="Skilldocs (rilis 12 Agustus 2026) menutup loop X ke Markdown ke agen. Server MCP aktif, CRDT, OAuth. Posisinya berdampingan dengan threadgrab.">
@@ -96,7 +98,7 @@
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://threadgrab.com/id/" },
       { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://threadgrab.com/id/blog/" },
-      { "@type": "ListItem", "position": 3, "name": "Skilldocs 2026", "item": "https://threadgrab.com/id/blog/skilldocs-threadgrab-markdown-collab-loop-2026.html" }
+      { "@type": "ListItem", "position": 3, "name": "Skilldocs 2026", "item": "https://threadgrab.com/id/blog/skilldocs-threadgrab-markdown-collab-loop-2026" }
     ]
   }
   </script>
@@ -165,16 +167,16 @@
   </header>
 
   <div class="lang-bar">
-    <a href="/en/blog/skilldocs-threadgrab-markdown-collab-loop-2026.html">EN</a>
-    <a href="/pt/blog/skilldocs-threadgrab-markdown-collab-loop-2026.html">PT</a>
-    <a href="/id/blog/skilldocs-threadgrab-markdown-collab-loop-2026.html" class="active">ID</a>
+    <a href="/en/blog/skilldocs-threadgrab-markdown-collab-loop-2026">EN</a>
+    <a href="/pt/blog/skilldocs-threadgrab-markdown-collab-loop-2026">PT</a>
+    <a href="/id/blog/skilldocs-threadgrab-markdown-collab-loop-2026" class="active">ID</a>
   </div>
 
   <main>
     <h1>Skilldocs 2026: <span>Lapisan Kolaborasi yang Hilang di Arsip Anda</span></h1>
     <div class="meta">29 Agustus 2026 &middot; 7 menit baca &middot; Alur Kerja</div>
 
-    <p>Tumpukan X-ke-Markdown di 2026 punya tiga lapisan, bukan dua. Lapisan tangkap (<a href="/id/blog/tweet-md-vs-threadgrab-2026.html">tweet.md, ThreadGrab, tweet-grab</a>) mengubah sebuah thread menjadi Markdown polos. Lapisan agen (Claude Code, Cursor, Gemini CLI) membaca file dan melakukan pekerjaan. Bagian yang hilang &mdash; yang selalu diciptakan ulang tiap tim dengan komentar Notion, utas Google Docs, atau kebisingan tinjauan PR &mdash; adalah <strong>lapisan kolaborasi</strong>: tempat sebuah tim bisa mengedit SKILL.md bersama dengan komentar berlabuh, menyerahkannya ke agen, dan agen benar-benar memahami umpan baliknya.</p>
+    <p>Tumpukan X-ke-Markdown di 2026 punya tiga lapisan, bukan dua. Lapisan tangkap (<a href="/id/blog/tweet-md-vs-threadgrab-2026">tweet.md, ThreadGrab, tweet-grab</a>) mengubah sebuah thread menjadi Markdown polos. Lapisan agen (Claude Code, Cursor, Gemini CLI) membaca file dan melakukan pekerjaan. Bagian yang hilang &mdash; yang selalu diciptakan ulang tiap tim dengan komentar Notion, utas Google Docs, atau kebisingan tinjauan PR &mdash; adalah <strong>lapisan kolaborasi</strong>: tempat sebuah tim bisa mengedit SKILL.md bersama dengan komentar berlabuh, menyerahkannya ke agen, dan agen benar-benar memahami umpan baliknya.</p>
 
     <p><a href="https://skilldocs.dev/tour">Skilldocs</a>, yang diluncurkan 12 Agustus 2026, adalah alat pertama yang saya lihat dibangun khusus untuk loop ini. Slogan mereka sendiri sudah tepat: <em>lapisan kolaborasi untuk markdown tempat agen Anda berjalan</em>. Sisa tulisan ini adalah arsitekturnya, alur kerja langsung yang saya uji, dan di mana Skilldocs cocok di samping ThreadGrab.</p>
 
@@ -300,7 +302,7 @@
 
     <h2>Di mana ini cocok di samping tweet.md</h2>
 
-    <p>tweet.md, yang saya tulis 28 Agustus, adalah alat yang tepat untuk mengonversi satu postingan X, thread, Article, atau profil menjadi Markdown untuk vault Obsidian. Permukaan produknya lebih sempit daripada yang disarankan halaman muka: hanya X, keluaran teks polos, tanpa Bluesky atau LinkedIn. <a href="/id/blog/tweet-md-vs-threadgrab-2026.html">Retrospeksi lanskap</a> memetakan di mana tweet.md cocok.</p>
+    <p>tweet.md, yang saya tulis 28 Agustus, adalah alat yang tepat untuk mengonversi satu postingan X, thread, Article, atau profil menjadi Markdown untuk vault Obsidian. Permukaan produknya lebih sempit daripada yang disarankan halaman muka: hanya X, keluaran teks polos, tanpa Bluesky atau LinkedIn. <a href="/id/blog/tweet-md-vs-threadgrab-2026">Retrospeksi lanskap</a> memetakan di mana tweet.md cocok.</p>
 
     <p>Skilldocs berada satu lapisan di atasnya: ini adalah tinjauan kolaboratif dari Markdown apa pun yang sudah Anda punya, entah itu datang dari tweet.md, ThreadGrab, Panache lint, atau SKILL.md yang ditulis tangan. Ketiganya bersama adalah tumpukan lengkap 2026 untuk pengarsip yang ingin arsip Markdown yang sudah ditinjau dan siap untuk agen:</p>
 
@@ -369,12 +371,12 @@
     <div class="related-posts">
       <h3>Panduan terkait</h3>
       <ul>
-        <li><a href="/id/blog/tweet-md-stable-archive-landscape-2026.html">Tweet.md Stabil 2026: Pelajaran dari Minggu Sepi</a></li>
-        <li><a href="/id/blog/tweet-md-vs-threadgrab-2026.html">tweet.md vs ThreadGrab: Perbandingan X-ke-Markdown (2026)</a></li>
-        <li><a href="/id/blog/tweet-md-api-alur-kerja-llm-2026.html">tweet.md API untuk Alur Kerja LLM (2026)</a></li>
-        <li><a href="/id/blog/panache-lint-markdown-thread-x-2026.html">Panache untuk Thread X 2026: Format &amp; Lint Markdown</a></li>
-        <li><a href="/id/blog/social-content-cross-posting-workflow-2026.html">Posting Lintas Platform 2026: 1 Draf X + Bluesky + LinkedIn</a></li>
-        <li><a href="/id/blog/openrouter-mcp-server-social-content-creators-2026.html">OpenRouter MCP 2026 untuk Kreator Konten Sosial</a></li>
+        <li><a href="/id/blog/tweet-md-stable-archive-landscape-2026">Tweet.md Stabil 2026: Pelajaran dari Minggu Sepi</a></li>
+        <li><a href="/id/blog/tweet-md-vs-threadgrab-2026">tweet.md vs ThreadGrab: Perbandingan X-ke-Markdown (2026)</a></li>
+        <li><a href="/id/blog/tweet-md-api-alur-kerja-llm-2026">tweet.md API untuk Alur Kerja LLM (2026)</a></li>
+        <li><a href="/id/blog/panache-lint-markdown-thread-x-2026">Panache untuk Thread X 2026: Format &amp; Lint Markdown</a></li>
+        <li><a href="/id/blog/social-content-cross-posting-workflow-2026">Posting Lintas Platform 2026: 1 Draf X + Bluesky + LinkedIn</a></li>
+        <li><a href="/id/blog/openrouter-mcp-server-social-content-creators-2026">OpenRouter MCP 2026 untuk Kreator Konten Sosial</a></li>
       </ul>
     </div>
 
@@ -382,7 +384,7 @@
   </main>
 
   <footer>
-    <a href="/id/">ThreadGrab</a> &middot; <a href="/id/blog/">Blog</a> &middot; <a href="/en/blog/skilldocs-threadgrab-markdown-collab-loop-2026.html">English</a> &middot; <a href="/pt/blog/skilldocs-threadgrab-markdown-collab-loop-2026.html">Português</a>
+    <a href="/id/">ThreadGrab</a> &middot; <a href="/id/blog/">Blog</a> &middot; <a href="/en/blog/skilldocs-threadgrab-markdown-collab-loop-2026">English</a> &middot; <a href="/pt/blog/skilldocs-threadgrab-markdown-collab-loop-2026">Português</a>
   </footer>
 </body>
 </html>

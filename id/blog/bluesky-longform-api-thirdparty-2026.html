@@ -9,6 +9,8 @@
   gtag('config', 'G-FGX6DV7YDB');
 </script>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>API Long-Form Bluesky 2026: <span>Alat Pihak Ketiga</span></title>
   <meta name="description" content="Bluesky membuka API post panjang untuk alat pihak ketiga. Panduan sisi tulis untuk cross-post dan arsip Markdown.">
@@ -179,9 +181,9 @@
   <header>
     <a class="logo" href="/id/">Thread<span>Grab</span></a>
     <div class="lang-bar">
-      <a class="active" href="/id/blog/bluesky-longform-api-thirdparty-2026.html">ID</a>
-      <a class="" href="/en/blog/bluesky-longform-api-thirdparty-2026.html">EN</a>
-      <a class="" href="/pt/blog/bluesky-longform-api-thirdparty-2026.html">PT</a>
+      <a class="active" href="/id/blog/bluesky-longform-api-thirdparty-2026">ID</a>
+      <a class="" href="/en/blog/bluesky-longform-api-thirdparty-2026">EN</a>
+      <a class="" href="/pt/blog/bluesky-longform-api-thirdparty-2026">PT</a>
     </div>
   </header>
 
@@ -193,7 +195,7 @@
 
     <p>Format post panjang Bluesky diluncurkan untuk semua pengguna pada akhir Mei 2026, dan gelombang pertama tooling di sekitarnya hampir seluruhnya sisi-baca: klien yang dapat merender embed baru, mirror yang dapat menarik post ke Markdown, dan permukaan pencarian yang dapat mengindeks body. Pada awal Juli 2026, situasinya bergeser. Bluesky telah secara publik berkomitmen untuk membuka sisi-tulis dari API long-form ke alat ingestion pihak ketiga, dengan rilis SDK stabil pertama ditargetkan untuk Agustus 2026. Panduan ini adalah seperti apa playbook sisi-tulis terlihat sementara itu, untuk kreator atau developer alat yang ingin mengirim jalur publikasi long-form Bluesky sebelum SDK resmi menjadi GA.</p>
 
-<p>Playbook sisi-baca <a href="/id/blog/bluesky-long-form-creator-playbook-2026.html">yang kami publikasikan pada 6 Juli</a> mencakup menarik post panjang ke satu inbox dan mengonversinya ke Markdown. Artikel ini adalah pelengkap: mendorong post panjang dari alat pihak ketiga ke Bluesky melalui API tulis publik baru, dengan disiplin Markdown-first yang sama di sisi input. Kedua bagian bersama-sama adalah stack konten Bluesky portabel dan script-driven yang dapat dijalankan oleh kreator mana pun di infrastruktur mereka sendiri.</p>
+<p>Playbook sisi-baca <a href="/id/blog/bluesky-long-form-creator-playbook-2026">yang kami publikasikan pada 6 Juli</a> mencakup menarik post panjang ke satu inbox dan mengonversinya ke Markdown. Artikel ini adalah pelengkap: mendorong post panjang dari alat pihak ketiga ke Bluesky melalui API tulis publik baru, dengan disiplin Markdown-first yang sama di sisi input. Kedua bagian bersama-sama adalah stack konten Bluesky portabel dan script-driven yang dapat dijalankan oleh kreator mana pun di infrastruktur mereka sendiri.</p>
 
 <div class="callout">
 <p><strong>TL;DR:</strong> Record post panjang Bluesky adalah <code>app.bsky.feed.post</code> yang sudah ada dengan field <code>embeds</code> baru yang membawa body Markdown. Alat pihak ketiga sudah dapat mengautentikasi dengan app password dan menulis ke field tersebut melalui endpoint publik <code>com.atproto.repo.createRecord</code>. SDK stabil pertama keluar Agustus 2026; sampai saat itu sisi-tulis dalam developer preview. Padukan panggilan tulis dengan mirror ThreadGrab agar post yang dipublikasikan AI-citation-ready dari hari pertama.</p>
@@ -366,7 +368,7 @@ curl -X POST "$MIRROR_DOMAIN/api/ingest" \
 
 <p>Untuk semua orang lain, SDK stabil Agustus 2026 adalah saat untuk mengirim. Sampai saat itu, developer preview cukup stabil untuk prototipe, rate limit dipublikasikan, dan mirror sisi-baca (playbook 6 Juli) adalah setengah lainnya dari loop. Kedua playbook bersama-sama adalah stack kreator yang berfungsi untuk paruh kedua 2026: baca ke Markdown untuk arsip, tulis dari Markdown untuk cross-post, mirror ke permukaan citation-ready untuk penemuan AI. Itulah loop, dan sekarang seluruhnya script-driven.</p>
 
-<p>Untuk kreator yang sudah menjalankan <a href="/id/blog/bluesky-long-form-creator-playbook-2026.html">playbook sisi-baca</a> di ThreadGrab, pipeline sisi-tulis adalah bagian yang hilang. Menambahkan empat skrip dalam artikel ini ke repo yang sama, cron yang sama, dan jalur deploy yang sama mengubah mirror sisi-baca menjadi loop write-publish-mirror di mana alat apa pun dapat plug-in. Itulah stack long-form production-grade untuk paruh kedua 2026, dan itu tidak perlu menunggu SDK stabil untuk mulai berfungsi.</p>
+<p>Untuk kreator yang sudah menjalankan <a href="/id/blog/bluesky-long-form-creator-playbook-2026">playbook sisi-baca</a> di ThreadGrab, pipeline sisi-tulis adalah bagian yang hilang. Menambahkan empat skrip dalam artikel ini ke repo yang sama, cron yang sama, dan jalur deploy yang sama mengubah mirror sisi-baca menjadi loop write-publish-mirror di mana alat apa pun dapat plug-in. Itulah stack long-form production-grade untuk paruh kedua 2026, dan itu tidak perlu menunggu SDK stabil untuk mulai berfungsi.</p>
 
     <h2>Frequently Asked Questions</h2>
     <div class="faq-item">

@@ -9,6 +9,8 @@
   gtag('config', 'G-FGX6DV7YDB');
 </script>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shadowbroker MCP 2026: <span>Dasbor OSINT untuk Kreator Sosial</span></title>
   <meta name="description" content="Dasbor OSINT MCP 2026 untuk X, Bluesky, LinkedIn, RSS, dan 15+ sumber — pola Shadowbroker dijelaskan untuk kreator konten sosial.">
@@ -140,9 +142,9 @@
   <header>
     <a class="logo" href="/id/">Thread<span>Grab</span></a>
     <div class="lang-bar">
-      <a href="/en/blog/shadowbroker-mcp-osint-social-creators-2026.html">EN</a>
-      <a href="/pt/blog/shadowbroker-mcp-osint-social-creators-2026.html">PT</a>
-      <a href="/id/blog/shadowbroker-mcp-osint-social-creators-2026.html" class="active">ID</a>
+      <a href="/en/blog/shadowbroker-mcp-osint-social-creators-2026">EN</a>
+      <a href="/pt/blog/shadowbroker-mcp-osint-social-creators-2026">PT</a>
+      <a href="/id/blog/shadowbroker-mcp-osint-social-creators-2026" class="active">ID</a>
     </div>
   </header>
 
@@ -276,7 +278,7 @@ the abstract. Save the result to ./research-brief.md.
 
     <p><strong>Langkah 3: Draft.</strong> Di sinilah Anda, penulis manusia, mengambil alih. Discovery dan pull kutipan adalah mekanis. Sintesis &mdash; memilih hook, menemukan sudut, memilih struktur &mdash; adalah bagian yang tidak bisa dilakukan MCP untuk Anda. Tapi <em>input</em> untuk sintesis itu sekarang richer satu order of magnitude, karena Anda melihat 15 sumber dalam 60 detik bukan 3 sumber dalam 30 menit.</p>
 
-    <p><strong>Langkah 4: Cross-post dengan format spesifik platform.</strong> Setelah Anda punya drafnya, fase distribusi adalah cerita MCP-nya sendiri (kami membahasnya di <a href="/id/blog/x-hosted-mcp-creator-workflow-2026.html">artikel X Hosted MCP</a> kami dan <a href="/id/blog/openrouter-mcp-server-social-content-creators-2026.html">artikel OpenRouter MCP server</a>). Shadowbroker menangani ingesti; X / OpenRouter MCP menangani routing dan posting.</p>
+    <p><strong>Langkah 4: Cross-post dengan format spesifik platform.</strong> Setelah Anda punya drafnya, fase distribusi adalah cerita MCP-nya sendiri (kami membahasnya di <a href="/id/blog/x-hosted-mcp-creator-workflow-2026">artikel X Hosted MCP</a> kami dan <a href="/id/blog/openrouter-mcp-server-social-content-creators-2026">artikel OpenRouter MCP server</a>). Shadowbroker menangani ingesti; X / OpenRouter MCP menangani routing dan posting.</p>
 
     <h2>Bagaimana Shadowbroker Dibandingkan dengan Server MCP Lain</h2>
     <p>Shadowbroker adalah satu dari daftar server MCP yang terus bertambah yang menargetkan kreator konten sosial. Lanskap 2026 punya tiga archetype utama:</p>
@@ -359,7 +361,7 @@ async def search_bluesky(query: str, limit: int = 10) -> list:
     <p>Zapier dan IFTTT adalah <em>otomatisasi berbasis trigger</em>: post baru yang cocok dengan aturan menyebabkan aksi downstream. Shadowbroker adalah <em>ingesti yang bisa dikueri agen</em>: agen meminta digest sesuai permintaan, real-time, dengan hasil terstruktur. Model mentalnya berbeda. Zapier memindahkan data antar app. Shadowbroker memberi LLM pandangan terpadu tentang web terbuka.</p>
 
     <h3>Bisakah saya menggunakan Shadowbroker untuk posting, atau hanya baca?</h3>
-    <p>Hanya baca. Shadowbroker adalah alat ingesti / riset. Untuk posting, lapisi dengan server MCP berbeda &mdash; X Hosted MCP untuk X, API Bluesky untuk Bluesky (tulis wrapper MCP tipis Anda sendiri), dan serupa untuk LinkedIn. Kami membahas sisi X di <a href="/id/blog/x-hosted-mcp-creator-workflow-2026.html">artikel X Hosted MCP</a> kami.</p>
+    <p>Hanya baca. Shadowbroker adalah alat ingesti / riset. Untuk posting, lapisi dengan server MCP berbeda &mdash; X Hosted MCP untuk X, API Bluesky untuk Bluesky (tulis wrapper MCP tipis Anda sendiri), dan serupa untuk LinkedIn. Kami membahas sisi X di <a href="/id/blog/x-hosted-mcp-creator-workflow-2026">artikel X Hosted MCP</a> kami.</p>
 
     <h3>Bagaimana cara menghindari rate limit X?</h3>
     <p>Dapatkan bearer token dari portal developer X. Shadowbroker membacanya dari env var <code>X_BEARER_TOKEN</code>. Tier gratis memberi 100 bacaan per 15 menit; tier bayar dasar memberi lebih. Untuk kebanyakan sesi riset kreator, itu sudah lebih dari cukup.</p>
@@ -377,7 +379,7 @@ async def search_bluesky(query: str, limit: int = 10) -> list:
 
     <p>Untuk pembaca ThreadGrab secara spesifik, pasangan alaminya adalah Shadowbroker untuk ingesti + OpenRouter MCP untuk draf multi-model + X Hosted MCP untuk distribusi. Stack tiga-lapisan itu mencakup loop kreator lengkap dari riset ke publikasi, semua dari dalam editor Anda, semua tanpa meninggalkan keyboard untuk browser.</p>
 
-    <p>Baca bagian terkait untuk lapisan stack lainnya: <a href="/id/blog/openrouter-mcp-server-social-content-creators-2026.html">OpenRouter MCP untuk draf multi-model</a>, <a href="/id/blog/x-hosted-mcp-creator-workflow-2026.html">X Hosted MCP untuk posting langsung oleh agen</a>, dan <a href="/id/blog/caliper-ai-agent-reliability-2026.html">artikel Caliper AI agent reliability</a> kami untuk lapisan eval / drift tracking yang menutup loop.</p>
+    <p>Baca bagian terkait untuk lapisan stack lainnya: <a href="/id/blog/openrouter-mcp-server-social-content-creators-2026">OpenRouter MCP untuk draf multi-model</a>, <a href="/id/blog/x-hosted-mcp-creator-workflow-2026">X Hosted MCP untuk posting langsung oleh agen</a>, dan <a href="/id/blog/caliper-ai-agent-reliability-2026">artikel Caliper AI agent reliability</a> kami untuk lapisan eval / drift tracking yang menutup loop.</p>
   </main>
 
   <footer>

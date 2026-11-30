@@ -9,6 +9,8 @@
   gtag('config', 'G-FGX6DV7YDB');
 </script>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Claude Skills API + ThreadGrab: X Archive Skill | ThreadGrab</title>
   <meta name="description" content="Anthropic&rsquo;s Skills API went GA on Aug 20, 2026. Wrap ThreadGrab&rsquo;s X-archive endpoint as a reusable Claude Skill with version-pinning and the code-execution sandbox.">
@@ -87,9 +89,9 @@
   </header>
 
   <div class="lang-bar">
-    <a href="/en/blog/claude-skills-api-threadgrab-x-archive-2026.html" class="active">EN</a>
-    <a href="/pt/blog/claude-skills-api-threadgrab-arquivo-x-2026.html">PT</a>
-    <a href="/id/blog/claude-skills-api-threadgrab-arsip-x-2026.html">ID</a>
+    <a href="/en/blog/claude-skills-api-threadgrab-x-archive-2026" class="active">EN</a>
+    <a href="/pt/blog/claude-skills-api-threadgrab-arquivo-x-2026">PT</a>
+    <a href="/id/blog/claude-skills-api-threadgrab-arsip-x-2026">ID</a>
   </div>
 
   <main>
@@ -324,7 +326,7 @@ response = client.messages.create(
 
     <h2>How ThreadGrab fits into the broader agent stack</h2>
 
-    <p>ThreadGrab is a read-only archive endpoint. It does not write to X, does not require OAuth, and exposes one JSON shape per call. That makes it a natural building block for Skills, MCP servers, and hosted agent harnesses that need social data without the compliance overhead of holding user tokens. The same endpoint powers the public ThreadGrab web app &mdash; the read-side complement to the new hosted X MCP, which <a href="/en/blog/x-hosted-mcp-creator-workflow-2026.html" rel="noopener">we covered earlier this month</a> for write-side automation.</p>
+    <p>ThreadGrab is a read-only archive endpoint. It does not write to X, does not require OAuth, and exposes one JSON shape per call. That makes it a natural building block for Skills, MCP servers, and hosted agent harnesses that need social data without the compliance overhead of holding user tokens. The same endpoint powers the public ThreadGrab web app &mdash; the read-side complement to the new hosted X MCP, which <a href="/en/blog/x-hosted-mcp-creator-workflow-2026" rel="noopener">we covered earlier this month</a> for write-side automation.</p>
 
     <p>If you are building a Skills-based agent that touches X, the practical pattern is: ThreadGrab for read-side archives (this Skill), the hosted X MCP for write-side automation (separate surface), and the Files API for handing artifacts back to the user. All three compose inside one <code>/v1/messages</code> call &mdash; Skills and the code-execution tool ride in the <code>container</code> block, the hosted MCP rides in <code>mcp_servers</code>, and the Files API surfaces the saved JSON.</p>
 
@@ -373,10 +375,10 @@ response = client.messages.create(
     <div class="related">
       <h3>Related guides</h3>
       <ul>
-        <li><a href="/en/blog/x-to-markdown-3-methods-2026.html">X to Markdown: 3 Methods Compared (2026)</a></li>
-        <li><a href="/en/blog/x-thread-archiving-tools-2026.html">X Thread Archiving Tools 2026: Side-by-Side</a></li>
-        <li><a href="/en/blog/x-hosted-mcp-creator-workflow-2026.html">Hosted X MCP for Creator Workflows 2026</a></li>
-        <li><a href="/en/blog/cf-browser-run-concurrency-threadgrab-throughput-2026.html">CF Browser Run Concurrency 2026: ThreadGrab Throughput Doubles</a></li>
+        <li><a href="/en/blog/x-to-markdown-3-methods-2026">X to Markdown: 3 Methods Compared (2026)</a></li>
+        <li><a href="/en/blog/x-thread-archiving-tools-2026">X Thread Archiving Tools 2026: Side-by-Side</a></li>
+        <li><a href="/en/blog/x-hosted-mcp-creator-workflow-2026">Hosted X MCP for Creator Workflows 2026</a></li>
+        <li><a href="/en/blog/cf-browser-run-concurrency-threadgrab-throughput-2026">CF Browser Run Concurrency 2026: ThreadGrab Throughput Doubles</a></li>
       </ul>
     </div>
   </main>
@@ -384,7 +386,7 @@ response = client.messages.create(
   <footer>
     <a href="/en/">Home</a> &middot;
     <a href="/en/blog/">Blog</a> &middot;
-    <a href="/en/blog/x-to-markdown-3-methods-2026.html">X to Markdown</a>
+    <a href="/en/blog/x-to-markdown-3-methods-2026">X to Markdown</a>
     <br>
     ThreadGrab is an independent tool. Not affiliated with X Corp., Twitter, or any featured service.
     <br>

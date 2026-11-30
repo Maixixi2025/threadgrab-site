@@ -9,6 +9,8 @@
   gtag('config', 'G-FGX6DV7YDB');
 </script>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>X v11.90 Articles Scraper: threadgrab Long-Form 2026</title>
   <meta name="description" content="X v11.90's new See All Articles entry reshaped how long-form posts are structured. Here's how to scrape the new layout with threadgrab and clean Markdown.">
@@ -160,7 +162,7 @@
   <header>
     <a class="logo" href="/en/">Thread<span>Grab</span></a>
     <div class="lang-bar">
-      <a href="/en/blog/x-articles-v1190-threadgrab-2026.html" class="active">EN</a>
+      <a href="/en/blog/x-articles-v1190-threadgrab-2026" class="active">EN</a>
     </div>
   </header>
 
@@ -314,7 +316,7 @@ done</code></pre>
       <li><strong>Edit history.</strong> An Article that the author has edited five times is returned in its current form. Earlier versions are not exposed by X, so threadgrab cannot reconstruct them.</li>
       <li><strong>Quote-Article composite posts.</strong> A Quote-Article is a normal post with an Article card attached. threadgrab returns the post text and the card metadata, but not the embedded Article's body unless you make a second call to the article endpoint with the card's <code>article_id</code>.</li>
       <li><strong>Drafts and scheduled Articles.</strong> Drafts and scheduled posts are not on the public web, so they are not scrapeable through any method, including threadgrab.</li>
-      <li><strong>Aggregate reach and per-audience numbers.</strong> The reach black box we covered in the <a href="/en/blog/x-articles-freedom-of-reach-2026.html">Freedom of Reach post</a> applies to threadgrab as well — the engagement snapshot in the response is what X shows to the public, not the internal reach number.</li>
+      <li><strong>Aggregate reach and per-audience numbers.</strong> The reach black box we covered in the <a href="/en/blog/x-articles-freedom-of-reach-2026">Freedom of Reach post</a> applies to threadgrab as well — the engagement snapshot in the response is what X shows to the public, not the internal reach number.</li>
     </ul>
 
     <h2>FAQ</h2>
@@ -360,10 +362,10 @@ done</code></pre>
 
     <h2>Related Reading</h2>
     <ul>
-      <li><a href="/en/blog/x-to-markdown-3-methods-2026.html">X to Markdown 2026: 3 Ways to Save X Threads</a> — covers the tweet.md, threadgrab, and browser-reader approaches for short posts and threads.</li>
-      <li><a href="/en/blog/x-thread-archiving-tools-2026.html">2026 X Thread Archiving: 5 Tools Compared</a> — a wider look at Nitter, Thread Reader, archive.today, curl scripts, and threadgrab for full thread archival.</li>
-      <li><a href="/en/blog/x-articles-freedom-of-reach-2026.html">X Articles Freedom of Reach 2026: The Algorithm Black Box</a> — what the reach number does and does not tell you about who saw an Article.</li>
-      <li><a href="/en/blog/x-articles-vs-bluesky-vs-linkedin-newsletter-2026.html">X Articles vs Bluesky vs LinkedIn Newsletter</a> — the 2026 long-form showdown, with a decision tree for which platform to write on.</li>
+      <li><a href="/en/blog/x-to-markdown-3-methods-2026">X to Markdown 2026: 3 Ways to Save X Threads</a> — covers the tweet.md, threadgrab, and browser-reader approaches for short posts and threads.</li>
+      <li><a href="/en/blog/x-thread-archiving-tools-2026">2026 X Thread Archiving: 5 Tools Compared</a> — a wider look at Nitter, Thread Reader, archive.today, curl scripts, and threadgrab for full thread archival.</li>
+      <li><a href="/en/blog/x-articles-freedom-of-reach-2026">X Articles Freedom of Reach 2026: The Algorithm Black Box</a> — what the reach number does and does not tell you about who saw an Article.</li>
+      <li><a href="/en/blog/x-articles-vs-bluesky-vs-linkedin-newsletter-2026">X Articles vs Bluesky vs LinkedIn Newsletter</a> — the 2026 long-form showdown, with a decision tree for which platform to write on.</li>
     </ul>
 
   </main>

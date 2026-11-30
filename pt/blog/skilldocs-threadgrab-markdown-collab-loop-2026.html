@@ -9,6 +9,8 @@
   gtag('config', 'G-FGX6DV7YDB');
 </script>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Skilldocs 2026: A Camada Colaborativa que Faltava | ThreadGrab</title>
   <meta name="description" content="Skilldocs (lançado 12 ago 2026) fecha o ciclo X para Markdown para agente. Servidor MCP ao vivo, CRDT, OAuth. Como se encaixa com threadgrab.">
@@ -96,7 +98,7 @@
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://threadgrab.com/pt/" },
       { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://threadgrab.com/pt/blog/" },
-      { "@type": "ListItem", "position": 3, "name": "Skilldocs 2026", "item": "https://threadgrab.com/pt/blog/skilldocs-threadgrab-markdown-collab-loop-2026.html" }
+      { "@type": "ListItem", "position": 3, "name": "Skilldocs 2026", "item": "https://threadgrab.com/pt/blog/skilldocs-threadgrab-markdown-collab-loop-2026" }
     ]
   }
   </script>
@@ -165,16 +167,16 @@
   </header>
 
   <div class="lang-bar">
-    <a href="/en/blog/skilldocs-threadgrab-markdown-collab-loop-2026.html">EN</a>
-    <a href="/pt/blog/skilldocs-threadgrab-markdown-collab-loop-2026.html" class="active">PT</a>
-    <a href="/id/blog/skilldocs-threadgrab-markdown-collab-loop-2026.html">ID</a>
+    <a href="/en/blog/skilldocs-threadgrab-markdown-collab-loop-2026">EN</a>
+    <a href="/pt/blog/skilldocs-threadgrab-markdown-collab-loop-2026" class="active">PT</a>
+    <a href="/id/blog/skilldocs-threadgrab-markdown-collab-loop-2026">ID</a>
   </div>
 
   <main>
     <h1>Skilldocs 2026: <span>A Camada Colaborativa que Faltava no Seu Arquivo</span></h1>
     <div class="meta">29 de Agosto, 2026 &middot; 7 min de leitura &middot; Workflow</div>
 
-    <p>O stack X-para-Markdown em 2026 tem três camadas, não duas. A camada de captura (<a href="/pt/blog/tweet-md-vs-threadgrab-2026.html">tweet.md, ThreadGrab, tweet-grab</a>) transforma um thread em Markdown puro. A camada de agente (Claude Code, Cursor, Gemini CLI) lê o arquivo e faz o trabalho. A peça que estava faltando &mdash; a que toda equipe reinventa com comentários do Notion, threads do Google Docs, ou barulho de revis&atilde;o de PR &mdash; é a <strong>camada colaborativa</strong>: algum lugar onde a equipe possa editar um SKILL.md em conjunto com comentários ancorados, entregar para um agente, e ter o agente realmente entendendo o feedback.</p>
+    <p>O stack X-para-Markdown em 2026 tem três camadas, não duas. A camada de captura (<a href="/pt/blog/tweet-md-vs-threadgrab-2026">tweet.md, ThreadGrab, tweet-grab</a>) transforma um thread em Markdown puro. A camada de agente (Claude Code, Cursor, Gemini CLI) lê o arquivo e faz o trabalho. A peça que estava faltando &mdash; a que toda equipe reinventa com comentários do Notion, threads do Google Docs, ou barulho de revis&atilde;o de PR &mdash; é a <strong>camada colaborativa</strong>: algum lugar onde a equipe possa editar um SKILL.md em conjunto com comentários ancorados, entregar para um agente, e ter o agente realmente entendendo o feedback.</p>
 
     <p><a href="https://skilldocs.dev/tour">Skilldocs</a>, que foi lançado em 12 de agosto de 2026, é a primeira ferramenta que eu vi construída exatamente para esse loop. O próprio slogan é o correto: <em>uma camada colaborativa para o markdown em que seus agentes rodam</em>. O resto deste post é a arquitetura, o workflow ao vivo que eu testei, e onde o Skilldocs se encaixa ao lado do ThreadGrab.</p>
 
@@ -300,7 +302,7 @@
 
     <h2>Onde isso se encaixa ao lado do tweet.md</h2>
 
-    <p>tweet.md, que eu escrevi em 28 de agosto, é a ferramenta certa para converter um &uacute;nico post do X, thread, Article ou perfil em Markdown para um vault Obsidian. Sua superf&iacute;cie de produto é mais estreita do que a homepage implica: apenas X, sa&iacute;da em texto plano, sem Bluesky ou LinkedIn. O <a href="/pt/blog/tweet-md-vs-threadgrab-2026.html">retrospecto do cen&aacute;rio</a> mapeia onde tweet.md se encaixa.</p>
+    <p>tweet.md, que eu escrevi em 28 de agosto, é a ferramenta certa para converter um &uacute;nico post do X, thread, Article ou perfil em Markdown para um vault Obsidian. Sua superf&iacute;cie de produto é mais estreita do que a homepage implica: apenas X, sa&iacute;da em texto plano, sem Bluesky ou LinkedIn. O <a href="/pt/blog/tweet-md-vs-threadgrab-2026">retrospecto do cen&aacute;rio</a> mapeia onde tweet.md se encaixa.</p>
 
     <p>Skilldocs fica uma camada acima: é a revis&atilde;o colaborativa de qualquer Markdown que voc&ecirc; j&aacute; tenha, seja ele vindo de tweet.md, ThreadGrab, Panache lint, ou um SKILL.md escrito à m&atilde;o. Os três juntos s&atilde;o o stack completo de 2026 para arquivistas que querem um arquivo Markdown revisado e pronto para agente:</p>
 
@@ -369,12 +371,12 @@
     <div class="related-posts">
       <h3>Guias relacionados</h3>
       <ul>
-        <li><a href="/pt/blog/tweet-md-stable-archive-landscape-2026.html">Tweet.md Est&aacute;vel 2026: Quando Nada Mudou, o que Aprendemos?</a></li>
-        <li><a href="/pt/blog/tweet-md-vs-threadgrab-2026.html">tweet.md vs ThreadGrab: X-para-Markdown Comparados (2026)</a></li>
-        <li><a href="/pt/blog/tweet-md-api-fluxos-llm-2026.html">API tweet.md para Fluxos LLM (2026)</a></li>
-        <li><a href="/pt/blog/panache-lint-markdown-thread-x-2026.html">Panache para Threads do X 2026: Formate e Audite o Markdown</a></li>
-        <li><a href="/pt/blog/social-content-cross-posting-workflow-2026.html">Publica&ccedil;&atilde;o Cruzada 2026: Um Rascunho X + Bluesky + LinkedIn</a></li>
-        <li><a href="/pt/blog/openrouter-mcp-server-social-content-creators-2026.html">OpenRouter MCP 2026 para Criadores de Conte&uacute;do Social</a></li>
+        <li><a href="/pt/blog/tweet-md-stable-archive-landscape-2026">Tweet.md Est&aacute;vel 2026: Quando Nada Mudou, o que Aprendemos?</a></li>
+        <li><a href="/pt/blog/tweet-md-vs-threadgrab-2026">tweet.md vs ThreadGrab: X-para-Markdown Comparados (2026)</a></li>
+        <li><a href="/pt/blog/tweet-md-api-fluxos-llm-2026">API tweet.md para Fluxos LLM (2026)</a></li>
+        <li><a href="/pt/blog/panache-lint-markdown-thread-x-2026">Panache para Threads do X 2026: Formate e Audite o Markdown</a></li>
+        <li><a href="/pt/blog/social-content-cross-posting-workflow-2026">Publica&ccedil;&atilde;o Cruzada 2026: Um Rascunho X + Bluesky + LinkedIn</a></li>
+        <li><a href="/pt/blog/openrouter-mcp-server-social-content-creators-2026">OpenRouter MCP 2026 para Criadores de Conte&uacute;do Social</a></li>
       </ul>
     </div>
 
@@ -382,7 +384,7 @@
   </main>
 
   <footer>
-    <a href="/pt/">ThreadGrab</a> &middot; <a href="/pt/blog/">Blog</a> &middot; <a href="/en/blog/skilldocs-threadgrab-markdown-collab-loop-2026.html">English</a> &middot; <a href="/id/blog/skilldocs-threadgrab-markdown-collab-loop-2026.html">Bahasa Indonesia</a>
+    <a href="/pt/">ThreadGrab</a> &middot; <a href="/pt/blog/">Blog</a> &middot; <a href="/en/blog/skilldocs-threadgrab-markdown-collab-loop-2026">English</a> &middot; <a href="/id/blog/skilldocs-threadgrab-markdown-collab-loop-2026">Bahasa Indonesia</a>
   </footer>
 </body>
 </html>

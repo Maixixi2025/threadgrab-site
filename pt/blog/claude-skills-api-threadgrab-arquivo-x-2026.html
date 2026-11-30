@@ -9,6 +9,8 @@
   gtag('config', 'G-FGX6DV7YDB');
 </script>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Claude Skills API + ThreadGrab: Skill de Arquivo do X | ThreadGrab</title>
   <meta name="description" content="A Skills API da Anthropic saiu do beta em 20 de ago. de 2026. Empacote o endpoint de arquivo do X do ThreadGrab como um Claude Skill reutilizável com versionamento e o sandbox de code execution.">
@@ -87,9 +89,9 @@
   </header>
 
   <div class="lang-bar">
-    <a href="/en/blog/claude-skills-api-threadgrab-x-archive-2026.html">EN</a>
-    <a href="/pt/blog/claude-skills-api-threadgrab-arquivo-x-2026.html" class="active">PT</a>
-    <a href="/id/blog/claude-skills-api-threadgrab-arsip-x-2026.html">ID</a>
+    <a href="/en/blog/claude-skills-api-threadgrab-x-archive-2026">EN</a>
+    <a href="/pt/blog/claude-skills-api-threadgrab-arquivo-x-2026" class="active">PT</a>
+    <a href="/id/blog/claude-skills-api-threadgrab-arsip-x-2026">ID</a>
   </div>
 
   <main>
@@ -325,7 +327,7 @@ response = client.messages.create(
 
     <h2>Como o ThreadGrab encaixa no stack mais amplo de agentes</h2>
 
-    <p>O ThreadGrab é um endpoint de arquivo read-only. Ele não escreve no X, não exige OAuth e expõe um formato JSON por chamada. Isso o torna um bloco natural para Skills, servidores MCP e harnesses de agentes hospedados que precisam de dados sociais sem o overhead de compliance de guardar tokens de usuário. O mesmo endpoint move o app web público do ThreadGrab &mdash; o complemento read-side do novo X MCP hospedado, que <a href="/pt/blog/x-hosted-mcp-creator-workflow-2026.html" rel="noopener">cobrimos neste início de mês</a> para automação write-side.</p>
+    <p>O ThreadGrab é um endpoint de arquivo read-only. Ele não escreve no X, não exige OAuth e expõe um formato JSON por chamada. Isso o torna um bloco natural para Skills, servidores MCP e harnesses de agentes hospedados que precisam de dados sociais sem o overhead de compliance de guardar tokens de usuário. O mesmo endpoint move o app web público do ThreadGrab &mdash; o complemento read-side do novo X MCP hospedado, que <a href="/pt/blog/x-hosted-mcp-creator-workflow-2026" rel="noopener">cobrimos neste início de mês</a> para automação write-side.</p>
 
     <p>Se você está construindo um agente baseado em Skills que toca o X, o padrão prático é: ThreadGrab para arquivos read-side (este Skill), o X MCP hospedado para automação write-side (superfície separada), e a Files API para entregar artefatos de volta ao usuário. Os três se compõem dentro de uma única chamada <code>/v1/messages</code> &mdash; Skills e a ferramenta de code execution viajam no bloco <code>container</code>, o MCP hospedado viaja em <code>mcp_servers</code>, e a Files API expõe o JSON salvo.</p>
 
@@ -374,10 +376,10 @@ response = client.messages.create(
     <div class="related">
       <h3>Guias relacionados</h3>
       <ul>
-        <li><a href="/pt/blog/x-to-markdown-3-methods-2026.html">X para Markdown: 3 Métodos Comparados (2026)</a></li>
-        <li><a href="/pt/blog/x-thread-archiving-tools-2026.html">Ferramentas de Arquivo de Threads do X 2026: Comparativo</a></li>
-        <li><a href="/pt/blog/x-hosted-mcp-creator-workflow-2026.html">X MCP Hospedado para Workflows de Criadores 2026</a></li>
-        <li><a href="/pt/blog/cf-browser-run-concorrencia-throughput-threadgrab-2026.html">CF Browser Run Concurrency 2026: Throughput do ThreadGrab Dobra</a></li>
+        <li><a href="/pt/blog/x-to-markdown-3-methods-2026">X para Markdown: 3 Métodos Comparados (2026)</a></li>
+        <li><a href="/pt/blog/x-thread-archiving-tools-2026">Ferramentas de Arquivo de Threads do X 2026: Comparativo</a></li>
+        <li><a href="/pt/blog/x-hosted-mcp-creator-workflow-2026">X MCP Hospedado para Workflows de Criadores 2026</a></li>
+        <li><a href="/pt/blog/cf-browser-run-concorrencia-throughput-threadgrab-2026">CF Browser Run Concurrency 2026: Throughput do ThreadGrab Dobra</a></li>
       </ul>
     </div>
   </main>
@@ -385,7 +387,7 @@ response = client.messages.create(
   <footer>
     <a href="/pt/">Início</a> &middot;
     <a href="/pt/blog/">Blog</a> &middot;
-    <a href="/pt/blog/x-to-markdown-3-methods-2026.html">X para Markdown</a>
+    <a href="/pt/blog/x-to-markdown-3-methods-2026">X para Markdown</a>
     <br>
     ThreadGrab é uma ferramenta independente. Não afiliada a X Corp., Twitter ou qualquer serviço apresentado.
     <br>

@@ -9,6 +9,8 @@
   gtag('config', 'G-FGX6DV7YDB');
 </script>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bluesky Long-Form API: <span>Third-Party Write Tools</span></title>
   <meta name="description" content="Bluesky is opening its long-form post API to third-party ingestion tools. Here is the write-side playbook for cross-posting and archiving to Markdown.">
@@ -179,9 +181,9 @@
   <header>
     <a class="logo" href="/en/">Thread<span>Grab</span></a>
     <div class="lang-bar">
-      <a class="active" href="/en/blog/bluesky-longform-api-thirdparty-2026.html">EN</a>
-      <a class="" href="/pt/blog/bluesky-longform-api-thirdparty-2026.html">PT</a>
-      <a class="" href="/id/blog/bluesky-longform-api-thirdparty-2026.html">ID</a>
+      <a class="active" href="/en/blog/bluesky-longform-api-thirdparty-2026">EN</a>
+      <a class="" href="/pt/blog/bluesky-longform-api-thirdparty-2026">PT</a>
+      <a class="" href="/id/blog/bluesky-longform-api-thirdparty-2026">ID</a>
     </div>
   </header>
 
@@ -193,7 +195,7 @@
 
     <p>Bluesky's long-form post format shipped to all users in late May 2026, and the first wave of tooling around it was almost entirely read-side: clients that could render the new embed, mirrors that could pull the post into Markdown, and search surfaces that could index the body. As of early July 2026, the picture is shifting. Bluesky has publicly committed to opening the write side of the long-form API to third-party ingestion tools, with the first stable SDK release targeted for August 2026. This guide is what the write-side playbook looks like in the meantime, for any creator or tool developer who wants to ship a Bluesky long-form publishing path before the official SDK is GA.</p>
 
-<p>The read-side playbook <a href="/en/blog/bluesky-long-form-creator-playbook-2026.html">we published on July 6</a> covered pulling long-form posts into a single inbox and converting them to Markdown. This article is the complement: pushing long-form posts from a third-party tool into Bluesky through the new public write API, with the same Markdown-first discipline on the input side. The two halves together are a portable, script-driven Bluesky content stack that any creator can run on their own infrastructure.</p>
+<p>The read-side playbook <a href="/en/blog/bluesky-long-form-creator-playbook-2026">we published on July 6</a> covered pulling long-form posts into a single inbox and converting them to Markdown. This article is the complement: pushing long-form posts from a third-party tool into Bluesky through the new public write API, with the same Markdown-first discipline on the input side. The two halves together are a portable, script-driven Bluesky content stack that any creator can run on their own infrastructure.</p>
 
 <div class="callout">
 <p><strong>TL;DR:</strong> Bluesky's long-form post record is the existing <code>app.bsky.feed.post</code> with a new <code>embeds</code> field that carries a Markdown body. Third-party tools can already authenticate with an app password and write to that field through the public <code>com.atproto.repo.createRecord</code> endpoint. The first stable SDK lands August 2026; until then the write side is in developer preview. Pair the write call with a ThreadGrab mirror so the published post is also AI-citation-ready from day one.</p>
@@ -366,7 +368,7 @@ curl -X POST "$MIRROR_DOMAIN/api/ingest" \
 
 <p>For everyone else, the August 2026 stable SDK is the moment to ship. Until then, the developer preview is stable enough to prototype against, the rate limits are published, and the read-side mirror (the July 6 playbook) is the other half of the loop. The two playbooks together are the working creator stack for the second half of 2026: read into Markdown for archive, write from Markdown for cross-post, mirror to a citation-ready surface for AI discovery. That is the loop, and it is now entirely script-driven.</p>
 
-<p>For a creator who already runs <a href="/en/blog/bluesky-long-form-creator-playbook-2026.html">the read-side playbook</a> on ThreadGrab, the write-side pipeline is the missing piece. Adding the four scripts in this article to the same repo, the same cron, and the same deploy path turns the read-side mirror into a write-publish-mirror loop that any tool can plug into. That is the production-grade long-form stack for the second half of 2026, and it does not need to wait for the stable SDK to start working.</p>
+<p>For a creator who already runs <a href="/en/blog/bluesky-long-form-creator-playbook-2026">the read-side playbook</a> on ThreadGrab, the write-side pipeline is the missing piece. Adding the four scripts in this article to the same repo, the same cron, and the same deploy path turns the read-side mirror into a write-publish-mirror loop that any tool can plug into. That is the production-grade long-form stack for the second half of 2026, and it does not need to wait for the stable SDK to start working.</p>
 
     <h2>Frequently Asked Questions</h2>
     <div class="faq-item">
