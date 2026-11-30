@@ -37,4 +37,4 @@ id = "07dcff6431c34e03976c64ce56ddf85b"
 # Configured). The direct MailChannels tx API without an API key returns 401,
 # so the binding is the only working send path.
 [[send_email]]
-binding = "EMAIL"
+name = "EMAIL"
