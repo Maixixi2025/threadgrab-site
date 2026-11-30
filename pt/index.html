@@ -86,6 +86,26 @@
     footer { text-align: center; padding: 40px 24px 24px; color: #444; font-size: 0.8rem; }
     footer a { color: #666; text-decoration: none; margin: 0 8px; }
     footer a:hover { color: #20d5ec; }
+    .pricing-section { max-width: 1100px; width: 100%; margin: 60px auto 0; padding: 0 20px; text-align: left; }
+    .pricing-section h2 { color: #20d5ec; font-size: 1.5rem; margin-bottom: 8px; }
+    .pricing-section .pricing-intro { color: #ccc; line-height: 1.7; margin-bottom: 24px; font-size: 0.95rem; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .price-card { background: #1a1a1a; border: 1px solid #222; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; }
+    .price-card.featured { border-color: #20d5ec; }
+    .price-card h3 { color: #fff; font-size: 1.05rem; margin-bottom: 4px; }
+    .price-card .plan-tag { color: #20d5ec; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .price-card .price { font-size: 1.7rem; font-weight: 700; color: #fff; }
+    .price-card .price span { font-size: 0.85rem; color: #888; font-weight: 400; }
+    .price-card .plan-limit { color: #20d5ec; font-weight: 600; font-size: 0.95rem; margin: 8px 0 12px; }
+    .price-card ul { list-style: none; padding: 0; margin: 0 0 16px; flex: 1; }
+    .price-card li { color: #ccc; font-size: 0.9rem; line-height: 1.6; margin-bottom: 6px; }
+    .price-card li::before { content: "\2713  "; color: #20d5ec; }
+    .price-btn { display: block; width: 100%; padding: 12px; background: #20d5ec; color: #000; text-align: center; text-decoration: none; font-weight: 600; border-radius: 8px; margin-top: auto; transition: background 0.2s; }
+    .price-btn:hover { background: #1bc4d4; }
+    .price-btn.ghost { background: transparent; color: #20d5ec; border: 1px solid #20d5ec; }
+    .price-btn.ghost:hover { background: #222; }
+    .pricing-note { color: #888; font-size: 0.85rem; line-height: 1.6; }
+    .pricing-note a { color: #20d5ec; }
   </style>
   <script type="application/ld+json">
   {
@@ -128,7 +148,7 @@
         "name": "O ThreadGrab é gratuito?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sim, o ThreadGrab é totalmente gratuito. Não há taxas ocultas, sem plano premium e sem marca d'água nos vídeos baixados."
+          "text": "Sim. Você tem 3 downloads grátis por dia, sem cadastro e sem marca d'água nos vídeos baixados. Para mais downloads, veja os planos pagos em Pricing acima."
         }
       },
       {
@@ -202,6 +222,71 @@
     </div>
   </main>
 
+  <section class="pricing-section" id="pricing">
+    <h2>Pricing</h2>
+    <p class="pricing-intro">Start free &mdash; 3 downloads a day, no sign-up, no card. Need more? Pick a plan below.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Free</h3>
+        <div class="price">$0<span> / forever</span></div>
+        <div class="plan-limit">3 downloads a day</div>
+        <ul>
+          <li>3 downloads per day</li>
+          <li>720p quality</li>
+          <li>No sign-up needed</li>
+        </ul>
+        <a class="price-btn ghost" href="#urlInput">Start free</a>
+      </div>
+      <div class="price-card">
+        <h3>Basic</h3>
+        <div class="price">$4.99<span> / month</span></div>
+        <div class="plan-limit">100 downloads / month</div>
+        <ul>
+          <li>100 downloads per month</li>
+          <li>1080p quality</li>
+          <li>Photos &amp; carousels included</li>
+        </ul>
+        <a class="price-btn" href="https://checkout.dodopayments.com/buy/pdt_0Nt3ebZfz15oTnfldqjt4?quantity=1&amp;redirect_url=https%3A%2F%2Fthreadgrab.com%2F">Get Basic</a>
+      </div>
+      <div class="price-card featured">
+        <h3>Pro</h3>
+        <div class="plan-tag">Most popular</div>
+        <div class="price">$9.99<span> / month</span></div>
+        <div class="plan-limit">500 downloads / month</div>
+        <ul>
+          <li>500 downloads per month</li>
+          <li>1080p quality</li>
+          <li>Batch downloads</li>
+          <li>Priority parsing</li>
+        </ul>
+        <a class="price-btn" href="https://checkout.dodopayments.com/buy/pdt_0Nt3ebjVdVqVutWpX63eA?quantity=1&amp;redirect_url=https%3A%2F%2Fthreadgrab.com%2F">Get Pro</a>
+      </div>
+      <div class="price-card">
+        <h3>Credit Pack 50</h3>
+        <div class="price">$2.99<span> one-time</span></div>
+        <div class="plan-limit">50 downloads</div>
+        <ul>
+          <li>50 downloads, one-time</li>
+          <li>Valid for 12 months</li>
+          <li>1080p quality</li>
+        </ul>
+        <a class="price-btn" href="https://checkout.dodopayments.com/buy/pdt_0Nt3ecSwmzqNqKRrVDaWR?quantity=1&amp;redirect_url=https%3A%2F%2Fthreadgrab.com%2F">Buy 50 credits</a>
+      </div>
+      <div class="price-card">
+        <h3>Credit Pack 200</h3>
+        <div class="price">$9.99<span> one-time</span></div>
+        <div class="plan-limit">200 downloads</div>
+        <ul>
+          <li>200 downloads, one-time</li>
+          <li>Valid for 12 months</li>
+          <li>1080p quality</li>
+        </ul>
+        <a class="price-btn" href="https://checkout.dodopayments.com/buy/pdt_0Nt3ecceupDRJAeZfMvuc?quantity=1&amp;redirect_url=https%3A%2F%2Fthreadgrab.com%2F">Buy 200 credits</a>
+      </div>
+    </div>
+    <p class="pricing-note">Check out with the email you use for your ThreadGrab account. Subscription credits reset each month and don&rsquo;t roll over; credit packs are valid for 12 months. If a purchase doesn&rsquo;t show up on your account, email <a href="mailto:contact@threadgrab.com">contact@threadgrab.com</a> and we&rsquo;ll sort it out.</p>
+  </section>
+
   <section class="content-section">
     <h2>Como Baixar Vídeos do Threads</h2>
     <p>O ThreadGrab facilita salvar conteúdo público do Threads no seu dispositivo. Veja como:</p>
@@ -215,7 +300,7 @@
 
     <h2>Recursos</h2>
     <ul>
-      <li><strong>Grátis para sempre</strong> — sem taxas escondidas, sem planos premium, sem cadastro</li>
+      <li><strong>Grátis todos os dias</strong> — 3 downloads grátis por dia, sem cadastro</li>
       <li><strong>Sem marca d'água</strong> — o arquivo baixado é o conteúdo original, sem modificações</li>
       <li><strong>Sem instalação</strong> — funciona direto no seu navegador</li>
       <li><strong>Qualidade HD</strong> — os vídeos mantêm a resolução original, até 1080p</li>
@@ -225,7 +310,7 @@
     <h2>Perguntas Frequentes</h2>
     <div class="faq-item">
       <strong>O ThreadGrab é gratuito?</strong>
-      Sim, o ThreadGrab é totalmente gratuito. Não há taxas escondidas, plano premium ou marcas d'água nos vídeos baixados.
+      Sim. Você tem 3 downloads grátis por dia, sem cadastro e sem marca d'água nos vídeos baixados. Para mais downloads, veja os planos pagos em Pricing acima.
     </div>
     <div class="faq-item">
       <strong>Preciso instalar algo?</strong>
