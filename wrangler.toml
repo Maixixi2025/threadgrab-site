@@ -31,3 +31,10 @@ database_id = "ec98f771-73b9-4910-8170-d07f7ed1ac30"
 [[kv_namespaces]]
 binding = "THREADGRAB_KV"
 id = "07dcff6431c34e03976c64ce56ddf85b"
+
+# Email Sending binding (2026-11-30): magic-link mail via Cloudflare Email
+# Sending. Enabled in the dashboard (Sending status: Enabled, DNS records:
+# Configured). The direct MailChannels tx API without an API key returns 401,
+# so the binding is the only working send path.
+[[send_email]]
+binding = "EMAIL"

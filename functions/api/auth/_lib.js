@@ -110,33 +110,38 @@ async function sendViaResend(env, email, link) {
   return res.ok;
 }
 
-async function sendViaMailChannels(email, link) {
-  const res = await fetch('https://api.mailchannels.net/tx/v1/send', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      personalizations: [{ to: [{ email }] }],
-      from: { email: FROM_EMAIL, name: 'ThreadGrab' },
-      subject: MAGIC_SUBJECT,
-      content: [{ type: 'text/plain', value: magicBody(link) }],
-    }),
-  });
-  return res.ok;
+// Cloudflare Email Sending binding (wrangler.toml [[send_email]] EMAIL).
+// Enabled in the dashboard 2026-11-30. The direct MailChannels tx API
+// without an API key returns 401, so the binding is the only working path.
+async function sendViaEmailBinding(env, email, link) {
+  if (!env.EMAIL) return false;
+  const mime = [
+    `From: ThreadGrab <${FROM_EMAIL}>`,
+    `To: ${email}`,
+    `Subject: ${MAGIC_SUBJECT}`,
+    'Content-Type: text/plain; charset=utf-8',
+    '',
+    magicBody(link),
+  ].join('\r\n');
+  await env.EMAIL.send(new EmailMessage(FROM_EMAIL, email, mime));
+  return true;
 }
 
 // Returns { ok: true } or { ok: false, reason: 'not_configured' | 'send_failed' }.
-// Resend wins when RESEND_API_KEY is set; otherwise MailChannels (Cloudflare
-// Email Sending) is attempted. Both need dashboard setup first:
+// Resend wins when RESEND_API_KEY is set; otherwise the Cloudflare Email
+// Sending binding (env.EMAIL, wrangler.toml [[send_email]]) is used.
 // - Resend: verified sending domain + RESEND_API_KEY Pages secret.
-// - MailChannels: Email Sending enabled + SPF/DKIM for threadgrab.com.
-// Neither is configured as of 2026-11-30 (no Resend key exists; DNS has no
-// MailChannels SPF/DKIM), so sends fail closed until one is set up.
+// - Email Sending: enabled in the dashboard 2026-11-30 (Sending status:
+//   Enabled, DNS records: Configured). The direct MailChannels tx API
+//   without an API key returns 401, so the binding is the only working path.
+// Free tier sends only to verified destination addresses; Workers Paid
+// lifts that limit. No Resend key exists as of 2026-11-30.
 export async function sendMagicLink(env, email, link) {
   try {
     if (env.RESEND_API_KEY) {
       return (await sendViaResend(env, email, link)) ? { ok: true } : { ok: false, reason: 'send_failed' };
     }
-    return (await sendViaMailChannels(email, link)) ? { ok: true } : { ok: false, reason: 'not_configured' };
+    return (await sendViaEmailBinding(env, email, link)) ? { ok: true } : { ok: false, reason: 'not_configured' };
   } catch (_) {
     return { ok: false, reason: 'send_failed' };
   }
