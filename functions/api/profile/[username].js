@@ -40,10 +40,14 @@ function jsonResponse(body, status = 200, extraHeaders = {}) {
  *  - If count >= limit → reject 429
  *  - Else increment + write back with TTL
  *
- * Edge case: if KV read fails, allow the request through (fail-open)
- * to avoid blocking real users on KV outage.
+ * Fail-closed (2026-11-30): if the KV binding is missing or any KV op
+ * fails, the request is blocked with 503. A broken limiter must never
+ * silently allow unlimited upstream calls.
  */
 async function checkRateLimit(env, clientIp) {
+  if (!env.RATE_LIMIT) {
+    return { success: false, failClosed: true };
+  }
   const key = `rl:${clientIp}`;
   const limit = RATE_LIMIT;
   const ttl = RATE_WINDOW_SECONDS;
@@ -54,8 +58,8 @@ async function checkRateLimit(env, clientIp) {
     current = stored ? parseInt(stored, 10) : 0;
     if (Number.isNaN(current)) current = 0;
   } catch (err) {
-    // KV read failure — fail-open
-    return { success: true, remaining: limit, resetAt: Date.now() + ttl * 1000 };
+    // KV read failure — fail-closed
+    return { success: false, failClosed: true };
   }
 
   if (current >= limit) {
@@ -77,8 +81,8 @@ async function checkRateLimit(env, clientIp) {
       metadata: { resetAt },
     });
   } catch (err) {
-    // KV write failure — still allow this request (fail-open)
-    return { success: true, remaining: Math.max(0, limit - next), resetAt };
+    // KV write failure — fail-closed
+    return { success: false, failClosed: true };
   }
 
   return {
@@ -94,6 +98,13 @@ export const onRequestGet = async (context) => {
   // 1. Rate Limiting (KV-backed, multi-instance safe)
   const clientIp = request.headers.get('cf-connecting-ip') || 'unknown';
   const rl = await checkRateLimit(env, clientIp);
+  if (rl.failClosed) {
+    return jsonResponse(
+      { error: 'Service temporarily unavailable. Please try again later.' },
+      503,
+      { 'Retry-After': '60' }
+    );
+  }
   if (!rl.success) {
     const retryAfter = Math.ceil((rl.resetAt - Date.now()) / 1000);
     return jsonResponse(

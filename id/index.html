@@ -9,10 +9,12 @@
   gtag('config', 'G-FGX6DV7YDB');
 </script>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ThreadGrab - Download Video Threads Gratis | Tanpa Install, Tanpa Watermark</title>
-  <meta name="description" content="Download video dan foto Threads (Meta) secara gratis. Tanpa install, tanpa watermark, berfungsi di perangkat apa pun. Mendukung postingan publik, reels, dan profil.">
-  <meta name="keywords" content="threads video downloader, download video threads, simpan video threads, download reels threads, download foto threads">
+  <meta name="description" content="Download video dan foto Threads (Meta) secara gratis. Tanpa install, tanpa watermark, berfungsi di perangkat apa pun. Mendukung video dan foto postingan publik.">
+  <meta name="keywords" content="threads video downloader, download video threads, simpan video threads, download foto threads">
   <meta name="robots" content="index, follow">
   <meta name="author" content="ThreadGrab">
   <link rel="canonical" href="https://threadgrab.com/id/">
@@ -20,15 +22,15 @@
   <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/">
   <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/">
   <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/en/">
-  <meta property="og:title" content="ThreadGrab - Free Threads Video Downloader">
-  <meta property="og:description" content="Download Threads videos and photos for free. No install, no watermark, works on any device.">
+  <meta property="og:title" content="ThreadGrab - Download Video Threads Gratis">
+  <meta property="og:description" content="Unduh video dan foto Threads gratis. Tanpa install, tanpa watermark, berfungsi di perangkat apa pun.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://threadgrab.com/id/">
   <meta property="og:site_name" content="ThreadGrab">
   <meta property="og:locale" content="id_ID">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ThreadGrab - Free Threads Video Downloader">
-  <meta name="twitter:description" content="Download Threads videos and photos for free. No install, no watermark.">
+  <meta name="twitter:title" content="ThreadGrab - Download Video Threads Gratis">
+  <meta name="twitter:description" content="Unduh video dan foto Threads gratis. Tanpa install, tanpa watermark.">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
@@ -102,7 +104,7 @@
       {
         "@type": "WebApplication",
         "name": "ThreadGrab",
-        "description": "Free online tool to download Threads (Meta) videos and photos. No install, no watermark.",
+        "description": "Alat online gratis untuk mengunduh video dan foto Threads (Meta). Tanpa install, tanpa watermark.",
         "url": "https://threadgrab.com/id/",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
@@ -134,7 +136,7 @@
         "name": "Apakah saya perlu install sesuatu?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No installation required. ThreadGrab works directly in your browser on any device — desktop, tablet, or mobile. Just paste a Threads URL and download."
+          "text": "Tidak perlu install. ThreadGrab berfungsi langsung di browser pada perangkat apa pun — desktop, tablet, atau ponsel. Just paste a Threads URL and download."
         }
       },
       {
@@ -147,7 +149,7 @@
       },
       {
         "@type": "Question",
-        "name": "What formats can I download?",
+        "name": "Format apa yang diunduh?",
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Videos are saved in MP4 format (the original format used by Threads), and photos are saved in JPG or PNG depending on what was uploaded. Files keep their original quality."
@@ -179,18 +181,18 @@
     <a href="/id/blog/">Blog</a>
     <a href="/id/about/">Tentang</a>
     <a href="/id/privacy/">Privasi</a>
-    <a href="/id/#faq">FAQ</a>
+    <a href="/id/#faq">FAQ</a> · <a href=\"mailto:contact@threadgrab.com\">Kontak</a>
   </nav>
 
   <main>
-    <h1>Download <span>Threads</span> Videos Instantly</h1>
-    <p class="subtitle">Paste any Threads URL below — we'll fetch the video or profile info for free, no install needed.</p>
+    <h1>Unduh Video <span>Threads</span> Secara Instan</h1>
+    <p class="subtitle">Tempel tautan postingan publik Threads untuk mengunduh videonya (MP4) atau fotonya (JPG/PNG). Gratis, tanpa install, tanpa watermark.</p>
 
     <div class="search-box">
-      <input type="text" id="urlInput" placeholder="Paste Threads URL or @username..." autocomplete="off">
-      <button id="goBtn" onclick="handle()">Download</button>
+      <input type="text" id="urlInput" placeholder="Tempel tautan postingan publik Threads..." autocomplete="off">
+      <button id="goBtn" onclick="handle()">Unduh</button>
     </div>
-    <p class="hint">Supports public posts &amp; profiles · threads.net/@username or threads.net/p/xxx</p>
+    <p class="hint">Hanya postingan publik · threads.com/@username/post/xxx</p>
 
     <div class="loader" id="loader"></div>
     <p class="error-msg" id="errorMsg"></p>
@@ -206,54 +208,53 @@
     <ol style="padding-left: 24px; color: #ccc; line-height: 1.7;">
       <li>Buka Threads (threads.net) di ponsel atau komputer Anda dan temukan video yang ingin disimpan.</li>
       <li>Ketuk ikon bagikan di bawah postingan, lalu pilih "Salin tautan".</li>
-      <li>Tempel tautan ke kotak di atas dan klik "Download".</li>
+      <li>Tempel tautan ke kotak di atas dan klik "Unduh".</li>
       <li>Dalam hitungan detik, video atau foto akan muncul dengan tombol download. Klik untuk menyimpan file ke perangkat Anda.</li>
     </ol>
     <p>Berfungsi di perangkat apa pun dengan browser modern — iPhone, Android, Windows, Mac, Linux, tanpa perlu install aplikasi.</p>
 
     <h2>Fitur</h2>
     <ul>
-      <li><strong>Gratis selamanya</strong> — no hidden fees, no premium plans, no sign-up</li>
-      <li><strong>Tanpa watermark</strong> — the file you download is the original, unmodified content</li>
-      <li><strong>Tanpa install</strong> — works directly in your browser</li>
-      <li><strong>Kualitas HD</strong> — videos keep their original resolution, up to 1080p</li>
-      <li><strong>Foto didukung</strong> — single images, carousels, and multi-photo posts</li>
-      <li><strong>Pratinjau profil</strong> — paste @username to see follower count, bio, and avatar</li>
+      <li><strong>Gratis selamanya</strong> — tanpa biaya tersembunyi, tanpa paket premium, tanpa daftar</li>
+      <li><strong>Tanpa watermark</strong> — file yang diunduh adalah konten asli tanpa modifikasi</li>
+      <li><strong>Tanpa install</strong> — berfungsi langsung di browser Anda</li>
+      <li><strong>Kualitas HD</strong> — video mempertahankan resolusi aslinya, hingga 1080p</li>
+      <li><strong>Foto didukung</strong> — gambar tunggal, carousel, dan postingan multi-foto</li>
     </ul>
 
     <h2>Pertanyaan yang Sering Diajukan</h2>
     <div class="faq-item">
       <strong>Apakah ThreadGrab gratis?</strong>
-      Yes, ThreadGrab is completely free. There are no hidden fees, no premium tier, and no watermarks on downloaded videos.
+      Ya, ThreadGrab sepenuhnya gratis. Tanpa biaya tersembunyi, tanpa paket premium, dan tanpa watermark pada video yang diunduh.
     </div>
     <div class="faq-item">
       <strong>Apakah saya perlu install sesuatu?</strong>
-      No installation required. ThreadGrab works directly in your browser on any device — desktop, tablet, or mobile.
+      Tidak perlu install. ThreadGrab berfungsi langsung di browser pada perangkat apa pun — desktop, tablet, atau ponsel.
     </div>
     <div class="faq-item">
       <strong>Bisakah saya mengunduh postingan Threads yang privat?</strong>
-      No. ThreadGrab only works with public Threads posts. Private accounts and limited-audience posts cannot be accessed.
+      Tidak. ThreadGrab hanya berfungsi untuk postingan publik Threads. Akun privat dan postingan audiens terbatas tidak dapat diakses.
     </div>
     <div class="faq-item">
       <strong>Format apa yang diunduh?</strong>
-      Videos are saved in MP4 (the original format), photos in JPG or PNG. Files keep their original quality.
+      Video disimpan dalam format MP4 (format asli), foto dalam JPG atau PNG. File mempertahankan kualitas aslinya.
     </div>
     <div class="faq-item">
       <strong>Apakah berfungsi di iPhone dan Android?</strong>
-      Yes. ThreadGrab works in any mobile browser (Safari, Chrome, Firefox). For best results on iOS, use Safari and choose "Save to Files" when prompted.
+      Ya. ThreadGrab berfungsi di browser ponsel apa pun (Safari, Chrome, Firefox). Untuk hasil terbaik di iOS, gunakan Safari dan pilih "Simpan ke File" saat diminta.
     </div>
     <div class="faq-item">
       <strong>Apakah mengunduh video Threads legal?</strong>
-      Downloading public content for personal, non-commercial use (saving something to watch later) is generally acceptable. You may not re-upload, redistribute commercially, or claim others' content as your own. Always credit the original creator. See our Terms for the full policy.
+      Mengunduh konten publik untuk penggunaan pribadi dan non-komersial (menyimpan sesuatu untuk ditonton nanti) umumnya dapat diterima. Anda tidak boleh mengunggah ulang, mendistribusikan secara komersial, atau mengklaim konten orang lain sebagai milik Anda. Selalu beri kredit kepada kreator aslinya. Lihat Ketentuan kami untuk kebijakan lengkapnya.
     </div>
 
     <h2>Privasi & Data</h2>
     <p>ThreadGrab dirancang untuk meminimalkan pengumpulan data. Kami tidak memerlukan akun, tidak menyimpan unduhan Anda, dan tidak melacak video spesifik mana yang Anda simpan. Server kami hanya memproses URL publik yang Anda kirimkan untuk mengambil file media yang sesuai, lalu segera membuang URL dan hasilnya. Kami tidak mencatat riwayat unduhan yang terkait dengan pengidentifikasi pengguna apa pun. Log server standar (alamat IP, stempel waktu permintaan) disimpan selama 7 hari untuk pencegahan penyalahgunaan dan kemudian dihapus.</p>
-    <p>For full details, see our <a href="/en/privacy/" style="color:#20d5ec;">Kebijakan Privasi</a>.</p>
+    <p>Untuk detail selengkapnya, lihat <a href="/en/privacy/" style="color:#20d5ec;">Kebijakan Privasi</a>.</p>
 
     <h2>Ketentuan Hukum</h2>
     <div class="legal-note">
-      <strong>⚠️ Pemberitahuan hak cipta:</strong> Threads content is owned by its creators. ThreadGrab is a technical tool that fetches publicly accessible media files. You are responsible for how you use the downloaded content. By using this service, you agree:
+      <strong>⚠️ Pemberitahuan hak cipta:</strong> Konten Threads adalah milik kreatornya. ThreadGrab adalah alat teknis yang mengambil file media yang dapat diakses publik. Anda bertanggung jawab atas cara Anda menggunakan konten yang diunduh. Dengan menggunakan layanan ini, Anda setuju:
     </div>
     <ul>
       <li>Anda hanya akan mengunduh konten yang berhak Anda unduh (postingan Anda sendiri, postingan publik tempat Anda memiliki izin, atau konten yang secara eksplisit dilisensikan untuk penggunaan ulang).</li>
@@ -261,7 +262,7 @@
       <li>Anda tidak akan menggunakan ThreadGrab untuk melanggar hak cipta, melecehkan, atau melanggar hukum yang berlaku.</li>
       <li>ThreadGrab tidak berafiliasi dengan Meta, Threads, atau Instagram. "Threads" adalah merek dagang dari Meta Platforms, Inc.</li>
     </ul>
-    <p>For complete terms, see our <a href="/en/terms/" style="color:#20d5ec;">Ketentuan Layanan</a>.</p>
+    <p>Untuk ketentuan lengkap, lihat <a href="/en/terms/" style="color:#20d5ec;">Ketentuan Layanan</a>.</p>
   </section>
 
   <footer>

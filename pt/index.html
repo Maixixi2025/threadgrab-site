@@ -9,10 +9,12 @@
   gtag('config', 'G-FGX6DV7YDB');
 </script>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ThreadGrab - Baixar Vídeos do Threads Grátis | Sem Install, Sem Marca d'Água</title>
-  <meta name="description" content="Baixe vídeos e fotos do Threads (Meta) de graça. Sem instalação, sem marca d'água, funciona em qualquer dispositivo. Suporta postagens, reels e perfis públicos.">
-  <meta name="keywords" content="threads video downloader, baixar video threads, salvar video threads, baixar reels threads, baixar foto threads">
+  <meta name="description" content="Baixe vídeos e fotos do Threads (Meta) de graça. Sem instalação, sem marca d'água, funciona em qualquer dispositivo. Suporta vídeos e fotos de publicações públicas.">
+  <meta name="keywords" content="threads video downloader, baixar video threads, salvar video threads, baixar foto threads">
   <meta name="robots" content="index, follow">
   <meta name="author" content="ThreadGrab">
   <link rel="canonical" href="https://threadgrab.com/pt/">
@@ -20,15 +22,15 @@
   <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/">
   <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/">
   <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/en/">
-  <meta property="og:title" content="ThreadGrab - Free Threads Video Downloader">
-  <meta property="og:description" content="Download Threads videos and photos for free. No install, no watermark, works on any device.">
+  <meta property="og:title" content="ThreadGrab - Baixar Vídeos do Threads Grátis">
+  <meta property="og:description" content="Baixe vídeos e fotos do Threads de graça. Sem instalar, sem marca d'água, funciona em qualquer dispositivo.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://threadgrab.com/pt/">
   <meta property="og:site_name" content="ThreadGrab">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ThreadGrab - Free Threads Video Downloader">
-  <meta name="twitter:description" content="Download Threads videos and photos for free. No install, no watermark.">
+  <meta name="twitter:title" content="ThreadGrab - Baixar Vídeos do Threads Grátis">
+  <meta name="twitter:description" content="Baixe vídeos e fotos do Threads de graça. Sem instalar, sem marca d'água.">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
@@ -102,7 +104,7 @@
       {
         "@type": "WebApplication",
         "name": "ThreadGrab",
-        "description": "Free online tool to download Threads (Meta) videos and photos. No install, no watermark.",
+        "description": "Ferramenta online gratuita para baixar vídeos e fotos do Threads (Meta). Sem instalar, sem marca d'água.",
         "url": "https://threadgrab.com/pt/",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
@@ -134,7 +136,7 @@
         "name": "Preciso instalar algo?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No installation required. ThreadGrab works directly in your browser on any device — desktop, tablet, or mobile. Just paste a Threads URL and download."
+          "text": "Não é preciso instalar nada. O ThreadGrab funciona direto no navegador em qualquer dispositivo — computador, tablet ou celular. Just paste a Threads URL and download."
         }
       },
       {
@@ -147,7 +149,7 @@
       },
       {
         "@type": "Question",
-        "name": "What formats can I download?",
+        "name": "Quais formatos são baixados?",
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Videos are saved in MP4 format (the original format used by Threads), and photos are saved in JPG or PNG depending on what was uploaded. Files keep their original quality."
@@ -179,18 +181,18 @@
     <a href="/pt/blog/">Blog</a>
     <a href="/pt/about/">Sobre</a>
     <a href="/pt/privacy/">Privacidade</a>
-    <a href="/pt/#faq">FAQ</a>
+    <a href="/pt/#faq">FAQ</a> · <a href=\"mailto:contact@threadgrab.com\">Contato</a>
   </nav>
 
   <main>
-    <h1>Download <span>Threads</span> Videos Instantly</h1>
-    <p class="subtitle">Paste any Threads URL below — we'll fetch the video or profile info for free, no install needed.</p>
+    <h1>Baixe vídeos do <span>Threads</span> instantaneamente</h1>
+    <p class="subtitle">Cole o link de uma publicação pública do Threads para baixar o vídeo (MP4) ou as fotos (JPG/PNG). Grátis, sem instalar, sem marca d'água.</p>
 
     <div class="search-box">
-      <input type="text" id="urlInput" placeholder="Paste Threads URL or @username..." autocomplete="off">
-      <button id="goBtn" onclick="handle()">Download</button>
+      <input type="text" id="urlInput" placeholder="Cole o link de uma publicação pública do Threads..." autocomplete="off">
+      <button id="goBtn" onclick="handle()">Baixar</button>
     </div>
-    <p class="hint">Supports public posts &amp; profiles · threads.net/@username or threads.net/p/xxx</p>
+    <p class="hint">Somente publicações públicas · threads.com/@usuario/post/xxx</p>
 
     <div class="loader" id="loader"></div>
     <p class="error-msg" id="errorMsg"></p>
@@ -213,47 +215,46 @@
 
     <h2>Recursos</h2>
     <ul>
-      <li><strong>Grátis para sempre</strong> — no hidden fees, no premium plans, no sign-up</li>
-      <li><strong>Sem marca d'água</strong> — the file you download is the original, unmodified content</li>
-      <li><strong>Sem instalação</strong> — works directly in your browser</li>
-      <li><strong>Qualidade HD</strong> — videos keep their original resolution, up to 1080p</li>
-      <li><strong>Fotos suportadas</strong> — single images, carousels, and multi-photo posts</li>
-      <li><strong>Pré-visualização de perfil</strong> — paste @username to see follower count, bio, and avatar</li>
+      <li><strong>Grátis para sempre</strong> — sem taxas escondidas, sem planos premium, sem cadastro</li>
+      <li><strong>Sem marca d'água</strong> — o arquivo baixado é o conteúdo original, sem modificações</li>
+      <li><strong>Sem instalação</strong> — funciona direto no seu navegador</li>
+      <li><strong>Qualidade HD</strong> — os vídeos mantêm a resolução original, até 1080p</li>
+      <li><strong>Fotos suportadas</strong> — imagens únicas, carrosséis e posts com várias fotos</li>
     </ul>
 
     <h2>Perguntas Frequentes</h2>
     <div class="faq-item">
       <strong>O ThreadGrab é gratuito?</strong>
-      Yes, ThreadGrab is completely free. There are no hidden fees, no premium tier, and no watermarks on downloaded videos.
+      Sim, o ThreadGrab é totalmente gratuito. Não há taxas escondidas, plano premium ou marcas d'água nos vídeos baixados.
     </div>
     <div class="faq-item">
       <strong>Preciso instalar algo?</strong>
-      No installation required. ThreadGrab works directly in your browser on any device — desktop, tablet, or mobile.
+      Não é preciso instalar nada. O ThreadGrab funciona direto no navegador em qualquer dispositivo — computador, tablet ou celular.
     </div>
     <div class="faq-item">
       <strong>Posso baixar posts privados do Threads?</strong>
-      No. ThreadGrab only works with public Threads posts. Private accounts and limited-audience posts cannot be accessed.
+      Não. O ThreadGrab só funciona com publicações públicas do Threads. Contas privadas e posts de audiência limitada não podem ser acessados.
     </div>
     <div class="faq-item">
       <strong>Quais formatos são baixados?</strong>
-      Videos are saved in MP4 (the original format), photos in JPG or PNG. Files keep their original quality.
+      Os vídeos são salvos em MP4 (formato original), as fotos em JPG ou PNG. Os arquivos mantêm a qualidade original.
     </div>
     <div class="faq-item">
       <strong>Funciona em iPhone e Android?</strong>
-      Yes. ThreadGrab works in any mobile browser (Safari, Chrome, Firefox). For best results on iOS, use Safari and choose "Save to Files" when prompted.
+      Sim. O ThreadGrab funciona em qualquer navegador de celular (Safari, Chrome, Firefox). Para melhores resultados no iOS, use o Safari e escolha "Salvar em Arquivos" quando solicitado.
     </div>
     <div class="faq-item">
       <strong>É legal baixar vídeos do Threads?</strong>
-      Downloading public content for personal, non-commercial use (saving something to watch later) is generally acceptable. You may not re-upload, redistribute commercially, or claim others' content as your own. Always credit the original creator. See our Terms for the full policy.
+      Baixar conteúdo público para uso pessoal e não comercial (salvar algo para assistir depois) geralmente é aceitável. Você não pode reenviar, redistribuir comercialmente ou se passar pelo autor do conteúdo. Sempre dê crédito ao criador original. Veja nossos Termos para a política completa.
     </div>
 
     <h2>Privacidade e Dados</h2>
     <p>O ThreadGrab foi projetado para minimizar a coleta de dados. Não exigimos cadastro, não armazenamos seus downloads e não rastreamos quais vídeos específicos você salva. Nossos servidores processam apenas a URL pública que você envia para buscar o arquivo de mídia correspondente e descartam imediatamente a URL e o resultado. Não registramos histórico de downloads vinculado a qualquer identificador de usuário. Logs de servidor padrão (endereço IP, timestamp da requisição) são retidos por 7 dias para prevenção de abuso e depois deletados.</p>
-    <p>For full details, see our <a href="/en/privacy/" style="color:#20d5ec;">Política de Privacidade</a>.</p>
+    <p>Para mais detalhes, veja nossa <a href="/en/privacy/" style="color:#20d5ec;">Política de Privacidade</a>.</p>
 
     <h2>Termos Legais</h2>
     <div class="legal-note">
-      <strong>⚠️ Aviso de direitos autorais:</strong> Threads content is owned by its creators. ThreadGrab is a technical tool that fetches publicly accessible media files. You are responsible for how you use the downloaded content. By using this service, you agree:
+      <strong>⚠️ Aviso de direitos autorais:</strong> O conteúdo do Threads pertence aos seus criadores. O ThreadGrab é uma ferramenta técnica que busca arquivos de mídia publicamente acessíveis. Você é responsável por como usa o conteúdo baixado. Ao usar este serviço, você concorda:
     </div>
     <ul>
       <li>Você só baixará conteúdo que tem o direito de baixar (suas próprias postagens, postagens públicas onde tem permissão, ou conteúdo explicitamente licenciado para reuso).</li>
@@ -261,7 +262,7 @@
       <li>Você não usará o ThreadGrab para infringir direitos autorais, assediar ou violar qualquer lei aplicável.</li>
       <li>O ThreadGrab não é afiliado ao Meta, Threads ou Instagram. "Threads" é uma marca registrada da Meta Platforms, Inc.</li>
     </ul>
-    <p>For complete terms, see our <a href="/en/terms/" style="color:#20d5ec;">Termos de Serviço</a>.</p>
+    <p>Para os termos completos, veja nossos <a href="/en/terms/" style="color:#20d5ec;">Termos de Serviço</a>.</p>
   </section>
 
   <footer>

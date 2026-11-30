@@ -9,9 +9,11 @@
   gtag('config', 'G-FGX6DV7YDB');
 </script>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ThreadGrab — Free Threads Video Downloader, No Watermark</title>
-  <meta name="description" content="Threads Grab: free Threads video downloader. No install, no watermark, works on any device. Save public posts, reels, and profile media in one click.">
+  <meta name="description" content="Threads Grab: free Threads video downloader. No install, no watermark, works on any device. Save public post videos and photos in one click.">
   <meta name="keywords" content="threads video downloader, threads download, save threads video, threads reel download, threads photo downloader">
   <meta name="robots" content="index, follow">
   <meta name="author" content="ThreadGrab">
@@ -21,7 +23,7 @@
   <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/">
   <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/en/">
   <meta property="og:title" content="ThreadGrab - Free Threads Video Downloader">
-  <meta property="og:description" content="Threads Grab: free Threads video downloader. No install, no watermark, works on any device. Save public posts, reels, and profile media in one click.">
+  <meta property="og:description" content="Threads Grab: free Threads video downloader. No install, no watermark, works on any device. Save public post videos and photos in one click.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://threadgrab.com/en/">
   <meta property="og:site_name" content="ThreadGrab">
@@ -179,18 +181,18 @@
     <a href="/en/blog/">Blog</a>
     <a href="/en/about/">About</a>
     <a href="/en/privacy/">Privacy</a>
-    <a href="/en/#faq">FAQ</a>
+    <a href="/en/#faq">FAQ</a> · <a href=\"mailto:contact@threadgrab.com\">Contact</a>
   </nav>
 
   <main>
     <h1>Download <span>Threads</span> Videos Instantly</h1>
-    <p class="subtitle">Paste any Threads URL below — we'll fetch the video or profile info for free, no install needed.</p>
+    <p class="subtitle">Paste a public Threads post link to download its video (MP4) or photos (JPG/PNG). Free, no install, no watermark.</p>
 
     <div class="search-box">
-      <input type="text" id="urlInput" placeholder="Paste Threads URL or @username..." autocomplete="off">
+      <input type="text" id="urlInput" placeholder="Paste a public Threads post link..." autocomplete="off">
       <button id="goBtn" onclick="handle()">Download</button>
     </div>
-    <p class="hint">Supports public posts &amp; profiles · threads.net/@username or threads.net/p/xxx</p>
+    <p class="hint">Public posts only · threads.com/@username/post/xxx</p>
 
     <div class="loader" id="loader"></div>
     <p class="error-msg" id="errorMsg"></p>
@@ -218,7 +220,6 @@
       <li><strong>No install</strong> — works directly in your browser</li>
       <li><strong>HD quality</strong> — videos keep their original resolution, up to 1080p</li>
       <li><strong>Photos supported</strong> — single images, carousels, and multi-photo posts</li>
-      <li><strong>Profile previews</strong> — paste @username to see follower count, bio, and avatar</li>
     </ul>
 
     <h2>Frequently Asked Questions</h2>

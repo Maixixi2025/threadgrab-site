@@ -7,8 +7,15 @@ pages_build_output_dir = "."
 # Created at https://dash.cloudflare.com → Workers & Pages → KV
 # NOTE 2026-07-10: KV namespace b974e269f43f4e49b0aaa06fb824477b no longer exists in account.
 # The CLOUDFLARE_API_TOKEN has Pages deploy permission but no KV create permission.
-# Blocked for now — function will throw at runtime when /api/profile/ is called.
-# User must: (a) create the KV namespace in the dashboard, (b) replace the id below.
+# NOTE 2026-11-30: still blocked — the namespace does not exist and the
+# available tokens (server + main connector) are Pages-only, so it cannot
+# be created via API. The limiter is now fail-closed: until the binding
+# exists, /api/profile/* returns 503 by design.
+# To restore: (a) create the KV namespace in the dashboard
+# (Workers & Pages > KV > Create namespace "RATE_LIMIT"), (b) bind it in
+# the Pages project dashboard (Settings > Functions > KV namespace
+# bindings, variable name RATE_LIMIT), (c) replace the id below and
+# uncomment the binding.
 # [[kv_namespaces]]
 # binding = "RATE_LIMIT"
 # id = "b974e269f43f4e49b0aaa06fb824477b"
