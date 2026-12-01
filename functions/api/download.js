@@ -364,7 +364,7 @@ export async function onRequest(context) {
         for (const k of Object.keys(v).slice(0, 40)) out[k] = kd(v[k], depth - 1);
         return out;
       };
-      return json({ shape: kd(upBody, 7) });
+      return json({ shape: kd(upBody && upBody.data && upBody.data.data, 8) });
     }
 
     // Provider-level error inside a 200 body
