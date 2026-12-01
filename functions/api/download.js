@@ -338,9 +338,20 @@ export async function onRequest(context) {
     };
     console.log('[dl] data-shape:', JSON.stringify(keysDeep(upBody.data, 5)));
     if (upBody.data && Array.isArray(upBody.data.edges)) {
-      console.log('[dl] edges:', upBody.data.edges.length, 'first-edge-keys:', Object.keys(upBody.data.edges[0] || {}).join(','));
-      const n0 = upBody.data.edges[0] && upBody.data.edges[0].node;
-      if (n0) console.log('[dl] first-node-keys:', Object.keys(n0).join(','));
+      const keysDeep2 = (v, depth) => {
+        if (depth <= 0 || v === null || typeof v !== 'object') return Array.isArray(v) ? ('[array:' + v.length + ']') : typeof v;
+        if (Array.isArray(v)) return v.slice(0, 2).map(x => keysDeep2(x, depth - 1));
+        const out = {};
+        for (const k of Object.keys(v).slice(0, 30)) out[k] = keysDeep2(v[k], depth - 1);
+        return out;
+      };
+      upBody.data.edges.forEach((e, i) => {
+        const n = e && e.node;
+        console.log('[dl] edge', i, 'typename:', n && n.__typename, 'items:', n && n.thread_items && n.thread_items.length);
+        if (n && n.thread_items && n.thread_items[0]) {
+          console.log('[dl] edge', i, 'item0-shape:', JSON.stringify(keysDeep2(n.thread_items[0], 4)));
+        }
+      });
     }
     console.log('[dl] error-field:', JSON.stringify(upBody.error));
 
