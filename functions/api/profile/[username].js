@@ -123,6 +123,19 @@ export const onRequestGet = async (context) => {
     return jsonResponse({ error: 'Invalid username' }, 400);
   }
 
+  // Shared upstream pool: 100 RapidAPI calls / month, counted across
+  // /api/download and /api/profile (they share one free tier). Fail-closed:
+  // a KV failure here returns 503 instead of spending quota blind.
+  try {
+    const monthKey = `dl:month:${new Date().toISOString().slice(0, 7)}`;
+    const used = parseInt((await env.THREADGRAB_KV.get(monthKey)) || '0', 10);
+    if (used >= 100) {
+      return jsonResponse({ error: "This month's free parse allowance is used up. Please try again next month." }, 503);
+    }
+  } catch (e) {
+    return jsonResponse({ error: 'Service temporarily unavailable. Please try again later.' }, 503);
+  }
+
   // 3. Call RapidAPI
   try {
     const upstream = await fetch(`https://${env.RAPIDAPI_HOST}/user/infobyusername`, {
@@ -134,6 +147,15 @@ export const onRequestGet = async (context) => {
       },
       body: JSON.stringify({ username }),
     });
+    // Count this upstream call against the shared monthly pool (best-effort).
+    try {
+      const now = new Date();
+      const nextMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
+      const monthKey = `dl:month:${now.toISOString().slice(0, 7)}`;
+      const ttl = Math.max(60, Math.floor((nextMonth - now) / 1000));
+      const cur = parseInt((await env.THREADGRAB_KV.get(monthKey)) || '0', 10);
+      await env.THREADGRAB_KV.put(monthKey, String((Number.isFinite(cur) ? cur : 0) + 1), { expirationTtl: ttl });
+    } catch { /* monthly accounting is best-effort */ }
 
     if (!upstream.ok) {
       return jsonResponse(
