@@ -377,6 +377,8 @@ export async function onRequest(context) {
       return json({ error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' }, 502);
     }
 
+    console.log('[dl] up:', upstream.status, 'err:', JSON.stringify(upBody.error), 'edges:', (upBody && upBody.data && upBody.data.data && Array.isArray(upBody.data.data.edges)) ? upBody.data.data.edges.length : 'n/a');
+
     // Provider-level error inside a 200 body
     if (upBody && (upBody.error || upBody.status === 'error')) {
       const msg = String((upBody.error && upBody.error.message) || upBody.message || upBody.error || '');
