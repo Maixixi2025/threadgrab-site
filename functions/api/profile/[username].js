@@ -13,6 +13,37 @@
 const RATE_LIMIT = 10;          // 每 IP 窗口内最多 10 次
 const RATE_WINDOW_SECONDS = 60; // 60 秒窗口
 
+// Phase 2: daily $5 cost breaker + D1 usage ledger (see ./_lib/cost.js).
+import { getCostConfig, getCostState, recordBreakerTrip, costDayKey } from '../_lib/cost.js';
+
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function secondsUntilMidnight() {
+  const now = new Date();
+  return Math.max(60, Math.floor((new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1)) - now) / 1000));
+}
+
+// Best-effort D1 ledger row for the Phase 2 usage ledger (one batch):
+// parse_calls (every upstream attempt, for the daily cost report) +
+// daily_usage (per-IP per-day counts). Never fails the request.
+async function writeLedger(env, ipHash, username, status) {
+  try {
+    if (!env.DB) return;
+    const now = new Date().toISOString();
+    await env.DB.batch([
+      env.DB.prepare(
+        'INSERT INTO parse_calls (source, ip_hash, ref, status, created_at) VALUES (?, ?, ?, ?, ?)'
+      ).bind('profile', ipHash, username, status, now),
+      env.DB.prepare(
+        'INSERT INTO daily_usage (ip_hash, date, count) VALUES (?, ?, 1) ON CONFLICT(ip_hash, date) DO UPDATE SET count = count + 1'
+      ).bind(ipHash, now.slice(0, 10)),
+    ]);
+  } catch { /* ledger is best-effort */ }
+}
+
 function corsHeaders() {
   return {
     'Access-Control-Allow-Origin': '*',
@@ -136,6 +167,29 @@ export const onRequestGet = async (context) => {
     return jsonResponse({ error: 'Service temporarily unavailable. Please try again later.' }, 503);
   }
 
+  // Cost breaker (Phase 2): modeled cost = upstream parses x $0.004.
+  // Trips at $5/day or $30/month; thresholds are env vars, overridable at
+  // runtime via the KV keys cfg:daily_breaker_usd / cfg:monthly_cap_usd.
+  // Checked BEFORE any upstream spend. Answered 429 with a distinct code.
+  const ipHash = await sha256Hex('tg-dl:' + clientIp);
+  try {
+    const kv = env.THREADGRAB_KV;
+    const day = new Date().toISOString().slice(0, 10);
+    const month = new Date().toISOString().slice(0, 7);
+    const costCfg = await getCostConfig(env);
+    const costState = await getCostState(kv, day, month, costCfg.perParse);
+    if (costState.costTodayUsd >= costCfg.dailyBreakerUsd) {
+      await recordBreakerTrip(env, 'daily', costState.costTodayUsd, day);
+      return jsonResponse({ error: 'Free downloads are paused for today because the daily cost limit was reached. Please try again tomorrow.', code: 'cost_breaker' }, 429);
+    }
+    if (costState.costMonthUsd >= costCfg.monthlyCapUsd) {
+      await recordBreakerTrip(env, 'monthly', costState.costMonthUsd, day);
+      return jsonResponse({ error: "This month's free downloads are paused because the monthly cost limit was reached. Please try again next month.", code: 'monthly_cap' }, 429);
+    }
+  } catch (e) {
+    return jsonResponse({ error: 'Service temporarily unavailable. Please try again later.' }, 503);
+  }
+
   // 3. Call RapidAPI
   try {
     const upstream = await fetch(`https://${env.RAPIDAPI_HOST}/user/infobyusername`, {
@@ -147,7 +201,8 @@ export const onRequestGet = async (context) => {
       },
       body: JSON.stringify({ username }),
     });
-    // Count this upstream call against the shared monthly pool (best-effort).
+    // Count this upstream call against the shared monthly pool and the
+    // daily cost counter (best-effort).
     try {
       const now = new Date();
       const nextMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
@@ -155,9 +210,13 @@ export const onRequestGet = async (context) => {
       const ttl = Math.max(60, Math.floor((nextMonth - now) / 1000));
       const cur = parseInt((await env.THREADGRAB_KV.get(monthKey)) || '0', 10);
       await env.THREADGRAB_KV.put(monthKey, String((Number.isFinite(cur) ? cur : 0) + 1), { expirationTtl: ttl });
+      const dayKey = costDayKey(now.toISOString().slice(0, 10));
+      const curDay = parseInt((await env.THREADGRAB_KV.get(dayKey)) || '0', 10);
+      await env.THREADGRAB_KV.put(dayKey, String((Number.isFinite(curDay) ? curDay : 0) + 1), { expirationTtl: secondsUntilMidnight() });
     } catch { /* monthly accounting is best-effort */ }
 
     if (!upstream.ok) {
+      await writeLedger(env, ipHash, username, 'parse_failed');
       return jsonResponse(
         { error: 'Upstream error', status: upstream.status },
         upstream.status
@@ -171,20 +230,25 @@ export const onRequestGet = async (context) => {
     //    - Explicit error → 404 with message  (NEW: was previously leaking raw upstream)
     //    - Empty/null user → 404 (NEW: was previously 200 + empty, indistinguishable from success)
     if (data?.data?.user) {
+      await writeLedger(env, ipHash, username, 'ok');
       return jsonResponse(data.data.user, 200);
     } else if (data?.data?.user === null) {
       // RapidAPI returns data.user=null when not found
+      await writeLedger(env, ipHash, username, 'not_found');
       return jsonResponse({ error: 'User not found' }, 404);
     } else if (data?.error) {
+      await writeLedger(env, ipHash, username, 'not_found');
       return jsonResponse(
         { error: data.error.message || 'User not found' },
         404
       );
     } else {
       // Unknown shape — pass through but normalize content-type
+      await writeLedger(env, ipHash, username, 'ok');
       return jsonResponse(data, 200);
     }
   } catch (err) {
+    await writeLedger(env, ipHash, username, 'parse_failed');
     return jsonResponse(
       { error: 'Internal server error', detail: err.message },
       500

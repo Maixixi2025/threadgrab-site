@@ -69,6 +69,25 @@
     .result-card video, .result-card img { width: 100%; border-radius: 8px; margin-bottom: 12px; max-height: 400px; object-fit: contain; background: #000; }
     .download-btn { display: inline-block; width: 100%; padding: 12px; background: #20d5ec; color: #000; text-align: center; text-decoration: none; font-weight: 600; border-radius: 8px; margin-top: 8px; transition: background 0.2s; }
     .download-btn:hover { background: #1bc4d4; }
+    .quota-line { color: #888; font-size: 0.85rem; margin: 0 0 16px; min-height: 1.2em; }
+    .quota-line.paused { color: #ff9f43; }
+    .auth-card, .waitlist-card { width: 100%; max-width: 580px; margin: 24px 0 0; padding: 18px 20px; background: #1a1a1a; border: 1px solid #222; border-radius: 12px; text-align: left; }
+    .auth-title { font-weight: 600; font-size: 1rem; margin-bottom: 6px; }
+    .auth-sub { color: #aaa; font-size: 0.9rem; margin: 0 0 12px; }
+    .auth-row { display: flex; gap: 8px; }
+    .auth-row input { flex: 1; min-width: 0; padding: 11px 14px; font-size: 0.95rem; border-radius: 8px; border: 2px solid #222; background: #111; color: #fff; outline: none; }
+    .auth-row input:focus { border-color: #20d5ec; }
+    .auth-row button { padding: 11px 16px; background: #20d5ec; color: #000; font-weight: 600; font-size: 0.95rem; border: none; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+    .auth-row button:hover { background: #1bc4d4; }
+    .auth-row button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .auth-divider { display: flex; align-items: center; gap: 10px; color: #555; font-size: 0.8rem; margin: 14px 0; }
+    .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: #2a2a2a; }
+    .google-btn { width: 100%; padding: 11px 16px; background: #fff; color: #111; font-weight: 600; font-size: 0.95rem; border: none; border-radius: 8px; cursor: pointer; }
+    .google-btn:hover { background: #e8e8e8; }
+    .auth-msg { color: #aaa; font-size: 0.85rem; margin: 10px 0 0; min-height: 1.2em; }
+    .auth-msg.error { color: #ff5757; }
+    .auth-link-btn { background: none; border: none; color: #20d5ec; font-size: 0.9rem; cursor: pointer; padding: 0; }
+    .auth-link-btn:hover { text-decoration: underline; }
     .media-item { margin-bottom: 16px; }
     .media-meta { color: #888; font-size: 0.8rem; margin-bottom: 8px; }
     .error-msg { color: #ff5757; font-size: 0.9rem; margin-top: 10px; display: none; }
@@ -215,12 +234,39 @@
       <button id="goBtn" onclick="handle()">Unduh</button>
     </div>
     <p class="hint">Hanya postingan publik · threads.com/@username/post/xxx</p>
+    <p class="quota-line" id="quotaLine"></p>
 
     <div class="loader" id="loader"></div>
     <p class="error-msg" id="errorMsg"></p>
 
     <div class="result-area">
       <div class="result-card" id="resultCard"></div>
+    </div>
+    <div class="auth-card" id="authCard">
+      <div id="authSignedOut">
+        <div class="auth-title">Masuk</div>
+        <p class="auth-sub">Simpan unduhan Anda dan buka lebih banyak unduhan gratis nanti. Tanpa kata sandi.</p>
+        <form id="magicForm" class="auth-row">
+          <input type="email" id="magicEmail" placeholder="you@example.com" autocomplete="email" required>
+          <button type="submit" id="magicBtn">Kirim tautan masuk via email</button>
+        </form>
+        <div class="auth-divider"><span>atau</span></div>
+        <button class="google-btn" id="googleBtn" type="button">Lanjutkan dengan Google</button>
+        <p class="auth-msg" id="authMsg"></p>
+      </div>
+      <div id="authSignedIn" style="display:none">
+        <div class="auth-title">Masuk sebagai <span id="authEmail"></span></div>
+        <button class="auth-link-btn" id="logoutBtn" type="button">Keluar</button>
+      </div>
+    </div>
+    <div class="waitlist-card" id="waitlistCard" style="display:none">
+      <div class="auth-title">Unduhan gratis hari ini habis</div>
+      <p class="auth-sub">Tinggalkan email Anda dan kami akan memberi tahu saat paket berbayar dengan lebih banyak unduhan diluncurkan.</p>
+      <form id="waitlistForm" class="auth-row">
+        <input type="email" id="waitlistEmail" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit" id="waitlistBtn">Beri tahu saya</button>
+      </form>
+      <p class="auth-msg" id="waitlistMsg"></p>
     </div>
   </main>
 
@@ -360,8 +406,12 @@
   <script>
     // ThreadGrab tool: download a public Threads post, or look up a user.
     // Pages Function (unified GitHub -> Pages deploy)
+    // Phase 2: quota line + cost-breaker handling + sign-in card + waitlist.
+    // STR is injected per language by apply-phase2.py (const STR = {...}).
+    const STR = {"quotaOne": "1 unduhan gratis tersisa hari ini", "quotaMany": "{n} unduhan gratis tersisa hari ini", "quotaNone": "Tidak ada unduhan gratis tersisa hari ini — coba lagi besok.", "quotaBreaker": "Unduhan gratis dijeda hari ini — batas biaya harian tercapai.", "quotaMonthly": "Unduhan gratis bulan ini dijeda — batas biaya bulanan tercapai.", "errCostBreaker": "Unduhan gratis dijeda hari ini karena batas biaya harian tercapai. Silakan coba lagi besok.", "errMonthlyCap": "Unduhan gratis bulan ini dijeda karena batas biaya bulanan tercapai. Silakan coba lagi bulan depan.", "authLinkSent": "Periksa kotak masuk Anda — kami mengirim tautan masuk.", "authLinkError": "Tidak dapat mengirim tautan. Silakan coba lagi.", "authFailed": "Masuk gagal. Silakan coba lagi.", "authSignedIn": "Berhasil masuk.", "authGoogleUnavail": "Masuk dengan Google belum tersedia — gunakan tautan email untuk saat ini.", "wlDone": "Terima kasih — kami akan mengirim email saat paket berbayar dengan lebih banyak unduhan diluncurkan.", "wlError": "Masukkan alamat email yang valid.", "wlBusy": "Terjadi kesalahan. Silakan coba lagi."};
     const API_PATH = '/api/profile/';
     const DOWNLOAD_PATH = '/api/download';
+    const QUOTA_PATH = '/api/quota';
     const COOKIE = 'tg_lang';
     const STORE_KEY = 'threadgrab_lang';
 
@@ -412,11 +462,142 @@
       return '';
     }
 
+    // --- Phase 2: quota line, breaker banner, waitlist -----------------------
+    function showWaitlist() {
+      const el = document.getElementById('waitlistCard');
+      if (el) el.style.display = '';
+    }
+
+    async function refreshQuota() {
+      const line = document.getElementById('quotaLine');
+      if (!line) return;
+      try {
+        const res = await fetch(QUOTA_PATH);
+        if (!res.ok) return;
+        const q = await res.json();
+        if (q.breaker && q.breaker.active) {
+          line.textContent = q.breaker.reason === 'monthly' ? (STR.quotaMonthly || '') : (STR.quotaBreaker || '');
+          line.classList.add('paused');
+          showWaitlist();
+          return;
+        }
+        const n = (q.daily && typeof q.daily.remaining === 'number') ? q.daily.remaining : (typeof q.remaining === 'number' ? q.remaining : null);
+        if (n === null) return;
+        line.classList.remove('paused');
+        if (n <= 0) {
+          line.textContent = STR.quotaNone || '';
+          showWaitlist();
+        } else if (n === 1) {
+          line.textContent = STR.quotaOne || '';
+        } else {
+          line.textContent = (STR.quotaMany || '').replace('{n}', String(n));
+        }
+      } catch { /* quota line is best-effort; the tool works without it */ }
+    }
+
+    // --- Phase 2: sign-in card ----------------------------------------------
+    function setAuthMsg(msg, isError) {
+      const el = document.getElementById('authMsg');
+      if (!el) return;
+      el.textContent = msg || '';
+      el.classList.toggle('error', !!isError);
+    }
+
+    async function checkSession() {
+      try {
+        const res = await fetch('/api/auth/me');
+        if (!res.ok) return;
+        const data = await res.json();
+        const email = data && data.user && data.user.email;
+        if (!email) return;
+        const outEl = document.getElementById('authSignedOut');
+        const inEl = document.getElementById('authSignedIn');
+        if (outEl) outEl.style.display = 'none';
+        if (inEl) inEl.style.display = '';
+        const em = document.getElementById('authEmail');
+        if (em) em.textContent = email;
+      } catch { /* signed-out state stays */ }
+    }
+
+    async function requestMagicLink(e) {
+      e.preventDefault();
+      const input = document.getElementById('magicEmail');
+      const btn = document.getElementById('magicBtn');
+      const email = input ? input.value.trim() : '';
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setAuthMsg(STR.wlError || '', true); return; }
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch('/api/auth/request-link', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) setAuthMsg(STR.authLinkSent || '', false);
+        else setAuthMsg(data.error === 'invalid_email' ? (STR.wlError || '') : (STR.authLinkError || ''), true);
+      } catch { setAuthMsg(STR.authLinkError || '', true); }
+      finally { if (btn) btn.disabled = false; }
+    }
+
+    async function logout() {
+      try { await fetch('/api/auth/logout', { method: 'POST' }); } catch { /* ignore */ }
+      const outEl = document.getElementById('authSignedOut');
+      const inEl = document.getElementById('authSignedIn');
+      if (outEl) outEl.style.display = '';
+      if (inEl) inEl.style.display = 'none';
+      setAuthMsg('', false);
+    }
+
+    // Google button: plain link to /api/auth/google. If Google sign-in is not
+    // configured the endpoint answers 503 JSON, so probe first (no redirect
+    // follow) and intercept the click with a friendly message instead.
+    async function wireGoogleBtn() {
+      const btn = document.getElementById('googleBtn');
+      if (!btn) return;
+      btn.addEventListener('click', () => { window.location.href = '/api/auth/google'; });
+      try {
+        const res = await fetch('/api/auth/google', { redirect: 'manual' });
+        if (res.status === 503) {
+          btn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); setAuthMsg(STR.authGoogleUnavail || '', true); }, true);
+        }
+      } catch { /* leave the button as a plain link */ }
+    }
+
+    function setWaitlistMsg(msg, isError) {
+      const el = document.getElementById('waitlistMsg');
+      if (!el) return;
+      el.textContent = msg || '';
+      el.classList.toggle('error', !!isError);
+    }
+
+    async function submitWaitlist(e) {
+      e.preventDefault();
+      const input = document.getElementById('waitlistEmail');
+      const btn = document.getElementById('waitlistBtn');
+      const email = input ? input.value.trim() : '';
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setWaitlistMsg(STR.wlError || '', true); return; }
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch('/api/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, source: 'quota' }),
+        });
+        if (res.ok) setWaitlistMsg(STR.wlDone || '', false);
+        else setWaitlistMsg(res.status === 429 ? (STR.wlBusy || '') : (STR.wlError || ''), true);
+      } catch { setWaitlistMsg(STR.wlBusy || '', true); }
+      finally { if (btn) btn.disabled = false; }
+    }
+
     async function fetchProfile(username) {
       try {
         const res = await fetch(API_PATH + encodeURIComponent(username));
         if (res.status === 429) {
-          showError('Too many requests — please wait a moment and try again.');
+          const data = await res.json().catch(() => ({}));
+          const code = data.code || '';
+          if (code === 'cost_breaker') { showError(STR.errCostBreaker || ''); showWaitlist(); }
+          else if (code === 'monthly_cap') { showError(STR.errMonthlyCap || ''); showWaitlist(); }
+          else showError('Too many requests — please wait a moment and try again.');
           return;
         }
         if (res.status === 503) {
@@ -470,8 +651,10 @@
         const data = await res.json().catch(() => ({}));
         if (res.status === 429) {
           const code = data.code || '';
-          if (code === 'daily_limit') showError('You have used your 3 free downloads for today. Try again tomorrow.');
-          else if (code === 'monthly_limit') showError("This month's free parse allowance is used up. Please try again next month.");
+          if (code === 'daily_limit') { showError('You have used your 3 free downloads for today. Try again tomorrow.'); showWaitlist(); }
+          else if (code === 'monthly_limit') { showError("This month's free parse allowance is used up. Please try again next month."); showWaitlist(); }
+          else if (code === 'cost_breaker') { showError(STR.errCostBreaker || ''); showWaitlist(); }
+          else if (code === 'monthly_cap') { showError(STR.errMonthlyCap || ''); showWaitlist(); }
           else if (code === 'busy') showError('The parse service is busy right now. Please try again in a few minutes.');
           else showError('Too many requests — please wait a few seconds and try again.');
           return;
@@ -514,7 +697,7 @@
       showLoader(true);
       document.getElementById('goBtn').disabled = true;
       try { if (postUrl) await fetchDownload(postUrl); else await fetchProfile(username); }
-      finally { showLoader(false); document.getElementById('goBtn').disabled = false; }
+      finally { showLoader(false); document.getElementById('goBtn').disabled = false; refreshQuota(); }
     }
 
     document.getElementById('urlInput').addEventListener('keydown', e => { if (e.key === 'Enter') handle(); });
@@ -523,6 +706,20 @@
       if (saved) document.getElementById('urlInput').value = saved;
       const input = document.getElementById('urlInput');
       input.addEventListener('input', () => localStorage.setItem(STORE_KEY, input.value));
+      refreshQuota();
+      checkSession();
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('login') === 'failed') setAuthMsg(STR.authFailed || '', true);
+      if (params.has('login')) {
+        try { window.history.replaceState(null, '', window.location.pathname); } catch { /* ignore */ }
+      }
+      const magicForm = document.getElementById('magicForm');
+      if (magicForm) magicForm.addEventListener('submit', requestMagicLink);
+      const logoutBtn = document.getElementById('logoutBtn');
+      if (logoutBtn) logoutBtn.addEventListener('click', logout);
+      const wlForm = document.getElementById('waitlistForm');
+      if (wlForm) wlForm.addEventListener('submit', submitWaitlist);
+      wireGoogleBtn();
     });
   </script>
 </body>

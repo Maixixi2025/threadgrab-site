@@ -25,8 +25,10 @@
 // Media is never stored: only the parse-result JSON is cached in KV (6h) and
 // CDN links are handed to the browser. Expired CDN links (Meta `oe` param)
 // inside a cached entry force a re-parse.
-// Daily $5 cost breaker and D1 quota ledger are Phase 2 — not implemented
-// here (only a best-effort `downloads` row is written for the future ledger).
+// Daily $5 cost breaker and D1 quota ledger are Phase 2 — see ./_lib/cost.js
+// (modeled cost $0.004/parse, breaker at $5/day and $30/month) and the
+// parse_calls / daily_usage ledger writes below.
+import { getCostConfig, getCostState, recordBreakerTrip, costDayKey } from './_lib/cost.js';
 
 const DAILY_LIMIT = 3;
 const MONTHLY_LIMIT = 100;
@@ -264,13 +266,29 @@ function normalizeUpstream(body, shortcode) {
   };
 }
 
-// Best-effort ledger row for the Phase 2 usage ledger. Never fails the request.
+// Ledger row for the Phase 2 usage ledger (one D1 batch, one round trip):
+//   downloads    — the download outcome (kept from Phase 1)
+//   parse_calls  — every upstream call attempt (the cost ledger; the daily
+//                  report reconciles its monthly count against the KV pool
+//                  counter, so every attempt must leave exactly one row)
+//   daily_usage  — per-IP per-day parse counts (plan 2.1)
+// Best-effort: a ledger failure must never fail the user's request.
 async function writeLedger(env, ipHash, shortcode, mediaCount, status) {
   try {
     if (!env.DB) return;
-    await env.DB.prepare(
-      'INSERT INTO downloads (ip_hash, post_id, shortcode, media_count, status, created_at) VALUES (?, ?, ?, ?, ?, ?)'
-    ).bind(ipHash, shortcode, shortcode, mediaCount, status, new Date().toISOString()).run();
+    const now = new Date().toISOString();
+    const day = now.slice(0, 10);
+    await env.DB.batch([
+      env.DB.prepare(
+        'INSERT INTO downloads (ip_hash, post_id, shortcode, media_count, status, created_at) VALUES (?, ?, ?, ?, ?, ?)'
+      ).bind(ipHash, shortcode, shortcode, mediaCount, status, now),
+      env.DB.prepare(
+        'INSERT INTO parse_calls (source, ip_hash, ref, status, created_at) VALUES (?, ?, ?, ?, ?)'
+      ).bind('download', ipHash, shortcode, status, now),
+      env.DB.prepare(
+        'INSERT INTO daily_usage (ip_hash, date, count) VALUES (?, ?, 1) ON CONFLICT(ip_hash, date) DO UPDATE SET count = count + 1'
+      ).bind(ipHash, day),
+    ]);
   } catch { /* ledger is best-effort */ }
 }
 
@@ -320,6 +338,22 @@ export async function onRequest(context) {
       return json({ error: 'The parse service is busy right now. Please try again in a few minutes.', code: 'busy', retry_after: retry }, 429);
     }
 
+    // Cost breaker (Phase 2): modeled cost = upstream parses x $0.004
+    // (the plan's conservative assumption). Trips at $5/day or $30/month;
+    // the thresholds are env vars, overridable at runtime via the KV keys
+    // cfg:daily_breaker_usd / cfg:monthly_cap_usd (dry-run lever).
+    // Checked BEFORE any upstream spend. Answered 429 with a distinct code.
+    const costCfg = await getCostConfig(env);
+    const costState = await getCostState(kv, day, month, costCfg.perParse);
+    if (costState.costTodayUsd >= costCfg.dailyBreakerUsd) {
+      await recordBreakerTrip(env, 'daily', costState.costTodayUsd, day);
+      return json({ error: 'Free downloads are paused for today because the daily cost limit was reached. Please try again tomorrow.', code: 'cost_breaker', retry_after: secondsUntilMidnight(), reset_at: nextUtcMidnight().toISOString() }, 429);
+    }
+    if (costState.costMonthUsd >= costCfg.monthlyCapUsd) {
+      await recordBreakerTrip(env, 'monthly', costState.costMonthUsd, day);
+      return json({ error: "This month's free downloads are paused because the monthly cost limit was reached. Please try again next month.", code: 'monthly_cap', reset_at: nextMonthStart().toISOString() }, 429);
+    }
+
     // Shared upstream pool: 100 calls / month (downloads + profile lookups).
     // Answered as 429 (quota) so the JSON error reaches the client.
     if ((await kvCount(kv, monthKey)) >= MONTHLY_LIMIT) {
@@ -350,8 +384,11 @@ export async function onRequest(context) {
       return json({ error: 'Service temporarily unavailable. Please try again later.', code: 'unavailable' }, 503);
     }
 
-    // Reserve one monthly pool slot, then call upstream.
+    // Reserve one monthly pool slot and one cost-day count, then call
+    // upstream. Both counters count attempts (the ledger records the same
+    // attempt), so the daily report can reconcile KV against D1 exactly.
     await kvIncr(kv, monthKey, secondsUntilNextMonth());
+    await kvIncr(kv, costDayKey(day), secondsUntilMidnight());
 
     let upstream;
     try {
@@ -370,6 +407,7 @@ export async function onRequest(context) {
         });
       } finally { clearTimeout(timer); }
     } catch (e) {
+      await writeLedger(env, ipHash, shortcode, 0, 'parse_failed');
       return json({ error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' }, 502);
     }
 
@@ -379,6 +417,7 @@ export async function onRequest(context) {
       if (n >= CB_MAX_429) {
         await kv.put(cbPausedKey, String(Date.now() + CB_PAUSE_TTL * 1000), { expirationTtl: CB_PAUSE_TTL });
       }
+      await writeLedger(env, ipHash, shortcode, 0, 'upstream_busy');
       return json({ error: 'The parse service is busy right now. Please try again in a few minutes.', code: 'busy', retry_after: 60 }, 429);
     }
     if (upstream.status === 404) {
@@ -387,11 +426,13 @@ export async function onRequest(context) {
       return json({ error: 'Post not found. It may have been deleted or set to private.', code: 'not_found' }, 404);
     }
     if (!upstream.ok) {
+      await writeLedger(env, ipHash, shortcode, 0, 'parse_failed');
       return json({ error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' }, 502);
     }
 
     let upBody;
     try { upBody = await upstream.json(); } catch {
+      await writeLedger(env, ipHash, shortcode, 0, 'parse_failed');
       return json({ error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' }, 502);
     }
 
@@ -403,11 +444,13 @@ export async function onRequest(context) {
         await writeLedger(env, ipHash, shortcode, 0, 'not_found');
         return json({ error: 'Post not found. It may have been deleted or set to private.', code: 'not_found' }, 404);
       }
+      await writeLedger(env, ipHash, shortcode, 0, 'parse_failed');
       return json({ error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' }, 502);
     }
 
     const parsed = normalizeUpstream(upBody, shortcode);
     if (!parsed) {
+      await writeLedger(env, ipHash, shortcode, 0, 'parse_failed');
       return json({ error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' }, 502);
     }
     if (parsed.notFound) {
