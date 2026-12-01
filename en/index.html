@@ -468,11 +468,14 @@
         });
         const data = await res.json().catch(() => ({}));
         if (res.status === 429) {
-          showError(data.remaining === 0 ? 'You have used your 3 free downloads for today. Try again tomorrow.' : 'Too many requests — please wait a few seconds and try again.');
+          const code = data.code || '';
+          if (code === 'daily_limit') showError('You have used your 3 free downloads for today. Try again tomorrow.');
+          else if (code === 'monthly_limit') showError("This month's free parse allowance is used up. Please try again next month.");
+          else if (code === 'busy') showError('The parse service is busy right now. Please try again in a few minutes.');
+          else showError('Too many requests — please wait a few seconds and try again.');
           return;
         }
         if (res.status === 404) { showError('Post not found. It may have been deleted or set to private.'); return; }
-        if (res.status === 503) { showError(data.error || 'The parse service is busy right now. Please try again in a few minutes.'); return; }
         if (!res.ok) { showError(data.error || 'Could not parse this post. Please try again later.'); return; }
         const p = data.post || {};
         const media = Array.isArray(data.media) ? data.media : [];

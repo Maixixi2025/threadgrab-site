@@ -2,14 +2,26 @@
 // Parses a public Threads post via RapidAPI ("Threads Media Download",
 // POST /media/shortcode) and returns direct CDN links for its video/photos.
 //
+// Upstream shape (verified live 2026-12-01): the provider wraps Threads'
+// internal GraphQL thread query. The post object lives at
+//   body.data.data.edges[].node.thread_items[].post
+// (Instagram-shaped: image_versions2.candidates, video_versions,
+// carousel_media, media_type, code, caption.text, taken_at, user.username).
+// The requested post is identified by matching post.code to the shortcode
+// from the URL (falls back to the first non-reply, then the first post).
+//
 // Limits (all enforced in KV, fail-closed):
 //   - 3 free downloads / IP / day (UTC day). Failed parses of an invalid /
 //     deleted / private post count toward the day; our-side failures (upstream
 //     429 / 5xx, network) do not.
 //   - Shared upstream pool: 100 RapidAPI calls / month, counted across this
-//     endpoint AND /api/profile (they share one free tier). 429 from upstream
-//     twice in a row pauses free parsing for 15 minutes (circuit breaker).
-//   - Burst: 1 parse / 3s / IP.
+//     endpoint AND /api/profile (they share one free tier). When the pool is
+//     exhausted, or the circuit breaker trips, the endpoint answers 429
+//     (not 5xx) so the JSON error body reaches the client: Cloudflare's edge
+//     replaces the body of Worker 5xx responses with its own error page.
+//   - Burst: 1 parse / 3s / IP (timestamp in KV; KV expirationTtl minimum
+//     is 60s, so a 3s TTL must never be used — kv.put throws below 60s).
+//   - Circuit breaker: 2 consecutive upstream 429s -> 15-min pause (429).
 // Media is never stored: only the parse-result JSON is cached in KV (6h) and
 // CDN links are handed to the browser. Expired CDN links (Meta `oe` param)
 // inside a cached entry force a re-parse.
@@ -20,9 +32,7 @@ const DAILY_LIMIT = 3;
 const MONTHLY_LIMIT = 100;
 const CACHE_TTL = 6 * 60 * 60; // 6h
 const BURST_MS = 3000; // 1 parse per 3s per IP
-const BURST_KEY_TTL = 60; // KV expirationTtl minimum is 60s, so the burst
-// key stores the last-request timestamp (checked against BURST_MS) instead
-// of relying on a 3s TTL — a sub-60s expirationTtl makes kv.put throw.
+const BURST_KEY_TTL = 60; // KV expirationTtl minimum is 60s
 const CB_PAUSE_TTL = 15 * 60; // 15 min
 const CB_MAX_429 = 2; // consecutive upstream 429s before pausing
 const UPSTREAM_TIMEOUT_MS = 20000;
@@ -72,13 +82,15 @@ function nextUtcMidnight() {
   d.setUTCHours(24, 0, 0, 0);
   return d;
 }
+function nextMonthStart() {
+  const now = new Date();
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
+}
 function secondsUntilMidnight() {
   return Math.max(60, Math.floor((nextUtcMidnight() - Date.now()) / 1000));
 }
 function secondsUntilNextMonth() {
-  const now = new Date();
-  const next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
-  return Math.max(60, Math.floor((next - now) / 1000));
+  return Math.max(60, Math.floor((nextMonthStart() - Date.now()) / 1000));
 }
 
 async function kvCount(kv, key) {
@@ -104,11 +116,12 @@ function linkExpired(url) {
 }
 
 // --- Upstream response normalizer ---------------------------------------
-// The provider returns a post object with Instagram-shaped media fields.
-// Several shapes are accepted so a minor provider change doesn't break us.
 function pickBest(cands) {
+  // cands: [{url, width, height}] (or an object of them) -> largest by pixels
+  if (cands && !Array.isArray(cands) && typeof cands === 'object') cands = Object.values(cands);
+  if (!Array.isArray(cands)) return null;
   let best = null;
-  for (const c of cands || []) {
+  for (const c of cands) {
     if (!c || typeof c.url !== 'string') continue;
     const px = (c.width || 0) * (c.height || 0);
     if (!best || px > best.px) best = { url: c.url, width: c.width || 0, height: c.height || 0, px };
@@ -124,6 +137,7 @@ function qualityLabel(width) {
 }
 
 function mediaFromNode(node) {
+  if (!node || typeof node !== 'object') return [];
   const items = [];
   const vids = node.video_versions || node.videoVersions || [];
   const bestVid = pickBest(vids);
@@ -146,26 +160,61 @@ function mediaFromNode(node) {
   return items;
 }
 
-function normalizeUpstream(body) {
+function postFromNode(node) {
+  // One media node (single post or one carousel child) -> 0..n items
+  if (!node || typeof node !== 'object') return [];
+  const media = [];
+  const carousel = node.carousel_media || node.carouselMedia || [];
+  if (Array.isArray(carousel) && carousel.length) {
+    for (const child of carousel) media.push(...mediaFromNode(child));
+  } else {
+    media.push(...mediaFromNode(node));
+  }
+  return media;
+}
+
+// Collect every post object in the response tree (GraphQL thread shape).
+function collectPosts(body) {
+  const posts = [];
+  const seen = new Set();
+  const add = (p) => {
+    if (p && typeof p === 'object' && !seen.has(p)) { seen.add(p); posts.push(p); }
+  };
+  // GraphQL thread: body.data.data.edges[].node.thread_items[].post
+  const conn = body && body.data && body.data.data;
+  if (conn && Array.isArray(conn.edges)) {
+    for (const edge of conn.edges) {
+      const items = edge && edge.node && edge.node.thread_items;
+      if (Array.isArray(items)) {
+        for (const it of items) add(it && it.post);
+      }
+    }
+  }
+  if (posts.length) return posts;
+  // Fallbacks for a plain post object / other provider shapes
   const root = body && typeof body === 'object' ? (body.data ?? body) : null;
-  if (!root || typeof root !== 'object') return null;
-  const post = Array.isArray(root) ? root[0] : (root.media || root);
+  if (root && typeof root === 'object') {
+    if (Array.isArray(root)) { for (const p of root) add(p); }
+    else add(root.media || root);
+  }
+  return posts;
+}
+
+function normalizeUpstream(body, shortcode) {
+  const posts = collectPosts(body);
+  if (!posts.length) return null;
+  // The requested post: match by shortcode, else first non-reply, else first.
+  let post = posts.find(p => p.code === shortcode)
+    || posts.find(p => p.text_post_app_info && p.text_post_app_info.is_reply === false)
+    || posts[0];
   if (!post || typeof post !== 'object') return null;
-  // A recognizable post must carry at least one of these; anything else is
-  // an unrecognized shape (caller returns 502 with the top-level keys).
   const recognizable = post.id || post.shortcode || post.code || post.username
     || (post.user && post.user.username) || post.caption || post.text
     || post.media_type !== undefined || post.carousel_media || post.carouselMedia
     || post.video_versions || post.image_versions2;
   if (!recognizable) return null;
 
-  const media = [];
-  const carousel = post.carousel_media || post.carouselMedia || [];
-  if (Array.isArray(carousel) && carousel.length) {
-    for (const child of carousel) media.push(...mediaFromNode(child));
-  } else {
-    media.push(...mediaFromNode(post));
-  }
+  const media = postFromNode(post);
   const seen = new Set();
   const uniq = media.filter(m => { if (seen.has(m.url)) return false; seen.add(m.url); return true; });
 
@@ -181,7 +230,7 @@ function normalizeUpstream(body) {
 
   return {
     post: {
-      shortcode: post.shortcode || post.code || '',
+      shortcode: post.shortcode || post.code || shortcode || '',
       author: username ? '@' + username : '',
       caption: (caption || '').slice(0, 500),
       published_at,
@@ -204,25 +253,20 @@ async function writeLedger(env, ipHash, shortcode, mediaCount, status) {
 export async function onRequest(context) {
   const { request, env } = context;
   if (request.method === 'OPTIONS') return optionsResponse();
-  if (request.method !== 'POST') return json({ error: 'Method not allowed. Use POST.' }, 405);
-
-  // TEMP DIAGNOSTIC: ?diag502=1 returns a 502 JSON without touching KV/upstream
-  if (new URL(request.url).searchParams.get('diag502') === '1') {
-    return json({ error: 'diag 502 test', upstream_keys: ['a', 'b'] }, 502);
-  }
+  if (request.method !== 'POST') return json({ error: 'Method not allowed. Use POST.', code: 'method_not_allowed' }, 405);
 
   let body;
   try { body = await request.json(); } catch {
-    return json({ error: 'Invalid request body. Send JSON {"url": "https://www.threads.com/@user/post/CODE"}.' }, 400);
+    return json({ error: 'Invalid request body. Send JSON {"url": "https://www.threads.com/@user/post/CODE"}.', code: 'invalid_url' }, 400);
   }
 
   const shortcode = extractShortcode(body && body.url);
   if (!shortcode) {
-    return json({ error: 'Please paste a public Threads post link, e.g. https://www.threads.com/@username/post/ABC123' }, 400);
+    return json({ error: 'Please paste a public Threads post link, e.g. https://www.threads.com/@username/post/ABC123', code: 'invalid_url' }, 400);
   }
 
   const kv = env.THREADGRAB_KV;
-  if (!kv) return json({ error: 'Service temporarily unavailable. Please try again later.' }, 503);
+  if (!kv) return json({ error: 'Service temporarily unavailable. Please try again later.', code: 'unavailable' }, 503);
 
   // Fail-closed: any KV failure inside this block -> 503, no upstream spend.
   try {
@@ -240,27 +284,29 @@ export async function onRequest(context) {
     // Burst: 1 parse per 3s per IP (timestamp in KV, 60s TTL — see BURST_KEY_TTL)
     const lastBurst = await kv.get(burstKey);
     if (lastBurst && Date.now() - parseInt(lastBurst, 10) < BURST_MS) {
-      return json({ error: 'Too many requests. Please wait a few seconds and try again.', retry_after: 3 }, 429);
+      return json({ error: 'Too many requests. Please wait a few seconds and try again.', code: 'burst', retry_after: 3 }, 429);
     }
     await kv.put(burstKey, String(Date.now()), { expirationTtl: BURST_KEY_TTL });
 
-    // Circuit breaker: upstream 429 storm -> pause free parsing 15 min
+    // Circuit breaker: upstream 429 storm -> pause free parsing 15 min.
+    // Answered as 429 (not 503) so the JSON error reaches the client.
     const pausedUntil = await kv.get(cbPausedKey);
     if (pausedUntil) {
       const retry = Math.max(1, Math.ceil((parseInt(pausedUntil, 10) - Date.now()) / 1000));
-      return json({ error: 'The parse service is busy right now. Please try again in a few minutes.', retry_after: retry }, 503);
+      return json({ error: 'The parse service is busy right now. Please try again in a few minutes.', code: 'busy', retry_after: retry }, 429);
     }
 
-    // Shared upstream pool: 100 calls / month (downloads + profile lookups)
+    // Shared upstream pool: 100 calls / month (downloads + profile lookups).
+    // Answered as 429 (quota) so the JSON error reaches the client.
     if ((await kvCount(kv, monthKey)) >= MONTHLY_LIMIT) {
-      return json({ error: "This month's free parse allowance is used up. Please try again next month." }, 503);
+      return json({ error: "This month's free parse allowance is used up. Please try again next month.", code: 'monthly_limit', remaining: 0, reset_at: nextMonthStart().toISOString() }, 429);
     }
 
     // Daily limit: 3 / IP / day
     const usedToday = await kvCount(kv, dayKey);
     const resetAt = nextUtcMidnight().toISOString();
     if (usedToday >= DAILY_LIMIT) {
-      return json({ error: 'You have used your 3 free downloads for today. Try again tomorrow.', remaining: 0, reset_at: resetAt }, 429);
+      return json({ error: 'You have used your 3 free downloads for today. Try again tomorrow.', code: 'daily_limit', remaining: 0, reset_at: resetAt }, 429);
     }
 
     // Cache (6h). An entry whose CDN links have expired is re-parsed.
@@ -277,7 +323,7 @@ export async function onRequest(context) {
 
     // Upstream credentials live only in Pages env vars — never in code/repo.
     if (!env.RAPIDAPI_HOST || !env.RAPIDAPI_KEY) {
-      return json({ error: 'Service temporarily unavailable. Please try again later.' }, 503);
+      return json({ error: 'Service temporarily unavailable. Please try again later.', code: 'unavailable' }, 503);
     }
 
     // Reserve one monthly pool slot, then call upstream.
@@ -300,10 +346,8 @@ export async function onRequest(context) {
         });
       } finally { clearTimeout(timer); }
     } catch (e) {
-      console.log('[dl] fetch threw:', e && e.message);
-      return json({ error: 'Failed to parse this post. Please try again later.' }, 502);
+      return json({ error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' }, 502);
     }
-    console.log('[dl] upstream status:', upstream.status, 'ct:', upstream.headers.get('content-type'));
 
     if (upstream.status === 429) {
       // Circuit breaker: 2 consecutive upstream 429s -> pause 15 min
@@ -311,60 +355,20 @@ export async function onRequest(context) {
       if (n >= CB_MAX_429) {
         await kv.put(cbPausedKey, String(Date.now() + CB_PAUSE_TTL * 1000), { expirationTtl: CB_PAUSE_TTL });
       }
-      return json({ error: 'The parse service is busy right now. Please try again in a few minutes.' }, 503);
+      return json({ error: 'The parse service is busy right now. Please try again in a few minutes.', code: 'busy', retry_after: 60 }, 429);
     }
     if (upstream.status === 404) {
       await kvIncr(kv, dayKey, secondsUntilMidnight());
       await writeLedger(env, ipHash, shortcode, 0, 'not_found');
-      return json({ error: 'Post not found. It may have been deleted or set to private.' }, 404);
+      return json({ error: 'Post not found. It may have been deleted or set to private.', code: 'not_found' }, 404);
     }
     if (!upstream.ok) {
-      console.log('[dl] branch not-ok status', upstream.status);
-      return json({ error: 'Failed to parse this post. Please try again later.' }, 502);
+      return json({ error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' }, 502);
     }
 
     let upBody;
     try { upBody = await upstream.json(); } catch {
-      console.log('[dl] branch bad-json');
-      return json({ error: 'Failed to parse this post. Please try again later.' }, 502);
-    }
-    console.log('[dl] upstream body keys:', Object.keys(upBody || {}).join(','), 'len:', JSON.stringify(upBody || {}).length);
-    const keysDeep = (v, depth) => {
-      if (depth <= 0 || v === null || typeof v !== 'object') return Array.isArray(v) ? ('[array:' + v.length + ']') : typeof v;
-      if (Array.isArray(v)) return v.slice(0, 3).map(x => keysDeep(x, depth - 1));
-      const out = {};
-      for (const k of Object.keys(v).slice(0, 25)) out[k] = keysDeep(v[k], depth - 1);
-      return out;
-    };
-    console.log('[dl] data-shape:', JSON.stringify(keysDeep(upBody.data, 5)));
-    if (upBody.data && Array.isArray(upBody.data.edges)) {
-      const keysDeep2 = (v, depth) => {
-        if (depth <= 0 || v === null || typeof v !== 'object') return Array.isArray(v) ? ('[array:' + v.length + ']') : typeof v;
-        if (Array.isArray(v)) return v.slice(0, 2).map(x => keysDeep2(x, depth - 1));
-        const out = {};
-        for (const k of Object.keys(v).slice(0, 30)) out[k] = keysDeep2(v[k], depth - 1);
-        return out;
-      };
-      upBody.data.edges.forEach((e, i) => {
-        const n = e && e.node;
-        console.log('[dl] edge', i, 'typename:', n && n.__typename, 'items:', n && n.thread_items && n.thread_items.length);
-        if (n && n.thread_items && n.thread_items[0]) {
-          console.log('[dl] edge', i, 'item0-shape:', JSON.stringify(keysDeep2(n.thread_items[0], 4)));
-        }
-      });
-    }
-    console.log('[dl] error-field:', JSON.stringify(upBody.error));
-
-    // TEMP DIAGNOSTIC: ?diagshape=1 returns the upstream structure (keys only) as 200 JSON
-    if (new URL(request.url).searchParams.get('diagshape') === '1') {
-      const kd = (v, depth) => {
-        if (depth <= 0 || v === null || typeof v !== 'object') return Array.isArray(v) ? ('[array:' + v.length + ']') : typeof v;
-        if (Array.isArray(v)) return v.slice(0, 3).map(x => kd(x, depth - 1));
-        const out = {};
-        for (const k of Object.keys(v).slice(0, 40)) out[k] = kd(v[k], depth - 1);
-        return out;
-      };
-      return json({ shape: kd(upBody && upBody.data && upBody.data.data, 8) });
+      return json({ error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' }, 502);
     }
 
     // Provider-level error inside a 200 body
@@ -373,19 +377,15 @@ export async function onRequest(context) {
       if (/not found|private|unavailable|does not exist/i.test(msg)) {
         await kvIncr(kv, dayKey, secondsUntilMidnight());
         await writeLedger(env, ipHash, shortcode, 0, 'not_found');
-        return json({ error: 'Post not found. It may have been deleted or set to private.' }, 404);
+        return json({ error: 'Post not found. It may have been deleted or set to private.', code: 'not_found' }, 404);
       }
-      return json({ error: 'Failed to parse this post. Please try again later.' }, 502);
+      return json({ error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' }, 502);
     }
 
-    const parsed = normalizeUpstream(upBody);
-    console.log('[dl] normalized:', parsed ? ('media=' + parsed.media.length) : 'null');
+    const parsed = normalizeUpstream(upBody, shortcode);
     if (!parsed) {
-      // Unrecognized upstream shape — surface only the top-level keys so the
-      // normalizer can be fixed without exposing upstream content.
-      return json({ error: 'Failed to parse this post. Please try again later.', upstream_keys: Object.keys(upBody || {}) }, 502);
+      return json({ error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' }, 502);
     }
-    parsed.post.shortcode = parsed.post.shortcode || shortcode;
 
     // Success: count toward the day, cache 6h, reset the breaker, ledger.
     await kvIncr(kv, dayKey, secondsUntilMidnight());
@@ -407,6 +407,6 @@ export async function onRequest(context) {
     // Fail-closed: any unexpected error (incl. KV failure) -> 503.
     // Logged so wrangler tail can show the cause (message only, no secrets).
     try { console.error('[download] fail-closed:', e && e.message); } catch { /* ignore */ }
-    return json({ error: 'Service temporarily unavailable. Please try again later.' }, 503);
+    return json({ error: 'Service temporarily unavailable. Please try again later.', code: 'unavailable' }, 503);
   }
 }
