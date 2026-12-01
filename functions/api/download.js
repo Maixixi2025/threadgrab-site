@@ -336,7 +336,12 @@ export async function onRequest(context) {
       for (const k of Object.keys(v).slice(0, 25)) out[k] = keysDeep(v[k], depth - 1);
       return out;
     };
-    console.log('[dl] data-shape:', JSON.stringify(keysDeep(upBody.data, 3)));
+    console.log('[dl] data-shape:', JSON.stringify(keysDeep(upBody.data, 5)));
+    if (upBody.data && Array.isArray(upBody.data.edges)) {
+      console.log('[dl] edges:', upBody.data.edges.length, 'first-edge-keys:', Object.keys(upBody.data.edges[0] || {}).join(','));
+      const n0 = upBody.data.edges[0] && upBody.data.edges[0].node;
+      if (n0) console.log('[dl] first-node-keys:', Object.keys(n0).join(','));
+    }
     console.log('[dl] error-field:', JSON.stringify(upBody.error));
 
     // Provider-level error inside a 200 body
