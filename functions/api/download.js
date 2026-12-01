@@ -206,6 +206,11 @@ export async function onRequest(context) {
   if (request.method === 'OPTIONS') return optionsResponse();
   if (request.method !== 'POST') return json({ error: 'Method not allowed. Use POST.' }, 405);
 
+  // TEMP DIAGNOSTIC: ?diag502=1 returns a 502 JSON without touching KV/upstream
+  if (new URL(request.url).searchParams.get('diag502') === '1') {
+    return json({ error: 'diag 502 test', upstream_keys: ['a', 'b'] }, 502);
+  }
+
   let body;
   try { body = await request.json(); } catch {
     return json({ error: 'Invalid request body. Send JSON {"url": "https://www.threads.com/@user/post/CODE"}.' }, 400);
@@ -324,6 +329,15 @@ export async function onRequest(context) {
       return json({ error: 'Failed to parse this post. Please try again later.' }, 502);
     }
     console.log('[dl] upstream body keys:', Object.keys(upBody || {}).join(','), 'len:', JSON.stringify(upBody || {}).length);
+    const keysDeep = (v, depth) => {
+      if (depth <= 0 || v === null || typeof v !== 'object') return Array.isArray(v) ? ('[array:' + v.length + ']') : typeof v;
+      if (Array.isArray(v)) return v.slice(0, 3).map(x => keysDeep(x, depth - 1));
+      const out = {};
+      for (const k of Object.keys(v).slice(0, 25)) out[k] = keysDeep(v[k], depth - 1);
+      return out;
+    };
+    console.log('[dl] data-shape:', JSON.stringify(keysDeep(upBody.data, 3)));
+    console.log('[dl] error-field:', JSON.stringify(upBody.error));
 
     // Provider-level error inside a 200 body
     if (upBody && (upBody.error || upBody.status === 'error')) {
