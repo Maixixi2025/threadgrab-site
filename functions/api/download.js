@@ -355,6 +355,18 @@ export async function onRequest(context) {
     }
     console.log('[dl] error-field:', JSON.stringify(upBody.error));
 
+    // TEMP DIAGNOSTIC: ?diagshape=1 returns the upstream structure (keys only) as 200 JSON
+    if (new URL(request.url).searchParams.get('diagshape') === '1') {
+      const kd = (v, depth) => {
+        if (depth <= 0 || v === null || typeof v !== 'object') return Array.isArray(v) ? ('[array:' + v.length + ']') : typeof v;
+        if (Array.isArray(v)) return v.slice(0, 3).map(x => kd(x, depth - 1));
+        const out = {};
+        for (const k of Object.keys(v).slice(0, 40)) out[k] = kd(v[k], depth - 1);
+        return out;
+      };
+      return json({ shape: kd(upBody, 7) });
+    }
+
     // Provider-level error inside a 200 body
     if (upBody && (upBody.error || upBody.status === 'error')) {
       const msg = String((upBody.error && upBody.error.message) || upBody.message || upBody.error || '');
