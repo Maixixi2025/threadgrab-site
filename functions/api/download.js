@@ -202,7 +202,13 @@ function collectPosts(body) {
 
 function normalizeUpstream(body, shortcode) {
   const posts = collectPosts(body);
-  if (!posts.length) return null;
+  if (!posts.length) {
+    // Recognized GraphQL envelope but no posts: the shortcode matched
+    // nothing (deleted / private / nonexistent post).
+    const conn = body && body.data && body.data.data;
+    if (conn && Array.isArray(conn.edges)) return { notFound: true };
+    return null;
+  }
   // The requested post: match by shortcode, else first non-reply, else first.
   let post = posts.find(p => p.code === shortcode)
     || posts.find(p => p.text_post_app_info && p.text_post_app_info.is_reply === false)
@@ -385,6 +391,11 @@ export async function onRequest(context) {
     const parsed = normalizeUpstream(upBody, shortcode);
     if (!parsed) {
       return json({ error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' }, 502);
+    }
+    if (parsed.notFound) {
+      await kvIncr(kv, dayKey, secondsUntilMidnight());
+      await writeLedger(env, ipHash, shortcode, 0, 'not_found');
+      return json({ error: 'Post not found. It may have been deleted or set to private.', code: 'not_found' }, 404);
     }
 
     // Success: count toward the day, cache 6h, reset the breaker, ledger.
