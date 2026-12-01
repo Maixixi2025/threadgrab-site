@@ -180,7 +180,16 @@ function collectPosts(body) {
   const add = (p) => {
     if (p && typeof p === 'object' && !seen.has(p)) { seen.add(p); posts.push(p); }
   };
-  // GraphQL thread: body.data.data.edges[].node.thread_items[].post
+  const isPostLike = (o) => o && typeof o === 'object' && (
+    o.id !== undefined || o.code !== undefined || o.shortcode !== undefined
+    || o.username !== undefined || (o.user && typeof o.user === 'object' && o.user.username !== undefined)
+    || o.caption !== undefined || o.text !== undefined || o.media_type !== undefined
+    || o.carousel_media !== undefined || o.video_versions !== undefined || o.image_versions2 !== undefined
+  );
+  // GraphQL thread: body.data.data.edges[].node.thread_items[].post.
+  // When the envelope is present this path is authoritative (an empty list
+  // means the shortcode matched nothing — it must NOT fall through to
+  // treating the envelope object itself as a post).
   const conn = body && body.data && body.data.data;
   if (conn && Array.isArray(conn.edges)) {
     for (const edge of conn.edges) {
@@ -189,13 +198,19 @@ function collectPosts(body) {
         for (const it of items) add(it && it.post);
       }
     }
+    return posts;
   }
-  if (posts.length) return posts;
-  // Fallbacks for a plain post object / other provider shapes
-  const root = body && typeof body === 'object' ? (body.data ?? body) : null;
-  if (root && typeof root === 'object') {
-    if (Array.isArray(root)) { for (const p of root) add(p); }
-    else add(root.media || root);
+  // Fallbacks for a plain post object / other provider shapes — only if the
+  // candidate actually looks like a post, never the envelope itself.
+  const dataObj = body && body.data;
+  if (isPostLike(dataObj)) { add(dataObj.media || dataObj); return posts; }
+  if (dataObj && typeof dataObj === 'object' && isPostLike(dataObj.data)) {
+    add(dataObj.data.media || dataObj.data);
+    return posts;
+  }
+  if (body && typeof body === 'object') {
+    if (Array.isArray(body)) { for (const p of body) if (isPostLike(p)) add(p); }
+    else if (isPostLike(body)) add(body.media || body);
   }
   return posts;
 }
