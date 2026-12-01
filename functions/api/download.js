@@ -295,8 +295,10 @@ export async function onRequest(context) {
         });
       } finally { clearTimeout(timer); }
     } catch (e) {
+      console.log('[dl] fetch threw:', e && e.message);
       return json({ error: 'Failed to parse this post. Please try again later.' }, 502);
     }
+    console.log('[dl] upstream status:', upstream.status, 'ct:', upstream.headers.get('content-type'));
 
     if (upstream.status === 429) {
       // Circuit breaker: 2 consecutive upstream 429s -> pause 15 min
@@ -312,13 +314,16 @@ export async function onRequest(context) {
       return json({ error: 'Post not found. It may have been deleted or set to private.' }, 404);
     }
     if (!upstream.ok) {
+      console.log('[dl] branch not-ok status', upstream.status);
       return json({ error: 'Failed to parse this post. Please try again later.' }, 502);
     }
 
     let upBody;
     try { upBody = await upstream.json(); } catch {
+      console.log('[dl] branch bad-json');
       return json({ error: 'Failed to parse this post. Please try again later.' }, 502);
     }
+    console.log('[dl] upstream body keys:', Object.keys(upBody || {}).join(','), 'len:', JSON.stringify(upBody || {}).length);
 
     // Provider-level error inside a 200 body
     if (upBody && (upBody.error || upBody.status === 'error')) {
@@ -332,6 +337,7 @@ export async function onRequest(context) {
     }
 
     const parsed = normalizeUpstream(upBody);
+    console.log('[dl] normalized:', parsed ? ('media=' + parsed.media.length) : 'null');
     if (!parsed) {
       // Unrecognized upstream shape — surface only the top-level keys so the
       // normalizer can be fixed without exposing upstream content.
