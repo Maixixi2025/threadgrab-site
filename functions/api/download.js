@@ -203,10 +203,13 @@ function collectPosts(body) {
 function normalizeUpstream(body, shortcode) {
   const posts = collectPosts(body);
   if (!posts.length) {
-    // Recognized GraphQL envelope but no posts: the shortcode matched
-    // nothing (deleted / private / nonexistent post).
-    const conn = body && body.data && body.data.data;
-    if (conn && Array.isArray(conn.edges)) return { notFound: true };
+    // The provider answered with its normal envelope (data/error/extensions
+    // keys present) but matched no post: the shortcode is for a deleted,
+    // private or nonexistent post. A response without the envelope at all
+    // is an unrecognized shape (parse failure), not a missing post.
+    if (body && typeof body === 'object' && ('data' in body || 'error' in body || 'extensions' in body)) {
+      return { notFound: true };
+    }
     return null;
   }
   // The requested post: match by shortcode, else first non-reply, else first.
@@ -376,8 +379,6 @@ export async function onRequest(context) {
     try { upBody = await upstream.json(); } catch {
       return json({ error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' }, 502);
     }
-
-    console.log('[dl] up:', upstream.status, 'err:', JSON.stringify(upBody.error), 'edges:', (upBody && upBody.data && upBody.data.data && Array.isArray(upBody.data.data.edges)) ? upBody.data.data.edges.length : 'n/a');
 
     // Provider-level error inside a 200 body
     if (upBody && (upBody.error || upBody.status === 'error')) {
