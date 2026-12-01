@@ -19,7 +19,10 @@
 const DAILY_LIMIT = 3;
 const MONTHLY_LIMIT = 100;
 const CACHE_TTL = 6 * 60 * 60; // 6h
-const BURST_TTL = 3; // seconds
+const BURST_MS = 3000; // 1 parse per 3s per IP
+const BURST_KEY_TTL = 60; // KV expirationTtl minimum is 60s, so the burst
+// key stores the last-request timestamp (checked against BURST_MS) instead
+// of relying on a 3s TTL — a sub-60s expirationTtl makes kv.put throw.
 const CB_PAUSE_TTL = 15 * 60; // 15 min
 const CB_MAX_429 = 2; // consecutive upstream 429s before pausing
 const UPSTREAM_TIMEOUT_MS = 20000;
@@ -229,11 +232,12 @@ export async function onRequest(context) {
     const cbPausedKey = 'dl:cb:paused';
     const cbCountKey = 'dl:cb:count';
 
-    // Burst: 1 parse per 3s per IP
-    if (await kv.get(burstKey)) {
+    // Burst: 1 parse per 3s per IP (timestamp in KV, 60s TTL — see BURST_KEY_TTL)
+    const lastBurst = await kv.get(burstKey);
+    if (lastBurst && Date.now() - parseInt(lastBurst, 10) < BURST_MS) {
       return json({ error: 'Too many requests. Please wait a few seconds and try again.', retry_after: 3 }, 429);
     }
-    await kv.put(burstKey, '1', { expirationTtl: BURST_TTL });
+    await kv.put(burstKey, String(Date.now()), { expirationTtl: BURST_KEY_TTL });
 
     // Circuit breaker: upstream 429 storm -> pause free parsing 15 min
     const pausedUntil = await kv.get(cbPausedKey);
@@ -353,6 +357,8 @@ export async function onRequest(context) {
     return json(result);
   } catch (e) {
     // Fail-closed: any unexpected error (incl. KV failure) -> 503.
+    // Logged so wrangler tail can show the cause (message only, no secrets).
+    try { console.error('[download] fail-closed:', e && e.message); } catch { /* ignore */ }
     return json({ error: 'Service temporarily unavailable. Please try again later.' }, 503);
   }
 }
