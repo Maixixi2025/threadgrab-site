@@ -88,6 +88,7 @@
     .auth-msg.error { color: #ff5757; }
     .auth-link-btn { background: none; border: none; color: #20d5ec; font-size: 0.9rem; cursor: pointer; padding: 0; }
     .auth-link-btn:hover { text-decoration: underline; }
+    .payment-banner { color: #7ee2a8; background: #12261a; border: 1px solid #1e4d31; border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; margin: 0 0 16px; }
     .media-item { margin-bottom: 16px; }
     .media-meta { color: #888; font-size: 0.8rem; margin-bottom: 8px; }
     .error-msg { color: #ff5757; font-size: 0.9rem; margin-top: 10px; display: none; }
@@ -235,6 +236,7 @@
     </div>
     <p class="hint">Hanya postingan publik · threads.com/@username/post/xxx</p>
     <p class="quota-line" id="quotaLine"></p>
+    <div class="payment-banner" id="paymentBanner" style="display:none"></div>
 
     <div class="loader" id="loader"></div>
     <p class="error-msg" id="errorMsg"></p>
@@ -256,6 +258,7 @@
       </div>
       <div id="authSignedIn" style="display:none">
         <div class="auth-title">Masuk sebagai <span id="authEmail"></span></div>
+      <div class="auth-sub" id="creditsLine"></div>
         <button class="auth-link-btn" id="logoutBtn" type="button">Keluar</button>
       </div>
     </div>
@@ -332,7 +335,7 @@
         <a class="price-btn" href="https://checkout.dodopayments.com/buy/pdt_0Nt3ecceupDRJAeZfMvuc?quantity=1&amp;redirect_url=https%3A%2F%2Fthreadgrab.com%2F">Buy 200 credits</a>
       </div>
     </div>
-    <p class="pricing-note">Check out with the email you use for your ThreadGrab account. Subscription credits reset each month and don&rsquo;t roll over; credit packs are valid for 12 months. If a purchase doesn&rsquo;t show up on your account, email <a href="mailto:contact@threadgrab.com">contact@threadgrab.com</a> and we&rsquo;ll sort it out.</p>
+    <p class="pricing-note">Kredit ditambahkan ke akun Anda secara otomatis setelah pembayaran — checkout dengan email yang Anda gunakan untuk akun ThreadGrab Anda. Kredit langganan direset setiap bulan dan tidak dapat diakumulasikan; paket kredit berlaku selama 12 bulan. Jika pembelian tidak muncul dalam beberapa menit, kirim email ke <a href="mailto:contact@threadgrab.com">contact@threadgrab.com</a> dan kami akan membantu.</p>
   </section>
 
   <section class="content-section">
@@ -407,8 +410,9 @@
     // ThreadGrab tool: download a public Threads post, or look up a user.
     // Pages Function (unified GitHub -> Pages deploy)
     // Phase 2: quota line + cost-breaker handling + sign-in card + waitlist.
+    // Phase 3: credit balance line, credit-spend note, payment-success banner.
     // STR is injected per language by apply-phase2.py (const STR = {...}).
-    const STR = {"quotaOne": "1 unduhan gratis tersisa hari ini", "quotaMany": "{n} unduhan gratis tersisa hari ini", "quotaNone": "Tidak ada unduhan gratis tersisa hari ini — coba lagi besok.", "quotaBreaker": "Unduhan gratis dijeda hari ini — batas biaya harian tercapai.", "quotaMonthly": "Unduhan gratis bulan ini dijeda — batas biaya bulanan tercapai.", "errCostBreaker": "Unduhan gratis dijeda hari ini karena batas biaya harian tercapai. Silakan coba lagi besok.", "errMonthlyCap": "Unduhan gratis bulan ini dijeda karena batas biaya bulanan tercapai. Silakan coba lagi bulan depan.", "authLinkSent": "Periksa kotak masuk Anda — kami mengirim tautan masuk.", "authLinkError": "Tidak dapat mengirim tautan. Silakan coba lagi.", "authFailed": "Masuk gagal. Silakan coba lagi.", "authSignedIn": "Berhasil masuk.", "authGoogleUnavail": "Masuk dengan Google belum tersedia — gunakan tautan email untuk saat ini.", "wlDone": "Terima kasih — kami akan mengirim email saat paket berbayar dengan lebih banyak unduhan diluncurkan.", "wlError": "Masukkan alamat email yang valid.", "wlBusy": "Terjadi kesalahan. Silakan coba lagi."};
+    const STR = {"quotaOne": "1 unduhan gratis tersisa hari ini", "quotaMany": "{n} unduhan gratis tersisa hari ini", "quotaNone": "Tidak ada unduhan gratis tersisa hari ini — coba lagi besok.", "quotaBreaker": "Unduhan gratis dijeda hari ini — batas biaya harian tercapai.", "quotaMonthly": "Unduhan gratis bulan ini dijeda — batas biaya bulanan tercapai.", "errCostBreaker": "Unduhan gratis dijeda hari ini karena batas biaya harian tercapai. Silakan coba lagi besok.", "errMonthlyCap": "Unduhan gratis bulan ini dijeda karena batas biaya bulanan tercapai. Silakan coba lagi bulan depan.", "authLinkSent": "Periksa kotak masuk Anda — kami mengirim tautan masuk.", "authLinkError": "Tidak dapat mengirim tautan. Silakan coba lagi.", "authFailed": "Masuk gagal. Silakan coba lagi.", "authSignedIn": "Berhasil masuk.", "authGoogleUnavail": "Masuk dengan Google belum tersedia — gunakan tautan email untuk saat ini.", "wlDone": "Terima kasih — kami akan mengirim email saat paket berbayar dengan lebih banyak unduhan diluncurkan.", "wlError": "Masukkan alamat email yang valid.", "wlBusy": "Terjadi kesalahan. Silakan coba lagi.", "paySuccess": "Pembayaran diterima — kredit Anda sedang ditambahkan ke akun Anda…", "payCredited": "Kredit Anda sudah masuk — {n} kredit tersedia. Selamat mengunduh!", "paySignIn": "Pembayaran diterima untuk {email} — masuk dengan email tersebut untuk melihat kredit Anda.", "payCreditUsed": "1 kredit digunakan · tersisa {n} kredit.", "creditsBalance": "{n} kredit tersedia", "creditsPending": "{n} pembelian kredit menunggu — keluar lalu masuk kembali untuk mengklaimnya."};
     const API_PATH = '/api/profile/';
     const DOWNLOAD_PATH = '/api/download';
     const QUOTA_PATH = '/api/quota';
@@ -516,6 +520,16 @@
         if (inEl) inEl.style.display = '';
         const em = document.getElementById('authEmail');
         if (em) em.textContent = email;
+        // Phase 3: show the credit balance (and any unclaimed pending
+        // purchases) in the signed-in card.
+        const bal = data.user && typeof data.user.credits_balance === 'number' ? data.user.credits_balance : null;
+        const pend = data.user && typeof data.user.pending_credits === 'number' ? data.user.pending_credits : 0;
+        const cl = document.getElementById('creditsLine');
+        if (cl) {
+          if (bal !== null && bal > 0) cl.textContent = (STR.creditsBalance || '').replace('{n}', String(bal));
+          else if (pend > 0) cl.textContent = (STR.creditsPending || '').replace('{n}', String(pend));
+          else cl.textContent = '';
+        }
       } catch { /* signed-out state stays */ }
     }
 
@@ -587,6 +601,41 @@
         else setWaitlistMsg(res.status === 429 ? (STR.wlBusy || '') : (STR.wlError || ''), true);
       } catch { setWaitlistMsg(STR.wlBusy || '', true); }
       finally { if (btn) btn.disabled = false; }
+    }
+
+    // --- Phase 3: payment success banner ----------------------------------
+    // Dodo appends payment_id (one-time) or subscription_id (subscription),
+    // status and email to the return URL. These are UI hints only — the
+    // credits appear only after the verified webhook grants them, so this
+    // polls /api/auth/me until the balance moves (or gives up quietly and
+    // leaves the "being added" message; the balance line shows it later).
+    async function showPaymentSuccess() {
+      const params = new URLSearchParams(window.location.search);
+      const paid = params.get('payment_id') || params.get('subscription_id');
+      if (!paid || params.get('status') !== 'succeeded') return;
+      const banner = document.getElementById('paymentBanner');
+      const email = params.get('email') || '';
+      try { window.history.replaceState(null, '', window.location.pathname); } catch { /* ignore */ }
+      if (!banner) return;
+      banner.style.display = '';
+      const start = await fetch('/api/auth/me').then(r => r.ok ? r.json() : null).catch(() => null);
+      const startBal = start && start.user && typeof start.user.credits_balance === 'number' ? start.user.credits_balance : null;
+      if (startBal === null) {
+        banner.textContent = (STR.paySignIn || '').replace('{email}', email);
+        return;
+      }
+      banner.textContent = STR.paySuccess || '';
+      for (let i = 0; i < 10; i++) {
+        await new Promise(r => setTimeout(r, 2000));
+        const cur = await fetch('/api/auth/me').then(r => r.ok ? r.json() : null).catch(() => null);
+        const bal = cur && cur.user && typeof cur.user.credits_balance === 'number' ? cur.user.credits_balance : null;
+        if (bal !== null && bal > startBal) {
+          banner.textContent = (STR.payCredited || '').replace('{n}', String(bal));
+          return;
+        }
+      }
+      // Webhook hasn't landed yet (or the purchase used another email):
+      // leave the "being added" message; the balance line shows it later.
     }
 
     async function fetchProfile(username) {
@@ -664,7 +713,11 @@
         const p = data.post || {};
         const media = Array.isArray(data.media) ? data.media : [];
         const when = p.published_at ? new Date(p.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
-        const left = typeof data.remaining === 'number' ? `<div class="bio">${data.remaining} free download${data.remaining === 1 ? '' : 's'} left today.</div>` : '';
+        // Phase 3: a credit-paid download reports the credit spend instead
+        // of the (exhausted) free count.
+        const left = data.credits_spent
+          ? `<div class="bio">${(STR.payCreditUsed || '').replace('{n}', String(typeof data.credits_remaining === 'number' ? data.credits_remaining : 0))}</div>`
+          : (typeof data.remaining === 'number' ? `<div class="bio">${data.remaining} free download${data.remaining === 1 ? '' : 's'} left today.</div>` : '');
         if (!media.length) {
           showResult(`
             <div class="username">${esc(p.author || '')}</div>
@@ -708,6 +761,7 @@
       input.addEventListener('input', () => localStorage.setItem(STORE_KEY, input.value));
       refreshQuota();
       checkSession();
+      showPaymentSuccess();
       const params = new URLSearchParams(window.location.search);
       if (params.get('login') === 'failed') setAuthMsg(STR.authFailed || '', true);
       if (params.has('login')) {
