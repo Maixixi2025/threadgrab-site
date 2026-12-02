@@ -20,6 +20,13 @@ export const DEFAULT_MONTHLY_CAP_USD = 30;
 
 export const costDayKey = (day) => `dl:cost:day:${day}`;
 export const costMonthKey = (month) => `dl:month:${month}`;
+// Phase 3: cost units this month. The primary supplier increments this +1
+// per attempt (same as dl:month); a fallback parse adds EASYDOWN_COST_UNITS
+// (5 = $0.02 in $0.004 units). The monthly cap reads max(dl:month,
+// dl:cost:month) so the cap sees fallback spend while staying exact for
+// primary-only traffic (the two counters are equal there, and the max also
+// covers the days before this key existed).
+export const costMonthUnitsKey = (month) => `dl:cost:month:${month}`;
 
 function parseUsd(v, fallback) {
   const n = parseFloat(v);
@@ -50,14 +57,20 @@ export async function getCostConfig(env) {
 
 // Read-only cost state for one UTC day / month.
 // { parsesToday, parsesMonth, costTodayUsd, costMonthUsd }
+// parsesMonth is the shared-pool count (dl:month, as before); costMonthUsd
+// is priced on max(pool, cost units) so fallback parses ($0.02 each = 5
+// units) count toward the monthly cap. For primary-only traffic the two
+// counters are equal, so this is byte-identical to Phase 2.
 export async function getCostState(kv, day, month, perParse) {
   const today = parseInt((await kv.get(costDayKey(day))) || '0', 10) || 0;
   const m = parseInt((await kv.get(costMonthKey(month))) || '0', 10) || 0;
+  const costMonthUnits = parseInt((await kv.get(costMonthUnitsKey(month))) || '0', 10) || 0;
+  const monthUnits = Math.max(m, costMonthUnits);
   return {
     parsesToday: today,
     parsesMonth: m,
     costTodayUsd: +(today * perParse).toFixed(4),
-    costMonthUsd: +(m * perParse).toFixed(4),
+    costMonthUsd: +(monthUnits * perParse).toFixed(4),
   };
 }
 
