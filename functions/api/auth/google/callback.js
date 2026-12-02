@@ -9,6 +9,7 @@
 // ?login=failed and leaks no detail.
 
 import { nowSec, createSession, sessionCookie } from '../_lib.js';
+import { claimPendingCredits } from '../../_lib/credits.js';
 
 export const onRequestGet = async (context) => {
   const { request, env } = context;
@@ -90,6 +91,9 @@ export const onRequestGet = async (context) => {
   }
 
   const sessionToken = await createSession(env.DB, user.id);
+  // Phase 3: claim any credits bought with this email before signing in.
+  // Best-effort — a claim failure must never break the sign-in itself.
+  try { await claimPendingCredits(env.DB, user); } catch { /* ignore */ }
   return new Response(null, {
     status: 302,
     headers: {
