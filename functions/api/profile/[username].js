@@ -14,7 +14,7 @@ const RATE_LIMIT = 10;          // 每 IP 窗口内最多 10 次
 const RATE_WINDOW_SECONDS = 60; // 60 秒窗口
 
 // Phase 2: daily $5 cost breaker + D1 usage ledger (see ./_lib/cost.js).
-import { getCostConfig, getCostState, recordBreakerTrip, costDayKey } from '../_lib/cost.js';
+import { getCostConfig, getCostState, recordBreakerTrip, costDayKey, costMonthUnitsKey } from '../_lib/cost.js';
 
 async function sha256Hex(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -213,6 +213,11 @@ export const onRequestGet = async (context) => {
       const dayKey = costDayKey(now.toISOString().slice(0, 10));
       const curDay = parseInt((await env.THREADGRAB_KV.get(dayKey)) || '0', 10);
       await env.THREADGRAB_KV.put(dayKey, String((Number.isFinite(curDay) ? curDay : 0) + 1), { expirationTtl: secondsUntilMidnight() });
+      // Phase 3: keep the monthly cost-units counter in sync (used by the
+      // monthly cap so fallback parses count toward it; see cost.js).
+      const monthUnitsKey = costMonthUnitsKey(now.toISOString().slice(0, 7));
+      const curUnits = parseInt((await env.THREADGRAB_KV.get(monthUnitsKey)) || '0', 10);
+      await env.THREADGRAB_KV.put(monthUnitsKey, String((Number.isFinite(curUnits) ? curUnits : 0) + 1), { expirationTtl: ttl });
     } catch { /* monthly accounting is best-effort */ }
 
     if (!upstream.ok) {
