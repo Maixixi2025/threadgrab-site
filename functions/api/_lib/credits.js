@@ -21,24 +21,26 @@ export const PACK_EXPIRY_SECONDS = 365 * 24 * 3600; // 12 months
 
 // Product catalogue. Live and test products share code/kind/credits/price;
 // the mode (which webhook secret verified) picks the product id.
+// ThreadGrab-brand products (brand split 2026-12-02); the old 1099-K-brand
+// IDs are retired from the site and must not be re-added here.
 export const PRODUCTS_BY_ID = {
   // live (Dodo live mode)
-  pdt_0Nt3ebZfz15oTnfldqjt4: { code: 'basic', kind: 'subscription', credits: 100, priceCents: 499 },
-  pdt_0Nt3ebjVdVqVutWpX63eA: { code: 'pro', kind: 'subscription', credits: 500, priceCents: 999 },
-  pdt_0Nt3ecSwmzqNqKRrVDaWR: { code: 'pack50', kind: 'pack', credits: 50, priceCents: 299 },
-  pdt_0Nt3ecceupDRJAeZfMvuc: { code: 'pack200', kind: 'pack', credits: 200, priceCents: 999 },
+  pdt_0NtBay260WYqksyAGsPln: { code: 'basic', kind: 'subscription', credits: 100, priceCents: 499 },
+  pdt_0NtBcZUiBqjUCSLq5Nl1p: { code: 'pro', kind: 'subscription', credits: 500, priceCents: 999 },
+  pdt_0NtBdblyk0rbXbRs3SxDA: { code: 'pack50', kind: 'pack', credits: 50, priceCents: 299 },
+  pdt_0NtBd6cqivy67R7NjFuyn: { code: 'pack200', kind: 'pack', credits: 200, priceCents: 999 },
   // test (Dodo test mode)
-  pdt_0Nt2wykXa4lbHsUG1vxxd: { code: 'basic', kind: 'subscription', credits: 100, priceCents: 499 },
-  pdt_0Nt2wzgf9cAkWihUuglEY: { code: 'pro', kind: 'subscription', credits: 500, priceCents: 999 },
-  pdt_0Nt2x08MM2EtTEkzFUXTR: { code: 'pack50', kind: 'pack', credits: 50, priceCents: 299 },
-  pdt_0Nt2x0cXdpfz0TUdpAo4O: { code: 'pack200', kind: 'pack', credits: 200, priceCents: 999 },
+  pdt_0NtBfcKKSZBaQgvVZwykf: { code: 'basic', kind: 'subscription', credits: 100, priceCents: 499 },
+  pdt_0NtBg9SXTVXJH3yfobjVI: { code: 'pro', kind: 'subscription', credits: 500, priceCents: 999 },
+  pdt_0NtBhCctWvUk0YU0GJjrC: { code: 'pack50', kind: 'pack', credits: 50, priceCents: 299 },
+  pdt_0NtBgfdlI3stl9pCwvtul: { code: 'pack200', kind: 'pack', credits: 200, priceCents: 999 },
 };
 
 export const PRODUCTS_BY_CODE = {
-  basic: { kind: 'subscription', credits: 100, priceCents: 499, liveId: 'pdt_0Nt3ebZfz15oTnfldqjt4', testId: 'pdt_0Nt2wykXa4lbHsUG1vxxd' },
-  pro: { kind: 'subscription', credits: 500, priceCents: 999, liveId: 'pdt_0Nt3ebjVdVqVutWpX63eA', testId: 'pdt_0Nt2wzgf9cAkWihUuglEY' },
-  pack50: { kind: 'pack', credits: 50, priceCents: 299, liveId: 'pdt_0Nt3ecSwmzqNqKRrVDaWR', testId: 'pdt_0Nt2x08MM2EtTEkzFUXTR' },
-  pack200: { kind: 'pack', credits: 200, priceCents: 999, liveId: 'pdt_0Nt3ecceupDRJAeZfMvuc', testId: 'pdt_0Nt2x0cXdpfz0TUdpAo4O' },
+  basic: { kind: 'subscription', credits: 100, priceCents: 499, liveId: 'pdt_0NtBay260WYqksyAGsPln', testId: 'pdt_0NtBfcKKSZBaQgvVZwykf' },
+  pro: { kind: 'subscription', credits: 500, priceCents: 999, liveId: 'pdt_0NtBcZUiBqjUCSLq5Nl1p', testId: 'pdt_0NtBg9SXTVXJH3yfobjVI' },
+  pack50: { kind: 'pack', credits: 50, priceCents: 299, liveId: 'pdt_0NtBdblyk0rbXbRs3SxDA', testId: 'pdt_0NtBhCctWvUk0YU0GJjrC' },
+  pack200: { kind: 'pack', credits: 200, priceCents: 999, liveId: 'pdt_0NtBd6cqivy67R7NjFuyn', testId: 'pdt_0NtBgfdlI3stl9pCwvtul' },
 };
 
 function nowSec() {
