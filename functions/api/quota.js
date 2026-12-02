@@ -74,6 +74,9 @@ export const onRequestGet = async (context) => {
         month_usd: cost.costMonthUsd,
         daily_breaker_usd: cfg.dailyBreakerUsd,
         monthly_cap_usd: cfg.monthlyCapUsd,
+        // Phase 3: whether the EasyDown cold fallback is armed (key set).
+        // No secret value is exposed, only the on/off state.
+        fallback_configured: !!env.EASYDOWN_API_KEY,
       },
       breaker: { active: dailyTripped || monthlyTripped, reason, flagged_today: flags },
       // Plan's top-level fields (2.3): { remaining, reset_at }.
