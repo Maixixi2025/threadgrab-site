@@ -74,6 +74,11 @@
     footer { padding: 30px 24px; text-align: center; color: #888; font-size: 0.9rem; border-top: 1px solid #1a1a1a; margin-top: 60px; }
     footer a { color: #888; text-decoration: none; }
     footer a:hover { color: #1d9bf0; }
+      .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+@media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
   </style>
 
   <script type="application/ld+json">
@@ -147,6 +152,13 @@
 <body>
   <header>
     <a href="/id/" class="logo">ThreadGrab</a>
+    <nav class="site-nav" aria-label="Primary">
+    <a href="/id/">Beranda</a>
+    <a href="/id/blog/" class="active">Blog</a>
+    <a href="/id/about">Tentang</a>
+    <a href="/id/privacy">Privasi</a>
+    <a href="/id/#faq">FAQ</a> · <a href="/id/contact">Kontak</a>
+  </nav>
     <span class="tagline">Simpan thread X sebagai Markdown bersih</span>
     <div class="lang-bar">
       <a href="/en/blog/panache-lint-x-thread-markdown-2026">EN</a>
@@ -336,13 +348,8 @@ repos:
   </main>
 
   <footer>
-    <a href="/id/">Beranda</a> &middot;
-    <a href="/id/blog/">Blog</a> &middot;
-    <a href="/id/blog/x-to-markdown-3-methods-2026">X ke Markdown</a>
-    <br>
-    ThreadGrab adalah alat independen. Tidak berafiliasi dengan X Corp., LinkedIn, atau layanan mana pun yang ditampilkan.
-    <br>
-    &copy; 2026 ThreadGrab
+    © 2026 ThreadGrab · <a href="/id/">Beranda</a> · <a href="/id/blog/">Blog</a> · <a href="/id/about">Tentang</a> · <a href="/id/privacy">Privasi</a> · <a href="/id/#faq">FAQ</a> · <a href="/id/contact">Kontak</a>
+    <br>Tidak berafiliasi dengan Meta atau Threads.
   </footer>
 </body>
 </html>

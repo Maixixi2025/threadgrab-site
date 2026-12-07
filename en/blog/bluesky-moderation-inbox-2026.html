@@ -19,8 +19,8 @@
   <meta name="author" content="ThreadGrab">
   <link rel="canonical" href="https://threadgrab.com/en/blog/bluesky-moderation-inbox-2026">
   <link rel="alternate" hreflang="en" href="https://threadgrab.com/en/blog/bluesky-moderation-inbox-2026">
-  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/blog/caixa-moderacao-bluesky-2026">
-  <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/blog/inbox-moderasi-bluesky-2026">
+  
+  
   <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/en/blog/bluesky-moderation-inbox-2026">
   <meta property="og:title" content="Bluesky Moderation Inbox 2026: Strikes & Appeals Guide">
   <meta property="og:description" content="Bluesky's Oct 30 moderation inbox beta shows strikes, enforcement actions and appeals in-app. What long-form creators and archivists need to know.">
@@ -65,15 +65,25 @@
     footer { padding: 24px; border-top: 1px solid #1a1a1a; text-align: center; font-size: 0.85rem; color: #666; }
     footer a { color: #888; text-decoration: none; margin: 0 8px; }
     footer a:hover { color: #20d5ec; }
+      .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+@media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
   </style>
 </head>
 <body>
   <header>
     <a class="logo" href="/en/">Thread<span>Grab</span></a>
+    <nav class="site-nav" aria-label="Primary">
+    <a href="/en/">Home</a>
+    <a href="/en/blog/" class="active">Blog</a>
+    <a href="/en/about">About</a>
+    <a href="/en/privacy">Privacy</a>
+    <a href="/en/#faq">FAQ</a> · <a href="/en/contact">Contact</a>
+  </nav>
     <div class="lang-bar">
       <a href="https://threadgrab.com/en/blog/bluesky-moderation-inbox-2026" class="active">EN</a>
-      <a href="https://threadgrab.com/pt/blog/caixa-moderacao-bluesky-2026">PT</a>
-      <a href="https://threadgrab.com/id/blog/inbox-moderasi-bluesky-2026">ID</a>
     </div>
   </header>
 
@@ -236,8 +246,8 @@ else:
   </main>
 
   <footer>
-    <a href="/en/">Home</a> &middot; <a href="/en/blog/">Blog</a> &middot; <a href="/en/privacy/">Privacy</a>
-    <p style="margin-top: 12px;">&copy; 2026 ThreadGrab</p>
+    © 2026 ThreadGrab · <a href="/en/">Home</a> · <a href="/en/blog/">Blog</a> · <a href="/en/about">About</a> · <a href="/en/privacy">Privacy</a> · <a href="/en/#faq">FAQ</a> · <a href="/en/contact">Contact</a>
+    <br>Not affiliated with Meta or Threads.
   </footer>
 </body>
 </html>

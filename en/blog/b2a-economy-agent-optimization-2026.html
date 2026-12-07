@@ -66,10 +66,22 @@
     footer { border-top: 1px solid #1a1a1a; padding: 24px; text-align: center; color: #666; font-size: 0.85rem; }
     footer a { color: #888; text-decoration: none; margin: 0 8px; }
     footer a:hover { color: #20d5ec; }
+      .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+@media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
   </style>
 </head>
   <header>
-    <a class="logo" href="/en//">Thread<span>Grab</span></a>
+    <a class="logo" href="/en/">Thread<span>Grab</span></a>
+    <nav class="site-nav" aria-label="Primary">
+    <a href="/en/">Home</a>
+    <a href="/en/blog/" class="active">Blog</a>
+    <a href="/en/about">About</a>
+    <a href="/en/privacy">Privacy</a>
+    <a href="/en/#faq">FAQ</a> · <a href="/en/contact">Contact</a>
+  </nav>
     <div class="lang-bar">
       <a href="https://threadgrab.com/en/blog/b2a-economy-agent-optimization-2026" class="active">EN</a>
       <a href="https://threadgrab.com/pt/blog/economia-b2a-otimizacao-agentes-2026">PT</a>
@@ -78,7 +90,7 @@
   </header>
   <main>
     <div class="breadcrumb">
-      <a href="/en//">Home</a> &rsaquo; <a href="/en/blog/">Blog</a> &rsaquo; B2A Economy 2026: Make Your Content Agent-Readable
+      <a href="/en/">Home</a> &rsaquo; <a href="/en/blog/">Blog</a> &rsaquo; B2A Economy 2026: Make Your Content Agent-Readable
     </div>
 
     <h1>B2A Economy 2026: <span>Make Your Content Agent-Readable</span></h1>
@@ -281,11 +293,8 @@ open('$HOME/archive/posts/' + d.get('slug','untitled') + '.md','w').write(d.get(
 
   </main>
   <footer>
-    <a href="/en//">Home</a>
-    <a href="/en/blog/">Blog</a>
-    <a href="/en/about/">About</a>
-    <a href="/en/privacy/">Privacy</a>
-    <span style="margin-left:12px;">© 2026 ThreadGrab</span>
+    © 2026 ThreadGrab · <a href="/en/">Home</a> · <a href="/en/blog/">Blog</a> · <a href="/en/about">About</a> · <a href="/en/privacy">Privacy</a> · <a href="/en/#faq">FAQ</a> · <a href="/en/contact">Contact</a>
+    <br>Not affiliated with Meta or Threads.
   </footer>
 </body>
 </html>

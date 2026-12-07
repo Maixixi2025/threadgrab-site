@@ -19,7 +19,7 @@
   <meta name="author" content="ThreadGrab">
   <link rel="canonical" href="https://threadgrab.com/id/blog/ai-social-content-provenance-2026">
   <link rel="alternate" hreflang="en" href="https://threadgrab.com/en/blog/ai-social-content-provenance-2026">
-  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/blog/ai-social-content-provenance-2026-pt">
+  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/blog/ai-social-content-provenance-2026">
   <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/blog/ai-social-content-provenance-2026">
   <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/en/blog/ai-social-content-provenance-2026">
   <meta property="og:title" content="Provenance Konten AI 2026 | ThreadGrab">
@@ -76,6 +76,11 @@
     footer { text-align: center; padding: 32px 24px; color: #888; font-size: 0.85rem; border-top: 1px solid #1a1a1a; margin-top: 64px; }
     footer a { color: #888; text-decoration: none; }
 
+      .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+@media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
   </style>
 
   <script type="application/ld+json">
@@ -89,12 +94,12 @@
   "author": {
     "@type": "Organization",
     "name": "ThreadGrab",
-    "url": "https://threadgrab.com//id/"
+    "url": "https://threadgrab.com/id/"
   },
   "publisher": {
     "@type": "Organization",
     "name": "ThreadGrab",
-    "url": "https://threadgrab.com//id/"
+    "url": "https://threadgrab.com/id/"
   },
   "mainEntityOfPage": "https://threadgrab.com/id/blog/ai-social-content-provenance-2026.html",
   "inLanguage": "id"
@@ -109,13 +114,13 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://threadgrab.com//id/"
+      "item": "https://threadgrab.com/id/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Blog",
-      "item": "https://threadgrab.com//id/blog/"
+      "item": "https://threadgrab.com/id/blog/"
     },
     {
       "@type": "ListItem",
@@ -178,11 +183,18 @@
 <body>
   <header>
     <a href="/id/" class="logo">ThreadGrab</a>
+    <nav class="site-nav" aria-label="Primary">
+    <a href="/id/">Beranda</a>
+    <a href="/id/blog/" class="active">Blog</a>
+    <a href="/id/about">Tentang</a>
+    <a href="/id/privacy">Privasi</a>
+    <a href="/id/#faq">FAQ</a> · <a href="/id/contact">Kontak</a>
+  </nav>
     <span class="tagline">Arsipkan posting sosial dengan konteks</span>
   </header>
   <div class="lang-bar">
     <a href="https://threadgrab.com/en/blog/ai-social-content-provenance-2026" class="">EN</a>
-    <a href="https://threadgrab.com/pt/blog/ai-social-content-provenance-2026-pt" class="">PT</a>
+    <a href="https://threadgrab.com/pt/blog/ai-social-content-provenance-2026" class="">PT</a>
     <a href="https://threadgrab.com/id/blog/ai-social-content-provenance-2026" class="active">ID</a>
   </div>
   <main>
@@ -240,11 +252,8 @@ printf 'captured_at: %s\n' "$(date -u +%FT%TZ)" >> archive/example-2026-07-15.ym
 <div class="cta"><p><strong>Simpan sumbernya, bukan hanya screenshot.</strong> ThreadGrab mengarsipkan posting sosial sebagai Markdown portabel dengan media dan konteks.</p><a class="btn" href="/id/">Coba ThreadGrab</a></div>
   </main>
   <footer>
-    <a href="/id/">Home</a> &middot; <a href="/id/blog/">Blog</a>
-    <br>
-    ThreadGrab adalah alat independen. Tidak berafiliasi dengan X Corp., Twitter, LinkedIn, Bluesky, Pangram, atau layanan yang ditampilkan.
-    <br>
-    &copy; 2026 ThreadGrab
+    © 2026 ThreadGrab · <a href="/id/">Beranda</a> · <a href="/id/blog/">Blog</a> · <a href="/id/about">Tentang</a> · <a href="/id/privacy">Privasi</a> · <a href="/id/#faq">FAQ</a> · <a href="/id/contact">Kontak</a>
+    <br>Tidak berafiliasi dengan Meta atau Threads.
   </footer>
 </body>
 </html>

@@ -66,9 +66,21 @@
     footer a { color: #888; text-decoration: none; margin: 0 8px; }
     footer a:hover { color: #20d5ec; }
 
+      .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+@media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
   </style>
 </head>  <header>
     <a class="logo" href="/id/">Thread<span>Grab</span></a>
+    <nav class="site-nav" aria-label="Primary">
+    <a href="/id/">Beranda</a>
+    <a href="/id/blog/" class="active">Blog</a>
+    <a href="/id/about">Tentang</a>
+    <a href="/id/privacy">Privasi</a>
+    <a href="/id/#faq">FAQ</a> · <a href="/id/contact">Kontak</a>
+  </nav>
     <div class="lang-bar">
       <a href="https://threadgrab.com/en/blog/x-clips-creator-revenue-split-monetization-2026">EN</a>
       <a href="https://threadgrab.com/pt/blog/x-clips-divisao-receita-monetizacao-2026">PT</a>
@@ -262,11 +274,8 @@ curl -s "https://threadgrab.com/api/thread/{post_id}" \
     <p><em>Sources: <a href="https://mashable.com/tech/x-clipping-videos-creator-payouts">Mashable tentang peluncuran X Clip dan struktur pembayaran</a>, <a href="https://www.businessinsider.com/instagram-youtube-creators-long-form-video-deals-2026-10">Business Insider tentang Instagram mendekati kreator YouTube dengan cek enam digit</a>, <a href="https://petapixel.com/2026/10/30/instagram-offers-youtube-creators-up-to-500000-to-join-new-long-form-video-platform/">PetaPixel tentang penawaran US$ 500.000 Instagram</a>.</em></p>
   </main>
   <footer>
-    <a href="/id/">Home</a>
-    <a href="/id/blog/">Blog</a>
-    <a href="/id/about/">About</a>
-    <a href="/id/privacy/">Privacy</a>
-    <span style="margin-left:12px;">© 2026 ThreadGrab</span>
+    © 2026 ThreadGrab · <a href="/id/">Beranda</a> · <a href="/id/blog/">Blog</a> · <a href="/id/about">Tentang</a> · <a href="/id/privacy">Privasi</a> · <a href="/id/#faq">FAQ</a> · <a href="/id/contact">Kontak</a>
+    <br>Tidak berafiliasi dengan Meta atau Threads.
   </footer>
 </body>
 </html>

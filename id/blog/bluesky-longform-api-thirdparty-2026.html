@@ -72,6 +72,11 @@
     footer a { color: #666; text-decoration: none; margin: 0 8px; }
     footer a:hover { color: #20d5ec; }
     @media (max-width: 640px) { main { padding: 24px 16px 40px; } table { font-size: 0.8rem; } th, td { padding: 8px; } }
+      .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+@media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
   </style>
   <script type="application/ld+json">
 {
@@ -180,6 +185,13 @@
 <body>
   <header>
     <a class="logo" href="/id/">Thread<span>Grab</span></a>
+    <nav class="site-nav" aria-label="Primary">
+    <a href="/id/">Beranda</a>
+    <a href="/id/blog/" class="active">Blog</a>
+    <a href="/id/about">Tentang</a>
+    <a href="/id/privacy">Privasi</a>
+    <a href="/id/#faq">FAQ</a> · <a href="/id/contact">Kontak</a>
+  </nav>
     <div class="lang-bar">
       <a class="active" href="/id/blog/bluesky-longform-api-thirdparty-2026">ID</a>
       <a class="" href="/en/blog/bluesky-longform-api-thirdparty-2026">EN</a>
@@ -403,8 +415,8 @@ curl -X POST "$MIRROR_DOMAIN/api/ingest" \
   </main>
 
   <footer>
-    &copy; 2026 ThreadGrab &middot; <a href="/id/">Home</a> &middot; <a href="/id/blog/">Blog</a> &middot; <a href="/id/about/">About</a> &middot; <a href="/id/privacy/">Privacy</a>
-    <br>Not affiliated with X Corp., Bluesky Social PBC, LinkedIn Corporation, or Microsoft Corporation.
+    © 2026 ThreadGrab · <a href="/id/">Beranda</a> · <a href="/id/blog/">Blog</a> · <a href="/id/about">Tentang</a> · <a href="/id/privacy">Privasi</a> · <a href="/id/#faq">FAQ</a> · <a href="/id/contact">Kontak</a>
+    <br>Tidak berafiliasi dengan Meta atau Threads.
   </footer>
 </body>
 </html>

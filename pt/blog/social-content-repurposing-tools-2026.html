@@ -71,6 +71,11 @@
     footer { text-align: center; padding: 40px 24px 24px; color: #444; font-size: 0.8rem; border-top: 1px solid #1a1a1a; margin-top: 40px; }
     footer a { color: #666; text-decoration: none; margin: 0 8px; }
     footer a:hover { color: #20d5ec; }
+      .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+@media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
   </style>
   <script type="application/ld+json">
   {
@@ -108,6 +113,13 @@
 <body>
   <header>
     <a class="logo" href="/pt/">Thread<span>Grab</span></a>
+    <nav class="site-nav" aria-label="Primary">
+    <a href="/pt/">Início</a>
+    <a href="/pt/blog/" class="active">Blog</a>
+    <a href="/pt/about">Sobre</a>
+    <a href="/pt/privacy">Privacidade</a>
+    <a href="/pt/#faq">FAQ</a> · <a href="/pt/contact">Contato</a>
+  </nav>
     <div class="lang-bar">
       <a href="/en/blog/social-content-repurposing-tools-2026">EN</a>
       <a href="/pt/blog/social-content-repurposing-tools-2026" class="active">PT</a>
@@ -286,7 +298,8 @@ curl -X POST "https://threadgrab.com/api/save" \
   </main>
 
   <footer>
-    &copy; 2026 ThreadGrab &middot; <a href="/pt/">Home</a> &middot; <a href="/pt/about/">About</a> &middot; <a href="/pt/privacy/">Privacy</a>
+    © 2026 ThreadGrab · <a href="/pt/">Início</a> · <a href="/pt/blog/">Blog</a> · <a href="/pt/about">Sobre</a> · <a href="/pt/privacy">Privacidade</a> · <a href="/pt/#faq">FAQ</a> · <a href="/pt/contact">Contato</a>
+    <br>Não afiliado a Meta ou Threads.
   </footer>
 </body>
 </html>

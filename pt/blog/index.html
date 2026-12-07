@@ -47,13 +47,27 @@
     footer { text-align: center; padding: 40px 24px 24px; color: #444; font-size: 0.8rem; border-top: 1px solid #1a1a1a; margin-top: 40px; }
     footer a { color: #666; text-decoration: none; margin: 0 8px; }
     footer a:hover { color: #20d5ec; }
+      .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+@media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
   </style>
 </head>
 <body>
   <header>
     <a class="logo" href="/pt/">Thread<span>Grab</span></a>
+    <nav class="site-nav" aria-label="Primary">
+    <a href="/pt/">Início</a>
+    <a href="/pt/blog/" class="active">Blog</a>
+    <a href="/pt/about">Sobre</a>
+    <a href="/pt/privacy">Privacidade</a>
+    <a href="/pt/#faq">FAQ</a> · <a href="/pt/contact">Contato</a>
+  </nav>
     <div class="lang-bar">
+      <a href="/en/blog/">EN</a>
       <a href="/pt/blog/" class="active">PT</a>
+      <a href="/id/blog/">ID</a>
     </div>
   </header>
 
@@ -62,32 +76,36 @@
     <p class="lede">Guias práticos e comparações para criadores de conteúdo social — X Articles, Bluesky long-form, LinkedIn Newsletter, tendências do Twitter, ferramentas X to Markdown e o ecossistema de Markdown.</p>
 
                                                                                         <ul class="post-list">
-          <li>
+    <li>
       <a href="/pt/blog/bert-classifier-vs-llm-social-capture-2026">BERT primeiro, LLM depois: faça a triagem de posts sociais antes de pagar para lê-los</a>
       <div class="post-meta">5 de Dezembro, 2026 &middot; 8 min de leitura &middot; Ferramentas de Mídia Social</div>
       <div class="post-desc">O classificador BERT do Good-Job separa posts entre vagas e ruído com 89,91% de acurácia, 39 posts por segundo na CPU. Envie só o que importa ao LLM.</div>
     </li>
-          <li>
+    <li>
       <a href="/pt/blog/atproto-spaces-public-beta-2026">ATProto Spaces em beta pública: grupos privados são a nova fronteira da captura</a>
       <div class="post-meta">2 de Dezembro, 2026 &middot; 8 min de leitura &middot; Ferramentas de Redes Sociais</div>
       <div class="post-desc">O ATProto Spaces abriu a beta pública em 1º de dezembro de 2026, com 1.300 PDS em 24 horas. O que grupos privados portáteis significam para o arquivo social.</div>
     </li>
-          <li>
+    <li>
       <a href="/pt/blog/threads-ipad-cashtags-2026">Threads no iPad e cashtags: o que mudou em 24 de novembro de 2026</a>
       <div class="post-meta">30 de Novembro, 2026 &middot; 12 min de leitura &middot; Atualização de Plataforma</div>
       <div class="post-desc">O Threads lançou um app para iPad e as cashtags em 24 de nov de 2026: cotações ao vivo de ações da NYSE e da Nasdaq, ETFs e cripto, em coluna única.</div>
     </li>
-          <li>
+    <li>
+      <a href="/pt/blog/reddit-rss-shutdown-archive-alternatives-2026">Reddit Encerrou o RSS em 13 de Novembro de 2026: O Que Substitui</a>
+      <div class="post-meta">28 de Novembro, 2026 &middot; 11 min de leitura &middot; Guia</div>
+      <div class="post-desc">O Reddit encerrou o RSS em 13 de novembro de 2026 sem substituto para leitores de feed. Arctic Shift, Devvit e o novo /rss do Bluesky: o que funciona.</div>
+    </li>
+    <li>
       <a href="/pt/blog/cloudflare-browser-run-script-2026">Cloudflare Browser Run /script: Automacao de Navegador</a>
       <div class="post-meta">21 de Novembro, 2026 &middot; 11 min de leitura &middot; Ferramentas de Redes Sociais</div>
       <div class="post-desc">Cloudflare lancou o /script do Browser Run em 20 de novembro de 2026: uma chamada de API roda seu codigo Playwright, mas a sessao fica aberta e cobra.</div>
     </li>
-          <li>
+    <li>
       <a href="/pt/blog/search-result-redirects-cloaking-goto-2026">Redirecionamentos em Resultados de Busca 2026: GOTO e Cloaking</a>
       <div class="post-meta">20 de Novembro, 2026 &middot; Busca e Descoberta</div>
       <div class="post-desc">O GOTO do Google e o cloaking do Brave quebraram a raspagem de resultados. O que muda para quem arquiva e por que a busca paga por requisicao.</div>
     </li>
-    
     <li>
       <a href="/pt/blog/coalizao-spur-telemetria-conteudo-2026">Coalizao SPUR 2026: Telemetria de Conteudo para Publicadores</a>
       <div class="post-meta">19 de Novembro, 2026 &middot; 11 min de leitura &middot; An&aacute;lise do Setor</div>
@@ -109,30 +127,30 @@
       <div class="post-desc">A ferramenta Clip do X paga tanto o clipper quanto o criador original. Aprenda a regra de 5-60 segundos e o requisito de Original Content Rewards.</div>
     </li>
     <li>
-        <a href="/pt/blog/medium-tk-camada-rascunho-proveniencia-2026">Medium TK 2026: Rascunhos Privados e Proveniencia de IA</a>
-        <div class="post-meta">10 de Novembro, 2026 &middot; 10 min de leitura &middot; Ferramentas de Redes Sociais</div>
-        <div class="post-desc">A Medium lancou o TK em novembro de 2026: app de escrita privado e gratuito, IA no editor, exportacao em Markdown e notas de proveniencia.</div>
-      </li>
+      <a href="/pt/blog/medium-tk-camada-rascunho-proveniencia-2026">Medium TK 2026: Rascunhos Privados e Proveniencia de IA</a>
+      <div class="post-meta">10 de Novembro, 2026 &middot; 10 min de leitura &middot; Ferramentas de Redes Sociais</div>
+      <div class="post-desc">A Medium lancou o TK em novembro de 2026: app de escrita privado e gratuito, IA no editor, exportacao em Markdown e notas de proveniencia.</div>
+    </li>
     <li>
-        <a href="/pt/blog/bluesky-arquivo-posts-2026">Arquivo Bluesky 2026: <span>4 Formas de Salvar Posts AT Protocol</span></a>
-        <div class="post-meta">2 de Novembro, 2026 &middot; 9 min de leitura &middot; Ferramentas de Redes Sociais</div>
-        <div class="post-desc">Bluesky não tem exportação nativa. Veja 4 formas comprovadas de salvar posts e threads do Bluesky em 2026 — API, Jetstream, CAR e ferramentas.</div>
-      </li>
+      <a href="/pt/blog/bluesky-arquivo-posts-2026">Arquivo Bluesky 2026: <span>4 Formas de Salvar Posts AT Protocol</span></a>
+      <div class="post-meta">2 de Novembro, 2026 &middot; 9 min de leitura &middot; Ferramentas de Redes Sociais</div>
+      <div class="post-desc">Bluesky não tem exportação nativa. Veja 4 formas comprovadas de salvar posts e threads do Bluesky em 2026 — API, Jetstream, CAR e ferramentas.</div>
+    </li>
     <li>
-        <a href="/pt/blog/x-articles-vs-instagram-video-longo-guerra-plataformas-2026">X Articles vs Instagram: <span>Guerra de Conteúdo 2026</span></a>
-        <div class="post-meta">1 de Novembro, 2026 &middot; 9 min de leitura &middot; Análise Setorial</div>
-        <div class="post-desc">Instagram paga seis dígitos a criadores por vídeos horizontais de 90 minutos e X libera lead gen ads. A guerra de conteúdo longo em 2026.</div>
-      </li>
+      <a href="/pt/blog/x-articles-vs-instagram-video-longo-guerra-plataformas-2026">X Articles vs Instagram: <span>Guerra de Conteúdo 2026</span></a>
+      <div class="post-meta">1 de Novembro, 2026 &middot; 9 min de leitura &middot; Análise Setorial</div>
+      <div class="post-desc">Instagram paga seis dígitos a criadores por vídeos horizontais de 90 minutos e X libera lead gen ads. A guerra de conteúdo longo em 2026.</div>
+    </li>
     <li>
       <a href="/pt/blog/discord-servidores-publicos-indexacao-google-conteudo-social-2026">Servidores Públicos do Discord Agora São Buscáveis</a>
       <div class="post-meta">31 de Outubro, 2026</div>
       <div class="post-desc">Discord abre 63.000+ servidores para páginas públicas e indexação pelo Google a partir de dezembro de 2026. O que significa para arquivamento de conteúdo.</div>
     </li>
     <li>
-        <a href="/pt/blog/octoverse-2026-pull-requests-roteadas-agentes-conteudo-social-2026">Octoverse 2026: <span>40% dos PRs agora são redigidos por agentes</span></a>
-        <div class="post-meta">30 de Outubro de 2026 &middot; 10 min de leitura &middot; Análise do Setor</div>
-        <div class="post-desc">GitHub Octoverse 2026: 17,9 bilhões de commits, mais de 40% dos PRs redigidos por agentes de IA. O que conteúdo social redigido por agentes significa para times de X, Bluesky e LinkedIn.</div>
-      </li>
+      <a href="/pt/blog/octoverse-2026-pull-requests-roteadas-agentes-conteudo-social-2026">Octoverse 2026: <span>40% dos PRs agora são redigidos por agentes</span></a>
+      <div class="post-meta">30 de Outubro de 2026 &middot; 10 min de leitura &middot; Análise do Setor</div>
+      <div class="post-desc">GitHub Octoverse 2026: 17,9 bilhões de commits, mais de 40% dos PRs redigidos por agentes de IA. O que conteúdo social redigido por agentes significa para times de X, Bluesky e LinkedIn.</div>
+    </li>
     <li>
       <a href="/pt/blog/x-articles-platform-update-seo-metadata-longform-2026">Atualização da Plataforma X Articles: Metadados SEO e Prioridade para Longos (2026)</a>
       <div class="post-meta">17 de outubro de 2026 &middot; Atualização de Plataforma</div>
@@ -149,279 +167,485 @@
       <div class="post-desc">X Articles ganhou áudio em 2026. Aprenda como exportar posts longos do X como Markdown + transcrições de áudio com fluxo de trabalho threadgrab.</div>
     </li>
     <li>
-        <a href="/pt/blog/bluesky-long-form-x-articles-linkedin-newsletter-comparacao-2026">Bluesky Long-Form vs X Articles vs LinkedIn Newsletter: <span>Qual vence em 2026?</span></a>
-        <div class="post-meta">17 de Setembro, 2026 &middot; 11 min de leitura &middot; Comparação</div>
-        <div class="post-desc">Três produtos de formato longo, três públicos diferentes. Bluesky Long-Form, X Articles e LinkedIn Newsletter em tamanho, monetização, alcance e arquivo.</div>
-      </li>
+      <a href="/pt/blog/bluesky-long-form-x-articles-linkedin-newsletter-comparacao-2026">Bluesky Long-Form vs X Articles vs LinkedIn Newsletter: <span>Qual vence em 2026?</span></a>
+      <div class="post-meta">17 de Setembro, 2026 &middot; 11 min de leitura &middot; Comparação</div>
+      <div class="post-desc">Três produtos de formato longo, três públicos diferentes. Bluesky Long-Form, X Articles e LinkedIn Newsletter em tamanho, monetização, alcance e arquivo.</div>
+    </li>
     <li>
-        <a href="/pt/blog/cloudflare-workers-autorizacao-granular-agente-2026">Cloudflare Workers 2026: <span>Autorização Granular para Agentes</span></a>
-        <div class="post-meta">16 de Setembro, 2026 &middot; 9 min de leitura &middot; Tutorial</div>
-        <div class="post-desc">Cloudflare lança quatro papéis com escopo por Worker para que agentes e tokens CI só recebam o acesso necessário. Receita para arquivo social.</div>
-      </li>
+      <a href="/pt/blog/cloudflare-workers-autorizacao-granular-agente-2026">Cloudflare Workers 2026: <span>Autorização Granular para Agentes</span></a>
+      <div class="post-meta">16 de Setembro, 2026 &middot; 9 min de leitura &middot; Tutorial</div>
+      <div class="post-desc">Cloudflare lança quatro papéis com escopo por Worker para que agentes e tokens CI só recebam o acesso necessário. Receita para arquivo social.</div>
+    </li>
     <li>
-        <a href="/pt/blog/google-ai-mode-pagamento-editora-piloto-2026">Google AI Mode 2026: <span>Piloto de IA Paga Editoras</span></a>
-        <div class="post-meta">15 de Setembro, 2026 &middot; 9 min de leitura &middot; Análise</div>
-        <div class="post-desc">Google paga editoras quando o conteúdo forma respostas do Gemini e AI Overviews. Como funciona o painel do Search Console e o que muda para arquivos sociais.</div>
-      </li>
+      <a href="/pt/blog/google-ai-mode-pagamento-editora-piloto-2026">Google AI Mode 2026: <span>Piloto de IA Paga Editoras</span></a>
+      <div class="post-meta">15 de Setembro, 2026 &middot; 9 min de leitura &middot; Análise</div>
+      <div class="post-desc">Google paga editoras quando o conteúdo forma respostas do Gemini e AI Overviews. Como funciona o painel do Search Console e o que muda para arquivos sociais.</div>
+    </li>
     <li>
-        <a href="/pt/blog/show-hn-markdown-convert-format-tools-2026">Show HN: 6 Ferramentas Markdown-para-Formato <span>para Ficar de Olho (2026)</span></a>
-        <div class="post-meta">14 de Setembro de 2026 &middot; 10 min de leitura &middot; Roundup</div>
-        <div class="post-desc">Seis ferramentas Markdown do Show HN 2026: decks Slidev, e-mail HTML, PowerPoint, livros KDP e qualquer-coisa-para-Markdown. Escolhas e tradeoffs.</div>
-      </li>
+      <a href="/pt/blog/show-hn-markdown-convert-format-tools-2026">Show HN: 6 Ferramentas Markdown-para-Formato <span>para Ficar de Olho (2026)</span></a>
+      <div class="post-meta">14 de Setembro de 2026 &middot; 10 min de leitura &middot; Roundup</div>
+      <div class="post-desc">Seis ferramentas Markdown do Show HN 2026: decks Slidev, e-mail HTML, PowerPoint, livros KDP e qualquer-coisa-para-Markdown. Escolhas e tradeoffs.</div>
+    </li>
     <li>
-        <a href="/pt/blog/gpt-live-1-voice-session-archive-2026">Voz do GPT-Live 1 2026: <span>Arquive o Que a Chamada Deixa</span></a>
-        <div class="post-meta">13 de Setembro de 2026 &middot; 10 min read &middot; An&aacute;lise</div>
-        <div class="post-desc">A OpenAI cobra US$ 0,05 por minuto pelo GPT-Live 1. O que uma chamada ao vivo deixa para trás e como manter um registro duradouro.</div>
-      </li>
+      <a href="/pt/blog/gpt-live-1-voice-session-archive-2026">Voz do GPT-Live 1 2026: <span>Arquive o Que a Chamada Deixa</span></a>
+      <div class="post-meta">13 de Setembro de 2026 &middot; 10 min read &middot; An&aacute;lise</div>
+      <div class="post-desc">A OpenAI cobra US$ 0,05 por minuto pelo GPT-Live 1. O que uma chamada ao vivo deixa para trás e como manter um registro duradouro.</div>
+    </li>
     <li>
-        <a href="/pt/blog/marginal-markdown-editor-coding-agents-2026">Marginal 2026: <span>Editor Markdown Feito Para Coding Agents</span></a>
-        <div class="post-meta">12 de Setembro de 2026 &middot; 8 min read &middot; Análise</div>
-        <div class="post-desc">O Marginal encontra os CLAUDE.md, AGENTS.md e skills que guiam seu coding agent. Por que arquivos de instrução viraram material de arquivo.</div>
-      </li>
+      <a href="/pt/blog/marginal-markdown-editor-coding-agents-2026">Marginal 2026: <span>Editor Markdown Feito Para Coding Agents</span></a>
+      <div class="post-meta">12 de Setembro de 2026 &middot; 8 min read &middot; Análise</div>
+      <div class="post-desc">O Marginal encontra os CLAUDE.md, AGENTS.md e skills que guiam seu coding agent. Por que arquivos de instrução viraram material de arquivo.</div>
+    </li>
     <li>
-        <a href="/pt/blog/crowdtangle-void-arbiter-public-archive-2026">Vazio do CrowdTangle 2026: <span>Arbiter vs Arquivos Públicos</span></a>
-        <div class="post-meta">11 de Setembro de 2026 &middot; 12 min de leitura &middot; Análise</div>
-        <div class="post-desc">A Meta encerrou o CrowdTangle em 2024. O Arbiter preenche a lacuna com IA. Por que arquivar conversas públicas você mesmo ainda importa.</div>
-      </li>
+      <a href="/pt/blog/crowdtangle-void-arbiter-public-archive-2026">Vazio do CrowdTangle 2026: <span>Arbiter vs Arquivos Públicos</span></a>
+      <div class="post-meta">11 de Setembro de 2026 &middot; 12 min de leitura &middot; Análise</div>
+      <div class="post-desc">A Meta encerrou o CrowdTangle em 2024. O Arbiter preenche a lacuna com IA. Por que arquivar conversas públicas você mesmo ainda importa.</div>
+    </li>
     <li>
-        <a href="/pt/blog/muse-band-handle-handover-meta-ai-2026">Banda Muse Perde Handle @muse para IA da Meta 2026: <span>Seu Nome</span></a>
-        <div class="post-meta">10 de Setembro, 2026 &middot; 8 min de leitura &middot; Notícias</div>
-        <div class="post-desc">O agente Muse, da Meta, assumiu os handles @muse de uma banda britânica. O que isso significa para o seu arquivo social.</div>
-      </li>
+      <a href="/pt/blog/muse-band-handle-handover-meta-ai-2026">Banda Muse Perde Handle @muse para IA da Meta 2026: <span>Seu Nome</span></a>
+      <div class="post-meta">10 de Setembro, 2026 &middot; 8 min de leitura &middot; Notícias</div>
+      <div class="post-desc">O agente Muse, da Meta, assumiu os handles @muse de uma banda britânica. O que isso significa para o seu arquivo social.</div>
+    </li>
     <li>
-        <a href="/pt/blog/nitter-xcancel-back-online-2026">Nitter e XCancel Voltaram em 2026: A Reversão do C&amp;D</a>
-        <div class="post-meta">9 de Setembro de 2026 &middot; 9 min de leitura &middot; Notícias</div>
-        <div class="post-desc">Uma semana após o cease-and-desist da X Corp, Nitter e XCancel voltaram ao ar após aconselhamento jurídico, com mais instâncias que antes.</div>
-      </li>
+      <a href="/pt/blog/nitter-xcancel-back-online-2026">Nitter e XCancel Voltaram em 2026: A Reversão do C&amp;D</a>
+      <div class="post-meta">9 de Setembro de 2026 &middot; 9 min de leitura &middot; Notícias</div>
+      <div class="post-desc">Uma semana após o cease-and-desist da X Corp, Nitter e XCancel voltaram ao ar após aconselhamento jurídico, com mais instâncias que antes.</div>
+    </li>
     <li>
-        <a href="/pt/blog/australia-algorithm-opt-out-social-archive-2026">Austrália: Opt-Out de Algoritmo 2026 para Arquivo</a>
-        <div class="post-meta">8 de Setembro de 2026 &middot; 5 min de leitura &middot; Guia</div>
-        <div class="post-desc">Projeto de lei australiano permitiria desligar feeds algorítmicos no Meta, Google e TikTok. Por que o modo do feed importa agora para o que você salva.</div>
-      </li>
+      <a href="/pt/blog/australia-algorithm-opt-out-social-archive-2026">Austrália: Opt-Out de Algoritmo 2026 para Arquivo</a>
+      <div class="post-meta">8 de Setembro de 2026 &middot; 5 min de leitura &middot; Guia</div>
+      <div class="post-desc">Projeto de lei australiano permitiria desligar feeds algorítmicos no Meta, Google e TikTok. Por que o modo do feed importa agora para o que você salva.</div>
+    </li>
     <li>
-        <a href="/pt/blog/markflowy-long-document-markdown-editor-2026">MarkFlowy v0.100: Editor Markdown Reformulado para Documentos Longos 2026</a>
-        <div class="post-meta">7 de Setembro de 2026 &middot; 9 min de leitura &middot; Fluxo</div>
-        <div class="post-desc">MarkFlowy v0.100.0 reconstruiu o núcleo do editor e abre Markdown de 2 MB em ~1s. Onde ele se encaixa em um pipeline threadgrab-para-editor para arquivos longos de X Articles e Bluesky.</div>
-      </li>
+      <a href="/pt/blog/markflowy-long-document-markdown-editor-2026">MarkFlowy v0.100: Editor Markdown Reformulado para Documentos Longos 2026</a>
+      <div class="post-meta">7 de Setembro de 2026 &middot; 9 min de leitura &middot; Fluxo</div>
+      <div class="post-desc">MarkFlowy v0.100.0 reconstruiu o núcleo do editor e abre Markdown de 2 MB em ~1s. Onde ele se encaixa em um pipeline threadgrab-para-editor para arquivos longos de X Articles e Bluesky.</div>
+    </li>
     <li>
-        <a href="/pt/blog/tweet-app-new-twitter-rebrand-2026">Tweet.app 2026: A Nova Batalha Pelo Nome do Passarinho</a>
-        <div class="post-meta">6 de Setembro de 2026 &middot; 9 min read &middot; Notícias</div>
-        <div class="post-desc">A X venceu o nome Twitter no tribunal, mas perdeu tweet e o passarinho. O Tweet.app surge das marcas abandonadas.</div>
-      </li>
+      <a href="/pt/blog/tweet-app-new-twitter-rebrand-2026">Tweet.app 2026: A Nova Batalha Pelo Nome do Passarinho</a>
+      <div class="post-meta">6 de Setembro de 2026 &middot; 9 min read &middot; Notícias</div>
+      <div class="post-desc">A X venceu o nome Twitter no tribunal, mas perdeu tweet e o passarinho. O Tweet.app surge das marcas abandonadas.</div>
+    </li>
     <li>
-        <a href="/pt/blog/mrdown-ai-rewrite-diff-verify-2026">MRDown 2026: Verifique Redações de IA Antes de Republicar</a>
-        <div class="post-meta">5 de Setembro de 2026 &middot; 9 min read &middot; Workflow</div>
-        <div class="post-desc">MRDown faz o diff do Markdown que a IA reescreveu. No fluxo capturar-reescrever-republicar, é a verificação contra desvio de sentido antes de publicar.</div>
-      </li>
+      <a href="/pt/blog/mrdown-ai-rewrite-diff-verify-2026">MRDown 2026: Verifique Redações de IA Antes de Republicar</a>
+      <div class="post-meta">5 de Setembro de 2026 &middot; 9 min read &middot; Workflow</div>
+      <div class="post-desc">MRDown faz o diff do Markdown que a IA reescreveu. No fluxo capturar-reescrever-republicar, é a verificação contra desvio de sentido antes de publicar.</div>
+    </li>
     <li>
-        <a href="/pt/blog/nitter-xcancel-encerramento-leitor-2026">Nitter XCancel 2026: X Elimina Leitores Anônimos do Tweet</a>
-        <div class="post-meta">2 de Setembro, 2026 &middot; 9 min de leitura &middot; Notícias</div>
-        <div class="post-desc">X Corp C&amp;D no Nitter e XCancel em 24 de agosto de 2026. Ambos offline. O que isso significa para arquivos X.</div>
-      </li>
+      <a href="/pt/blog/nitter-xcancel-encerramento-leitor-2026">Nitter XCancel 2026: X Elimina Leitores Anônimos do Tweet</a>
+      <div class="post-meta">2 de Setembro, 2026 &middot; 9 min de leitura &middot; Notícias</div>
+      <div class="post-desc">X Corp C&amp;D no Nitter e XCancel em 24 de agosto de 2026. Ambos offline. O que isso significa para arquivos X.</div>
+    </li>
     <li>
-        <a href="/pt/blog/bluesky-opt-out-algoritmico-arquivo-2026">Opt-Out Algorítmico Bluesky 2026: Implicações para Arquivos</a>
-        <div class="post-meta">1 de Setembro, 2026 &middot; 9 min de leitura &middot; Privacidade</div>
-        <div class="post-desc">Opt-out do Bluesky (27/ago) oculta posts do Discover para não-seguidores. Como a preferência AT Protocol muda o que um arquivo X/Bluesky captura.</div>
-      </li>
+      <a href="/pt/blog/bluesky-opt-out-algoritmico-arquivo-2026">Opt-Out Algorítmico Bluesky 2026: Implicações para Arquivos</a>
+      <div class="post-meta">1 de Setembro, 2026 &middot; 9 min de leitura &middot; Privacidade</div>
+      <div class="post-desc">Opt-out do Bluesky (27/ago) oculta posts do Discover para não-seguidores. Como a preferência AT Protocol muda o que um arquivo X/Bluesky captura.</div>
+    </li>
     <li>
-        <a href="/pt/blog/vertex-vs-karakeep-arquivador-pessoal-2026">Vertex vs Karakeep 2026: Nova Onda de Arquivadores Pessoais</a>
-        <div class="post-meta">31 de Agosto, 2026 &middot; 9 min de leitura &middot; Panorama</div>
-        <div class="post-desc">Vertex (Show HN 27 ago 2026) e Karakeep (28K+ estrelas) lideram nova onda 2026 de arquivadores pessoais. Onde entram os arquivos públicos.</div>
-      </li>
+      <a href="/pt/blog/vertex-vs-karakeep-arquivador-pessoal-2026">Vertex vs Karakeep 2026: Nova Onda de Arquivadores Pessoais</a>
+      <div class="post-meta">31 de Agosto, 2026 &middot; 9 min de leitura &middot; Panorama</div>
+      <div class="post-desc">Vertex (Show HN 27 ago 2026) e Karakeep (28K+ estrelas) lideram nova onda 2026 de arquivadores pessoais. Onde entram os arquivos públicos.</div>
+    </li>
     <li>
-        <a href="/pt/blog/google-site-reputation-policy-archive-x-2026">Google Site Reputation 2026: Efeitos em Sites de Arquivo do X</a>
-        <div class="post-meta">30 de Agosto de 2026 &middot; 9 min de leitura &middot; Guia</div>
-        <div class="post-desc">Atualização Site Reputation do Google (28 ago 2026) mira hospedagem de terceiros para ranking. Como sites de arquivo do X devem responder.</div>
-      </li>
+      <a href="/pt/blog/google-site-reputation-policy-archive-x-2026">Google Site Reputation 2026: Efeitos em Sites de Arquivo do X</a>
+      <div class="post-meta">30 de Agosto de 2026 &middot; 9 min de leitura &middot; Guia</div>
+      <div class="post-desc">Atualização Site Reputation do Google (28 ago 2026) mira hospedagem de terceiros para ranking. Como sites de arquivo do X devem responder.</div>
+    </li>
     <li>
-        <a href="/pt/blog/skilldocs-threadgrab-markdown-collab-loop-2026">Skilldocs 2026: A Camada Colaborativa que Faltava no Seu Arquivo</a>
-        <div class="post-meta">29 de Agosto, 2026 &middot; 7 min de leitura &middot; Workflow</div>
-        <div class="post-desc">Skilldocs (lançado 12 ago 2026) fecha o ciclo X para Markdown para agente. Servidor MCP ao vivo, CRDT, OAuth. Como se encaixa com threadgrab.</div>
-      </li>
+      <a href="/pt/blog/skilldocs-threadgrab-markdown-collab-loop-2026">Skilldocs 2026: A Camada Colaborativa que Faltava no Seu Arquivo</a>
+      <div class="post-meta">29 de Agosto, 2026 &middot; 7 min de leitura &middot; Workflow</div>
+      <div class="post-desc">Skilldocs (lançado 12 ago 2026) fecha o ciclo X para Markdown para agente. Servidor MCP ao vivo, CRDT, OAuth. Como se encaixa com threadgrab.</div>
+    </li>
     <li>
-        <a href="/pt/blog/tweet-md-stable-archive-landscape-2026">Tweet.md Estável 2026: Quando Nada Mudou, o que Aprendemos?</a>
-        <div class="post-meta">28 de Agosto, 2026 &middot; 8 min de leitura &middot; Cenário</div>
-        <div class="post-desc">Tweet.md está em silêncio desde maio de 2026. Retrospecto do cenário: onde X-para-Markdown está, quando tweet.md serve, onde ThreadGrab cobre o resto.</div>
-      </li>
+      <a href="/pt/blog/tweet-md-stable-archive-landscape-2026">Tweet.md Estável 2026: Quando Nada Mudou, o que Aprendemos?</a>
+      <div class="post-meta">28 de Agosto, 2026 &middot; 8 min de leitura &middot; Cenário</div>
+      <div class="post-desc">Tweet.md está em silêncio desde maio de 2026. Retrospecto do cenário: onde X-para-Markdown está, quando tweet.md serve, onde ThreadGrab cobre o resto.</div>
+    </li>
     <li>
-        <a href="/pt/blog/claude-in-chrome-browser-agent-2026">Claude no Chrome 2026: Captura de Conteúdo com Agente de Navegador</a>
-        <div class="post-meta">27 de Agosto, 2026 &middot; 9 min de leitura &middot; Guia</div>
-        <div class="post-desc">A Anthropic liberou o Claude no Chrome (GA) em 26/08/2026. Como o agente automatiza a captura de conteúdo e alimenta seu arquivo X.</div>
-      </li>
+      <a href="/pt/blog/claude-in-chrome-browser-agent-2026">Claude no Chrome 2026: Captura de Conteúdo com Agente de Navegador</a>
+      <div class="post-meta">27 de Agosto, 2026 &middot; 9 min de leitura &middot; Guia</div>
+      <div class="post-desc">A Anthropic liberou o Claude no Chrome (GA) em 26/08/2026. Como o agente automatiza a captura de conteúdo e alimenta seu arquivo X.</div>
+    </li>
     <li>
-        <a href="/pt/blog/rastrear-x-posts-google-search-console-2026">Posts do X no Google Search Console 2026: Platform Properties</a>
-        <div class="post-meta">26 de Agosto, 2026 &middot; 10 min de leitura &middot; Guia</div>
-        <div class="post-desc">O Google tornou as platform properties do Search Console globais em 29 de julho de 2026 — rastreando posts do X, Instagram, TikTok e YouTube. Meça e arquive seus posts do X.</div>
-      </li>
+      <a href="/pt/blog/rastrear-x-posts-google-search-console-2026">Posts do X no Google Search Console 2026: Platform Properties</a>
+      <div class="post-meta">26 de Agosto, 2026 &middot; 10 min de leitura &middot; Guia</div>
+      <div class="post-desc">O Google tornou as platform properties do Search Console globais em 29 de julho de 2026 — rastreando posts do X, Instagram, TikTok e YouTube. Meça e arquive seus posts do X.</div>
+    </li>
     <li>
-        <a href="/pt/blog/claude-skills-api-threadgrab-arquivo-x-2026">Claude Skills API + ThreadGrab: Skill de Arquivo do X</a>
-        <div class="post-meta">25 de Agosto, 2026 &middot; 8 min de leitura &middot; Guia</div>
-        <div class="post-desc">A Skills API da Anthropic saiu do beta em 20 de ago. de 2026. Empacote o endpoint de arquivo do X do ThreadGrab como um Claude Skill reutilizável com versionamento e o sandbox de code execution.</div>
-      </li>
+      <a href="/pt/blog/claude-skills-api-threadgrab-arquivo-x-2026">Claude Skills API + ThreadGrab: Skill de Arquivo do X</a>
+      <div class="post-meta">25 de Agosto, 2026 &middot; 8 min de leitura &middot; Guia</div>
+      <div class="post-desc">A Skills API da Anthropic saiu do beta em 20 de ago. de 2026. Empacote o endpoint de arquivo do X do ThreadGrab como um Claude Skill reutilizável com versionamento e o sandbox de code execution.</div>
+    </li>
     <li>
-        <a href="/pt/blog/cf-browser-run-concorrencia-throughput-threadgrab-2026">CF Browser Run Concorrência 2026: Throughput do ThreadGrab Dobra</a>
-        <div class="post-meta">24 de Agosto, 2026 &middot; 7 min de leitura &middot; Guia</div>
-        <div class="post-desc">Cloudflare elevou os limites padrão do Browser Run para 200 navegadores concorrentes e 3 inicializações/s em 20 de ago, 2026. Como o ThreadGrab transforma os novos tetos em throughput real de arquivo.</div>
-      </li>
+      <a href="/pt/blog/cf-browser-run-concorrencia-throughput-threadgrab-2026">CF Browser Run Concorrência 2026: Throughput do ThreadGrab Dobra</a>
+      <div class="post-meta">24 de Agosto, 2026 &middot; 7 min de leitura &middot; Guia</div>
+      <div class="post-desc">Cloudflare elevou os limites padrão do Browser Run para 200 navegadores concorrentes e 3 inicializações/s em 20 de ago, 2026. Como o ThreadGrab transforma os novos tetos em throughput real de arquivo.</div>
+    </li>
     <li>
-        <a href="/pt/blog/panache-lint-markdown-thread-x-2026">Panache para Threads do X 2026: Formate e Audite o Markdown Capturado</a>
-        <div class="post-meta">23 de Agosto, 2026 &middot; 8 min de leitura &middot; Guia</div>
-        <div class="post-desc">O formatador + linter de Markdown Panache transforma threads do X capturados em fonte limpa e republicável. Junte ao ThreadGrab: capture, formate, audite, republicue.</div>
-      </li>
+      <a href="/pt/blog/panache-lint-markdown-thread-x-2026">Panache para Threads do X 2026: Formate e Audite o Markdown Capturado</a>
+      <div class="post-meta">23 de Agosto, 2026 &middot; 8 min de leitura &middot; Guia</div>
+      <div class="post-desc">O formatador + linter de Markdown Panache transforma threads do X capturados em fonte limpa e republicável. Junte ao ThreadGrab: capture, formate, audite, republicue.</div>
+    </li>
     <li>
-        <a href="/pt/blog/x-para-linkedin-newsletter-reaproveitar-2026">X para LinkedIn Newsletter 2026: Guia do "Jornal de Negócios"</a>
-        <div class="post-meta">21 de Agosto, 2026 &middot; 9 min de leitura &middot; Guia</div>
-        <div class="post-desc">O LinkedIn está se tornando o jornal de negócios de 2026. Reaproveite threads do X em edições limpas de Newsletter com um fluxo construído em torno do ThreadGrab.</div>
-      </li>
+      <a href="/pt/blog/x-para-linkedin-newsletter-reaproveitar-2026">X para LinkedIn Newsletter 2026: Guia do "Jornal de Negócios"</a>
+      <div class="post-meta">21 de Agosto, 2026 &middot; 9 min de leitura &middot; Guia</div>
+      <div class="post-desc">O LinkedIn está se tornando o jornal de negócios de 2026. Reaproveite threads do X em edições limpas de Newsletter com um fluxo construído em torno do ThreadGrab.</div>
+    </li>
     <li>
-        <a href="/pt/blog/notula-markdown-ai-agents-2026">Notula 2026: Markdown Editado por Humanos para seus Agentes de IA</a>
-        <div class="post-meta">20 de Agosto, 2026 &middot; 8 min de leitura &middot; Guia</div>
-        <div class="post-desc">Notula é um editor WYSIWYG de Markdown para docs as code. Veja por que Markdown limpo e editado por humanos ajuda agentes de IA a ler seu arquivo, e como o ThreadGrab alimenta isso.</div>
-      </li>
+      <a href="/pt/blog/notula-markdown-ai-agents-2026">Notula 2026: Markdown Editado por Humanos para seus Agentes de IA</a>
+      <div class="post-meta">20 de Agosto, 2026 &middot; 8 min de leitura &middot; Guia</div>
+      <div class="post-desc">Notula é um editor WYSIWYG de Markdown para docs as code. Veja por que Markdown limpo e editado por humanos ajuda agentes de IA a ler seu arquivo, e como o ThreadGrab alimenta isso.</div>
+    </li>
     <li>
-        <a href="/pt/blog/x-articles-ai-native-composer-2026">Compositor X Articles IA-Nativo 2026: Grok no Editor Long-Form</a>
-        <div class="post-meta">19 de Agosto, 2026 &middot; 8 min de leitura &middot; Guia</div>
-        <div class="post-desc">O X Articles virou IA-nativo em 2026 sem alarde. Veja o que as sugestões do Grok, os títulos inteligentes e a reescrita inline significam para criadores e para ferramentas que arquivam X Articles.</div>
-      </li>
+      <a href="/pt/blog/x-articles-ai-native-composer-2026">Compositor X Articles IA-Nativo 2026: Grok no Editor Long-Form</a>
+      <div class="post-meta">19 de Agosto, 2026 &middot; 8 min de leitura &middot; Guia</div>
+      <div class="post-desc">O X Articles virou IA-nativo em 2026 sem alarde. Veja o que as sugestões do Grok, os títulos inteligentes e a reescrita inline significam para criadores e para ferramentas que arquivam X Articles.</div>
+    </li>
     <li>
-          <a href="/pt/blog/x-postagens-pagas-arquivo-2026">Posts Pagos no X 2026: Arquivando o que é Público</a>
-          <div class="post-meta">16 de Agosto, 2026 &middot; 8 min de leitura &middot; Guia</div>
-          <div class="post-desc">O X está colocando mais posts atrás de assinaturas. Guarde as threads públicas que ainda existem em Markdown antes que criadores cobrem pelo resto.</div>
-        </li>
+      <a href="/pt/blog/x-postagens-pagas-arquivo-2026">Posts Pagos no X 2026: Arquivando o que é Público</a>
+      <div class="post-meta">16 de Agosto, 2026 &middot; 8 min de leitura &middot; Guia</div>
+      <div class="post-desc">O X está colocando mais posts atrás de assinaturas. Guarde as threads públicas que ainda existem em Markdown antes que criadores cobrem pelo resto.</div>
+    </li>
     <li>
-          <a href="/pt/blog/limpeza-arquivo-x-twitter-2026">Limpeza de Arquivo do X 2026: Guarde o Essencial</a>
-          <div class="post-meta">15 de Agosto, 2026 &middot; 8 min de leitura &middot; Guia</div>
-          <div class="post-desc">Limpe seu arquivo do X ou Twitter sem perder seu melhor conteúdo — preserve as threads que importam como Markdown antes de apagar em massa.</div>
-        </li>
+      <a href="/pt/blog/limpeza-arquivo-x-twitter-2026">Limpeza de Arquivo do X 2026: Guarde o Essencial</a>
+      <div class="post-meta">15 de Agosto, 2026 &middot; 8 min de leitura &middot; Guia</div>
+      <div class="post-desc">Limpe seu arquivo do X ou Twitter sem perder seu melhor conteúdo — preserve as threads que importam como Markdown antes de apagar em massa.</div>
+    </li>
     <li>
-          <a href="/pt/blog/bluesky-declinio-aplicativo-pivotal-protocolo-2026">Declínio do App Bluesky 2026: Pivô para o Protocolo</a>
-          <div class="post-meta">14 de Agosto, 2026 &middot; 8 min de leitura &middot; Guia</div>
-          <div class="post-desc">O app do Bluesky encolhe (queda de 52% desde o pico) enquanto pivota para o AT Protocol. Arquive threads públicas como Markdown.</div>
-        </li>
+      <a href="/pt/blog/bluesky-declinio-aplicativo-pivotal-protocolo-2026">Declínio do App Bluesky 2026: Pivô para o Protocolo</a>
+      <div class="post-meta">14 de Agosto, 2026 &middot; 8 min de leitura &middot; Guia</div>
+      <div class="post-desc">O app do Bluesky encolhe (queda de 52% desde o pico) enquanto pivota para o AT Protocol. Arquive threads públicas como Markdown.</div>
+    </li>
     <li>
-          <a href="/pt/blog/x-comunidades-encerradas-xchat-grupos-2026">Encerramento das Comunidades do X 2026: XChat Substitui Grupos Públicos</a>
-          <div class="post-meta">13 de Agosto, 2026 &middot; 9 min de leitura &middot; Guia</div>
-          <div class="post-desc">O X encerrou as Comunidades públicas e levou o chat para o XChat, um app privado. Salve threads públicas como Markdown antes que sumam em chats privados.</div>
-        </li>
+      <a href="/pt/blog/x-comunidades-encerradas-xchat-grupos-2026">Encerramento das Comunidades do X 2026: XChat Substitui Grupos Públicos</a>
+      <div class="post-meta">13 de Agosto, 2026 &middot; 9 min de leitura &middot; Guia</div>
+      <div class="post-desc">O X encerrou as Comunidades públicas e levou o chat para o XChat, um app privado. Salve threads públicas como Markdown antes que sumam em chats privados.</div>
+    </li>
     <li>
-          <a href="/pt/blog/x-traducao-automatica-grok-multilingue-2026">Auto-Translate do X 2026: Grok Impulsiona Threads Multilíngues</a>
-          <div class="post-meta">12 de Agosto, 2026 &middot; 9 min de leitura &middot; Guia</div>
-          <div class="post-desc">O X está lançando o auto-translate com Grok no mundo todo. Saiba como ler qualquer thread no seu idioma, manter o original e arquivá-lo em Markdown.</div>
-        </li>
+      <a href="/pt/blog/x-traducao-automatica-grok-multilingue-2026">Auto-Translate do X 2026: Grok Impulsiona Threads Multilíngues</a>
+      <div class="post-meta">12 de Agosto, 2026 &middot; 9 min de leitura &middot; Guia</div>
+      <div class="post-desc">O X está lançando o auto-translate com Grok no mundo todo. Saiba como ler qualquer thread no seu idioma, manter o original e arquivá-lo em Markdown.</div>
+    </li>
     <li>
-          <a href="/pt/blog/bluesky-ocultar-reposts-curar-feed-2026">Como Ocultar Reposts no Bluesky 2026: Cure um Feed Limpo</a>
-          <div class="post-meta">11 de Agosto, 2026 &middot; 9 min de leitura &middot; Guia</div>
-          <div class="post-desc">O Bluesky permite ocultar reposts de usuários específicos. Aprenda o fluxo de curadoria e arquive o que importa como Markdown.</div>
-        </li>
+      <a href="/pt/blog/bluesky-ocultar-reposts-curar-feed-2026">Como Ocultar Reposts no Bluesky 2026: Cure um Feed Limpo</a>
+      <div class="post-meta">11 de Agosto, 2026 &middot; 9 min de leitura &middot; Guia</div>
+      <div class="post-desc">O Bluesky permite ocultar reposts de usuários específicos. Aprenda o fluxo de curadoria e arquive o que importa como Markdown.</div>
+    </li>
     <li>
-          <a href="/pt/blog/bluesky-para-markdown-salvar-posts-2026">Bluesky para Markdown 2026: Salve Posts como Markdown</a>
-          <div class="post-meta">10 de Agosto, 2026 &middot; 10 min de leitura &middot; Guia</div>
-          <div class="post-desc">Salve posts do Bluesky como Markdown em 2026 com a API pública atproto e ferramentas de arquivo para manter uma cópia local durável de seus posts.</div>
-        </li>
+      <a href="/pt/blog/bluesky-para-markdown-salvar-posts-2026">Bluesky para Markdown 2026: Salve Posts como Markdown</a>
+      <div class="post-meta">10 de Agosto, 2026 &middot; 10 min de leitura &middot; Guia</div>
+      <div class="post-desc">Salve posts do Bluesky como Markdown em 2026 com a API pública atproto e ferramentas de arquivo para manter uma cópia local durável de seus posts.</div>
+    </li>
     <li>
-          <a href="/pt/blog/x-recompensas-conteudo-original-fluxo-criador-2026">Recompensas de Conteúdo Original do X 2026: Fluxo do Criador</a>
-          <div class="post-meta">9 de Agosto, 2026 &middot; 9 min de leitura &middot; Guia</div>
-          <div class="post-desc">O X troca o Revenue Sharing por Recompensas de Conteúdo Original: prazos, elegibilidade, regras e um fluxo de arquivo para proteger pagamentos.</div>
-        </li>
+      <a href="/pt/blog/x-recompensas-conteudo-original-fluxo-criador-2026">Recompensas de Conteúdo Original do X 2026: Fluxo do Criador</a>
+      <div class="post-meta">9 de Agosto, 2026 &middot; 9 min de leitura &middot; Guia</div>
+      <div class="post-desc">O X troca o Revenue Sharing por Recompensas de Conteúdo Original: prazos, elegibilidade, regras e um fluxo de arquivo para proteger pagamentos.</div>
+    </li>
     <li>
-          <a href="/pt/blog/x-aba-historico-salvar-arquivo-2026">Aba Histórico do X 2026: Transforme Posts Salvos em Arquivo</a>
-          <div class="post-meta">8 de Agosto, 2026 &middot; 9 min read &middot; Guide</div>
-          <div class="post-desc">A nova aba Histórico do X reúne favoritos, curtidas, vídeos e artigos em um hub privado. Veja como combiná-la com um arquivo Markdown externo para seus salvos durarem.</div>
-        </li>
+      <a href="/pt/blog/x-aba-historico-salvar-arquivo-2026">Aba Histórico do X 2026: Transforme Posts Salvos em Arquivo</a>
+      <div class="post-meta">8 de Agosto, 2026 &middot; 9 min read &middot; Guide</div>
+      <div class="post-desc">A nova aba Histórico do X reúne favoritos, curtidas, vídeos e artigos em um hub privado. Veja como combiná-la com um arquivo Markdown externo para seus salvos durarem.</div>
+    </li>
     <li>
-          <a href="/pt/blog/tweet-md-api-fluxos-llm-2026">API tweet.md para LLMs 2026: 5 Fluxos de Markdown</a>
-          <div class="post-meta">7 de Agosto de 2026 &middot; 9 min de leitura &middot; Guia</div>
-          <div class="post-desc">A tweet.md oferece uma API paga que converte posts, threads e perfis do X em Markdown limpo para pipelines de LLM. Veja os 5 fluxos que realmente compensam.</div>
-        </li>
+      <a href="/pt/blog/tweet-md-api-fluxos-llm-2026">API tweet.md para LLMs 2026: 5 Fluxos de Markdown</a>
+      <div class="post-meta">7 de Agosto de 2026 &middot; 9 min de leitura &middot; Guia</div>
+      <div class="post-desc">A tweet.md oferece uma API paga que converte posts, threads e perfis do X em Markdown limpo para pipelines de LLM. Veja os 5 fluxos que realmente compensam.</div>
+    </li>
     <li>
-          <a href="/pt/blog/bluesky-publicacao-texto-longo-arquivo-2026">Publicação Long-Form no Bluesky 2026: Standard.site + Arquivo</a>
-          <div class="post-meta">6 de Agosto de 2026 &middot; 11 min de leitura &middot; Guia</div>
-          <div class="post-desc">Publique texto longo no Bluesky via AT Protocol Standard.site e arquive posts em Markdown com ThreadGrab. Um fluxo para a Atmosphere em 2026.</div>
-        </li>
+      <a href="/pt/blog/bluesky-publicacao-texto-longo-arquivo-2026">Publicação Long-Form no Bluesky 2026: Standard.site + Arquivo</a>
+      <div class="post-meta">6 de Agosto de 2026 &middot; 11 min de leitura &middot; Guia</div>
+      <div class="post-desc">Publique texto longo no Bluesky via AT Protocol Standard.site e arquive posts em Markdown com ThreadGrab. Um fluxo para a Atmosphere em 2026.</div>
+    </li>
     <li>
-          <a href="/pt/blog/cloudflare-computer-arquivo-social-2026">Cloudflare Computer 2026: Runtime para Arquivos Sociais</a>
-          <div class="post-meta">5 de Agosto de 2026 &middot; 10 min de leitura &middot; Guia</div>
-          <div class="post-desc">Cloudflare Computer dá aos agentes um filesystem durável e runtimes isolate e container sob demanda. Guia 2026 para arquivar X, Bluesky e LinkedIn.</div>
-        </li>
+      <a href="/pt/blog/cloudflare-computer-arquivo-social-2026">Cloudflare Computer 2026: Runtime para Arquivos Sociais</a>
+      <div class="post-meta">5 de Agosto de 2026 &middot; 10 min de leitura &middot; Guia</div>
+      <div class="post-desc">Cloudflare Computer dá aos agentes um filesystem durável e runtimes isolate e container sob demanda. Guia 2026 para arquivar X, Bluesky e LinkedIn.</div>
+    </li>
     <li>
-        <a href="/pt/blog/substack-newsletter-arquivo-rss-2026">Arquivo Newsletter Substack 2026: 5 Métodos via RSS + Markdown</a>
-        <div class="post-meta">4 de Agosto de 2026 &middot; 11 min de leitura &middot; Guia</div>
-        <div class="post-desc">Salve posts do Substack em 2026: 5 métodos de arquivo do RSS nativo ao Markdown multiplataforma. Testado em 4 de agosto nos feeds Platformer e Import AI.</div>
-      </li>
+      <a href="/pt/blog/substack-newsletter-arquivo-rss-2026">Arquivo Newsletter Substack 2026: 5 Métodos via RSS + Markdown</a>
+      <div class="post-meta">4 de Agosto de 2026 &middot; 11 min de leitura &middot; Guia</div>
+      <div class="post-desc">Salve posts do Substack em 2026: 5 métodos de arquivo do RSS nativo ao Markdown multiplataforma. Testado em 4 de agosto nos feeds Platformer e Import AI.</div>
+    </li>
     <li>
-        <a href="/pt/blog/botao-ai-slop-linkedin-arquivo-2026">Botão AI Slop do LinkedIn 2026: Arquivar Denúncias</a>
-        <div class="post-meta">2 de Agosto de 2026 &middot; 9 min de leitura &middot; Guia</div>
-        <div class="post-desc">O botão "Parece AI slop" do LinkedIn 2026 adiciona um sinal de usuário ao arquivo. Capture os quatro sinais de IA em 4 passos com threadgrab.</div>
-      </li>
+      <a href="/pt/blog/threads-meta-arquivar-2026">Arquivamento Threads Meta 2026: 5 Métodos para Salvar Posts, Respostas e Mídia</a>
+      <div class="post-meta">3 de Agosto de 2026 &middot; 12 min de leitura &middot; por ThreadGrab</div>
+      <div class="post-desc">Compare 5 métodos para arquivar posts do Threads (Meta) em 2026: bookmarks, embeds, ThreadGrab, yt-dlp, atproto.</div>
+    </li>
     <li>
-        <a href="/pt/blog/plataformas-redes-sociais-conteudo-longo-arquivo-2026">Redes Sociais Long-Form 2026: Archive X, Bluesky, LinkedIn, Buzz</a>
-        <div class="post-meta">31 de Julho, 2026 &middot; 11 min de leitura &middot; Guia</div>
-        <div class="post-desc">Conteudo longo se espalha por X Articles, Bluesky, LinkedIn, Buzz. Um fluxo de arquivamento 2026 para criadores usando Markdown e ThreadGrab.</div>
-      </li>
+      <a href="/pt/blog/botao-ai-slop-linkedin-arquivo-2026">Botão AI Slop do LinkedIn 2026: Arquivar Denúncias</a>
+      <div class="post-meta">2 de Agosto de 2026 &middot; 9 min de leitura &middot; Guia</div>
+      <div class="post-desc">O botão "Parece AI slop" do LinkedIn 2026 adiciona um sinal de usuário ao arquivo. Capture os quatro sinais de IA em 4 passos com threadgrab.</div>
+    </li>
     <li>
-        <a href="/pt/blog/marvelous-git-markdown-criador-2026">Marvelous 2026: Editor Markdown com Git para Criadores</a>
-        <div class="post-meta">30 de Julho, 2026 &middot; 7 min de leitura &middot; Guia</div>
-        <div class="post-desc">Marvelous faz commit de cada salvamento Markdown como snapshot Git. Guia para criadores gerenciarem versões de X Articles, Bluesky e LinkedIn Newsletter.</div>
-      </li>
+      <a href="/pt/blog/mastodon-fediverse-arquivamento-fediverse-2026">Arquivamento Mastodon Fediverse 2026: 5 Formas de Salvar Posts, Mídias e Feeds</a>
+      <div class="post-meta">1 de Agosto de 2026 &middot; 11 min de leitura &middot; por ThreadGrab</div>
+      <div class="post-desc">Compare 5 métodos para arquivar posts Mastodon e conteúdo Fediverse em 2026: bookmarks, API ActivityPub, ThreadGrab, Mastodon-CLI e toot CLI.</div>
+    </li>
     <li>
-        <a href="/pt/blog/privatemarkdown-135-formatos-conversao-local-2026">PrivateMarkdown 2026: 135+ Formatos de Conversão Local</a>
-        <div class="post-meta">29 de Julho de 2026 &middot; 9 min de leitura &middot; Guia</div>
-        <div class="post-desc">PrivateMarkdown converte 135+ formatos para Markdown no navegador sem uploads. Guia prático para criadores com foco em privacidade.</div>
-      </li>
+      <a href="/pt/blog/plataformas-redes-sociais-conteudo-longo-arquivo-2026">Redes Sociais Long-Form 2026: Archive X, Bluesky, LinkedIn, Buzz</a>
+      <div class="post-meta">31 de Julho, 2026 &middot; 11 min de leitura &middot; Guia</div>
+      <div class="post-desc">Conteudo longo se espalha por X Articles, Bluesky, LinkedIn, Buzz. Um fluxo de arquivamento 2026 para criadores usando Markdown e ThreadGrab.</div>
+    </li>
     <li>
-        <a href="/pt/blog/conteudo-social-com-voz-humana-2026">Conteúdo Social com Voz Humana em 2026</a>
-        <div class="post-meta">26 de Julho, 2026 &middot; 10 min de leitura &middot; Guia</div>
-        <div class="post-desc">Use IA para rascunhar textos longos para X, Bluesky e LinkedIn sem apagar sua voz. Fluxo de quatro passes e arquivo Markdown.</div>
-      </li>
+      <a href="/pt/blog/marvelous-git-markdown-criador-2026">Marvelous 2026: Editor Markdown com Git para Criadores</a>
+      <div class="post-meta">30 de Julho, 2026 &middot; 7 min de leitura &middot; Guia</div>
+      <div class="post-desc">Marvelous faz commit de cada salvamento Markdown como snapshot Git. Guia para criadores gerenciarem versões de X Articles, Bluesky e LinkedIn Newsletter.</div>
+    </li>
     <li>
-        <a href="/pt/blog/search-traffic-decline-social-archive-2026">Declinio de Busca 2026: Arquivamento como Seguro do Criador</a>
-        <div class="post-meta">25 de Julho, 2026 &middot; 11 min de leitura &middot; Guia</div>
-        <div class="post-desc">O trafego de busca do Google encolhe. Publicadoras consideram sair. Por que criadores sociais devem diversificar e arquivar conteudo como Markdown em 2026.</div>
-      </li>
+      <a href="/pt/blog/privatemarkdown-135-formatos-conversao-local-2026">PrivateMarkdown 2026: 135+ Formatos de Conversão Local</a>
+      <div class="post-meta">29 de Julho de 2026 &middot; 9 min de leitura &middot; Guia</div>
+      <div class="post-desc">PrivateMarkdown converte 135+ formatos para Markdown no navegador sem uploads. Guia prático para criadores com foco em privacidade.</div>
+    </li>
     <li>
-        <a href="/pt/blog/x-articles-rich-media-premium-plus-2026">X Articles Mídia Rica e Paywall Regional 2026: Guia do Criador</a>
-        <div class="post-meta">24 de Julho, 2026 &middot; 7 min de leitura &middot; Guia</div>
-        <div class="post-desc">X Articles adiciona incorporação de mídia rica e paywalls regionais para Premium+. Um guia para criadores sobre SEO, monetização e arquivamento.</div>
-      </li>
+      <a href="/pt/blog/conteudo-social-com-voz-humana-2026">Conteúdo Social com Voz Humana em 2026</a>
+      <div class="post-meta">26 de Julho, 2026 &middot; 10 min de leitura &middot; Guia</div>
+      <div class="post-desc">Use IA para rascunhar textos longos para X, Bluesky e LinkedIn sem apagar sua voz. Fluxo de quatro passes e arquivo Markdown.</div>
+    </li>
     <li>
-        <a href="/pt/blog/bluesky-long-form-vs-x-articles-linkedin-newsletter-2026">Bluesky Long-Form 2026: X Articles e LinkedIn</a>
-        <div class="post-meta">23 de Julho, 2026 &middot; 10 min read &middot; Analysis</div>
-        <div class="post-desc">Bluesky investe em conteúdo longo para enfrentar o X Articles. Compare formato, público, ferramentas de IA e fluxo de publicação cruzada em 2026.</div>
-      </li>
+      <a href="/pt/blog/search-traffic-decline-social-archive-2026">Declinio de Busca 2026: Arquivamento como Seguro do Criador</a>
+      <div class="post-meta">25 de Julho, 2026 &middot; 11 min de leitura &middot; Guia</div>
+      <div class="post-desc">O trafego de busca do Google encolhe. Publicadoras consideram sair. Por que criadores sociais devem diversificar e arquivar conteudo como Markdown em 2026.</div>
+    </li>
     <li>
-        <a href="/pt/blog/buzz-jack-dorsey-colaboracao-social-2026">Buzz 2026 Jack Dorsey: <span>Chat em Equipe, Agentes de IA e Git</span></a>
-        <div class="post-meta">22 de Julho, 2026 &middot; 11 min de leitura &middot; Análise</div>
-        <div class="post-desc">Block de Jack Dorsey lança Buzz — combina chat, agentes de IA e Git. Compare com X Articles, Bluesky e LinkedIn para criadores.</div>
-      </li>
+      <a href="/pt/blog/x-articles-rich-media-premium-plus-2026">X Articles Mídia Rica e Paywall Regional 2026: Guia do Criador</a>
+      <div class="post-meta">24 de Julho, 2026 &middot; 7 min de leitura &middot; Guia</div>
+      <div class="post-desc">X Articles adiciona incorporação de mídia rica e paywalls regionais para Premium+. Um guia para criadores sobre SEO, monetização e arquivamento.</div>
+    </li>
     <li>
-        <a href="/pt/blog/marca-atproto-bluesky-threadgrab-2026">Marca ATProto 2026: <span>O Protocolo Aberto do Bluesky Fechou?</span></a>
-        <div class="post-meta">21 de Julho, 2026 &middot; 10 min de leitura &middot; Análise</div>
-        <div class="post-desc">Bluesky registrou a marca ATProto em 14 de julho de 2026. O que significa para clientes terceiros e para o arquivo ThreadGrab.</div>
-      </li>
+      <a href="/pt/blog/bluesky-long-form-vs-x-articles-linkedin-newsletter-2026">Bluesky Long-Form 2026: X Articles e LinkedIn</a>
+      <div class="post-meta">23 de Julho, 2026 &middot; 10 min read &middot; Analysis</div>
+      <div class="post-desc">Bluesky investe em conteúdo longo para enfrentar o X Articles. Compare formato, público, ferramentas de IA e fluxo de publicação cruzada em 2026.</div>
+    </li>
     <li>
-        <a href="/pt/blog/gsc-social-video-platforms-report-2026">Relatório GSC Redes Sociais 2026: Reddit + YouTube + TikTok</a>
-        <div class="post-meta">20 de Julho de 2026 &middot; 11 min de leitura &middot; Guia</div>
-        <div class="post-desc">O Google combina dados de Reddit, YouTube e TikTok no GSC. Arquive o post e meça o alcance entre plataformas com sidecars do threadgrab.</div>
-      </li>
+      <a href="/pt/blog/buzz-jack-dorsey-colaboracao-social-2026">Buzz 2026 Jack Dorsey: <span>Chat em Equipe, Agentes de IA e Git</span></a>
+      <div class="post-meta">22 de Julho, 2026 &middot; 11 min de leitura &middot; Análise</div>
+      <div class="post-desc">Block de Jack Dorsey lança Buzz — combina chat, agentes de IA e Git. Compare com X Articles, Bluesky e LinkedIn para criadores.</div>
+    </li>
     <li>
-        <a href="/pt/blog/linkedin-ai-content-label-provenance-2026">Rótulos de IA do LinkedIn 2026: Procedência no Arquivo</a>
-        <div class="post-meta">19 de Julho, 2026 &middot; 10 min read &middot; Guide</div>
-        <div class="post-desc">Os rótulos de IA do LinkedIn em 2026 redesenham o arquivo. Capture rótulo, post e metadados de procedência com threadgrab em quatro passos.</div>
-      </li>
+      <a href="/pt/blog/marca-atproto-bluesky-threadgrab-2026">Marca ATProto 2026: <span>O Protocolo Aberto do Bluesky Fechou?</span></a>
+      <div class="post-meta">21 de Julho, 2026 &middot; 10 min de leitura &middot; Análise</div>
+      <div class="post-desc">Bluesky registrou a marca ATProto em 14 de julho de 2026. O que significa para clientes terceiros e para o arquivo ThreadGrab.</div>
+    </li>
     <li>
-        <a href="/pt/blog/bluesky-pacotes-iniciais-guia-criadores-2026">Pacotes Iniciais do Bluesky 2026: Guia do Criador</a>
-        <div class="post-meta">17 de Julho, 2026 &middot; 12 min de leitura &middot; Guia</div>
-        <div class="post-desc">Pacotes iniciais do Bluesky são o truque de crescimento de 2026 para criadores sociais. Monte, compartilhe e arquive um em cinco passos, mais cinco estratégias de arquivo.</div>
+      <a href="/pt/blog/gsc-social-video-platforms-report-2026">Relatório GSC Redes Sociais 2026: Reddit + YouTube + TikTok</a>
+      <div class="post-meta">20 de Julho de 2026 &middot; 11 min de leitura &middot; Guia</div>
+      <div class="post-desc">O Google combina dados de Reddit, YouTube e TikTok no GSC. Arquive o post e meça o alcance entre plataformas com sidecars do threadgrab.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/linkedin-ai-content-label-provenance-2026">Rótulos de IA do LinkedIn 2026: Procedência no Arquivo</a>
+      <div class="post-meta">19 de Julho, 2026 &middot; 10 min read &middot; Guide</div>
+      <div class="post-desc">Os rótulos de IA do LinkedIn em 2026 redesenham o arquivo. Capture rótulo, post e metadados de procedência com threadgrab em quatro passos.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/bluesky-pacotes-iniciais-guia-criadores-2026">Pacotes Iniciais do Bluesky 2026: Guia do Criador</a>
+      <div class="post-meta">17 de Julho, 2026 &middot; 12 min de leitura &middot; Guia</div>
+      <div class="post-desc">Pacotes iniciais do Bluesky são o truque de crescimento de 2026 para criadores sociais. Monte, compartilhe e arquive um em cinco passos, mais cinco estratégias de arquivo.</div>
       <li>
         <a href="/pt/blog/gemini-managed-agents-threadgrab-mcp-2026">Gemini Managed Agents + ThreadGrab MCP 2026: <span>Conecte uma fonte MCP remota</span></a>
         <div class="post-meta">16 de Julho, 2026 &middot; 11 min de leitura &middot; Guia</div>
         <div class="post-desc">Os Managed Agents do Gemini agora aceitam servidores MCP remotos. Conecte o ThreadGrab como fonte de ferramentas para que agentes leiam timelines, criem rascunhos e arquivem threads em um loop.</div>
-      </li>
+    </li>
+    <li>
+      <a href="/pt/blog/ai-social-content-provenance-2026">Proveniência de Conteúdo IA 2026</a>
+      <div class="post-meta">15 de Julho, 2026 &middot; 10 min de leitura &middot; Guia</div>
+      <div class="post-desc">Posts gerados por IA crescem no X e no LinkedIn. Monte um arquivo com proveniência usando ThreadGrab, verificações e transparência.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/tweet-md-redirecionador-navegador-2026">Redirecionador tweet.md 2026: Substituir Links do x.com</a>
+      <div class="post-meta">13 de Julho, 2026 &middot; 8 min de leitura &middot; Guia</div>
+      <div class="post-desc">tweet.md substitui x.com por previews em Markdown no navegador. Configure em 3 passos e use com ThreadGrab para arquivar threads completas.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/ai-writing-tropes-tropes-fyi-2026">Tropes.fyi 2026: Detectando Padrões de IA para Criadores</a>
+      <div class="post-meta">12 de Julho, 2026 &middot; 10 min de leitura &middot; Guia</div>
+      <div class="post-desc">Tropes.fyi cataloga padrões de escrita que revelam texto gerado por IA. Guia para criadores detectarem, evitarem e reescreverem padrões de IA em 2026.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/x-post-correcao-notificacao-re-busca-2026">Correção de Posts do X 2026: Guia ThreadGrab</a>
+      <div class="post-meta">11 de Julho, 2026 &middot; 10 min de leitura &middot; Guia</div>
+      <div class="post-desc">O X envia DM quando posts que você interagiu são corrigidos. ThreadGrab detecta alterações e re-busca a versão corrigida para seu arquivo Markdown preciso.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/linkedin-ai-long-form-rewrite-workflow-2026">LinkedIn IA Long-Form 2026: &lt;span&gt;Detectar e Reescrever&lt;/span&gt;</a>
+      <div class="post-meta">10 de Julho, 2026 &middot; 9 min de leitura &middot; por ThreadGrab</div>
+      <div class="post-desc">Mais de 40% dos posts longos do LinkedIn hoje parecem IA. Detecte com Pangram, reescreva em 4 passes e publique posts que ranqueiam melhor em 2026.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/bluesky-longform-api-thirdparty-2026">API Long-Form Bluesky: &lt;span&gt;Ferramentas de Terceiros&lt;/span&gt;</a>
+      <div class="post-meta">9 de Julho, 2026 &middot; 10 min de leitura &middot; Guia</div>
+      <div class="post-desc">Bluesky abre a API de posts longos para ferramentas de terceiros. Guia de lado de escrita para cross-post e arquivamento em Markdown.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/search-console-mcp-seo-2026">SC-MCP 2026: &lt;span&gt;Claude Lê SEO dos Posts X&lt;/span&gt;</a>
+      <div class="post-meta">8 de Julho, 2026 &middot; 11 min read &middot; Guide</div>
+      <div class="post-desc">O Google Search Console MCP permite ao Claude buscar dados do GSC. Guia do criador para integrar o SC-MCP ao fluxo SEO pós-publicação no X e Bluesky.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/tweet-md-seo-llm-citation-pivot-2026">Torne Posts do X Citáveis por IA: &lt;span&gt;Pivot SEO do tweet.md 2026&lt;/span&gt;</a>
+      <div class="post-meta">7 de Julho de 2026 &middot; 9 min de leitura &middot; Guia</div>
+      <div class="post-desc">O tweet.md pivotou para Markdown legível por LLM em cada post X. Guia para obter citações de ChatGPT, Perplexity e AI Overviews.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/bluesky-long-form-creator-playbook-2026">Posts Longos do Bluesky 2026: Guia de Leitura para Criadores</a>
+      <div class="post-meta">6 de Julho de 2026 &middot; 11 min read &middot; Guide</div>
+      <div class="post-desc">Bluesky lancou posts longos em maio de 2026. Guia de 4 passos para criadores lerem, arquivarem e cruzarem posts longos do Bluesky e X Articles.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/markdown-first-content-strategy-2026">Estratégia Markdown-First 2026: Por Que Criadores Migram</a>
+      <div class="post-meta">5 de Julho, 2026 &middot; 10 min read &middot; Guide</div>
+      <div class="post-desc">Por que criadores estão trocando Google Docs e Notion por um fluxo Markdown-first em 2026. Estratégia de 5 passos com ThreadGrab, Obsidian e GitHub.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/capcat-web-article-archiving-2026">Capcat 2026: Arquivamento de Artigos Web CLI para Criadores</a>
+      <div class="post-meta">4 de Julho, 2026 &middot; 8 min de leitura &middot; Guia</div>
+      <div class="post-desc">Capcat e uma ferramenta CLI/TUI FOSS que arquiva artigos web como Markdown e HTML. Compare com ThreadGrab para um arquivo completo social e web em 2026.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/shadowbroker-mcp-osint-social-creators-2026">Shadowbroker MCP 2026: &lt;span&gt;OSINT para Criadores Sociais&lt;/span&gt;</a>
+      <div class="post-meta">3 de Julho, 2026 &middot; 11 min de leitura &middot; por ThreadGrab</div>
+      <div class="post-desc">Painel OSINT MCP 2026 para X, Bluesky, LinkedIn, RSS e 15+ fontes — o padrão Shadowbroker explicado para criadores.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/x-hosted-mcp-creator-workflow-2026">X MCP Hospedado 2026: Mudancas no Fluxo do Criador</a>
+      <div class="post-meta">2 de Julho, 2026 &middot; 9 min de leitura &middot; Guia</div>
+      <div class="post-desc">X lancou servidor MCP hospedado para criadores. Como Claude Code, Cursor e Windsurf agora leem, escrevem e postam conteudo via um endpoint.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/atproto-bluesky-data-portability-2026">ATProto e Bluesky 2026: Portabilidade na Onda Eurosky</a>
+      <div class="post-meta">1 de Julho, 2026 &middot; 9 min de leitura &middot; Guia</div>
+      <div class="post-desc">Como criadores usam a portabilidade de dados do ATProto apos a onda Eurosky de 2026 — firehose, PDS e arquivo portatil.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/openrouter-mcp-server-social-content-creators-2026">OpenRouter MCP 2026: Multi-Modelo para Criadores</a>
+      <div class="post-meta">30 de Junho, 2026 &middot; 10 min de leitura &middot; por ThreadGrab</div>
+      <div class="post-desc">Como criadores usam o servidor MCP do OpenRouter para agregar posts do X, Bluesky e LinkedIn no Claude Code e Cursor — instalação, fluxo e exemplos 2026.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/caliper-ai-agent-reliability-2026">Caliper 2026: Confiabilidade de Agentes de IA para Conteudo</a>
+      <div class="post-meta">29 de Junho, 2026 &middot; 8 min read &middot; Guide</div>
+      <div class="post-desc">Caliper mede pass@k para agentes de IA. Como criadores usam para publicar X Articles, posts do Bluesky e rascunhos no LinkedIn em 2026.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/rss-revival-2026-bluesky-feeds">Revival do RSS 2026: Como o Bluesky Salvou a Web</a>
+      <div class="post-meta">28 de Junho, 2026 &middot; 10 min read &middot; Guide</div>
+      <div class="post-desc">O RSS voltou em 2026. O Bluesky oferece feeds RSS de primeira classe, e Threads e Mastodon seguiram. Como montar um arquivo Markdown via RSS, com codigo.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/satteri-rust-markdown-pipeline-2026">Satteri 2026: Pipeline Markdown em Rust Vence unified/remark</a>
+      <div class="post-meta">27 de Junho, 2026 &middot; 9 min de leitura &middot; Comparacao</div>
+      <div class="post-desc">Satteri e um pipeline Markdown em Rust para JavaScript, 5 a 10x mais rapido que unified/remark com WASM nativo. Como encaixa no arquivo social 2026.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/notion-to-markdown-migration-2026">Notion para Markdown 2026: Por Que Criadores Migram</a>
+      <div class="post-meta">26 de Junho, 2026 &middot; 9 min de leitura &middot; Guia</div>
+      <div class="post-desc">Por que criadores estao saindo do Notion para Markdown em 2026: custo, lock-in e um plano de migracao em 5 etapas com Pandoc, Obsidian e ThreadGrab.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/x-articles-creator-guide-2026">X Articles para Criadores Long-Form: Guia 2026</a>
+      <div class="post-meta">25 de Junho, 2026 &middot; 9 min de leitura &middot; Guia</div>
+      <div class="post-desc">Guia para criadores sobre X Articles em 2026: formato, tamanho, hook, alcance, rankeamento, fluxo de crescimento e como arquivar cada peça em Markdown.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/social-content-cross-posting-workflow-2026">Publicacao Cruzada 2026: Um Rascunho X + Bluesky + LinkedIn</a>
+      <div class="post-meta">24 de Junho, 2026 &middot; 9 min de leitura &middot; Guia</div>
+      <div class="post-desc">Fluxo passo a passo para publicar uma peca longa em X Articles, Bluesky long-form e LinkedIn Newsletter em 2026. Inclui script Python.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/tweet-md-vs-threadgrab-2026">tweet.md vs ThreadGrab 2026: Comparação Completa</a>
+      <div class="post-meta">23 de Junho, 2026 &middot; 9 min de leitura &middot; Comparação</div>
+      <div class="post-desc">Compare tweet.md e ThreadGrab para converter thread X em Markdown. Plataformas, automação, qualidade de saída e a melhor escolha para o seu fluxo em 2026.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/crawlie-seo-crawler-tools-2026">Crawlie &amp; Ferramentas de Crawler SEO 2026</a>
+      <div class="post-meta">22 de Junho, 2026 &middot; 9 min de leitura &middot; Comparação</div>
+      <div class="post-desc">Compare Crawlie, Screaming Frog, SiteBulb, DeepCrawl e Ahrefs em 2026. Melhor crawler SEO para criadores auditarem alcance e indexação de conteúdo.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/quikdown-markdown-tools-2026">Parsers Markdown Leves: 5 Comparados 2026</a>
+      <div class="post-meta">21 de Junho, 2026 &middot; 9 min de leitura &middot; Comparacao</div>
+      <div class="post-desc">Compare 5 parsers Markdown zero-dependencia: Quikdown, Marked, Turndown, Showdown, Pandoc. Ache o melhor parser leve para conteudo social.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/social-content-ownership-local-archiving-2026">Posse de Conteudo Social &amp; Arquivamento Local 2026</a>
+      <div class="post-meta">20 de Junho de 2026 · 10 min de leitura · Guia</div>
+      <div class="post-desc">De quem sao suas threads do X, posts do Bluesky e conteudo do LinkedIn? Arquivamento local em Markdown protege criadores na era da IA.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/microsoft-markitdown-social-content-2026">Microsoft markitdown: Fluxo de Conteudo Social para Markdown</a>
+      <div class="post-meta">19 de Junho, 2026 &middot; 8 min de leitura &middot; Guia</div>
+      <div class="post-desc">Microsoft markitdown converte documentos Office, PDFs e HTML em Markdown. Use com ThreadGrab para pipeline completo de conteudo social para Markdown.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/social-media-content-backup-strategy-2026">Estratégia de Backup de Conteúdo de Mídias Sociais 2026</a>
+      <div class="post-meta">18 de Junho de 2026 &middot; 9 min de leitura &middot; Guia</div>
+      <div class="post-desc">Entenda por que suas threads do X, posts do Bluesky e newsletters do LinkedIn correm risco — e 5 estratégias de backup para manter seu conteúdo seguro em 2026.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/linkedin-newsletter-archive-tool-2026">Arquivo de Newsletter do LinkedIn 2026: 5 Formas de Salvar</a>
+      <div class="post-meta">17 de Junho de 2026 &middot; 9 min de leitura &middot; Guia</div>
+      <div class="post-desc">Compare 5 ferramentas de arquivo de newsletter do LinkedIn em 2026 — ThreadGrab, modo leitor, RSS-Bridge, Coda, Notion. Salve edições como Markdown.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/social-content-markdown-pipeline-2026">Pipeline de Conteúdo Social para Markdown 2026</a>
+      <div class="post-meta">16 de Junho, 2026 &middot; 8 min de leitura &middot; Guia</div>
+      <div class="post-desc">Capture threads do X, posts do Bluesky e artigos do LinkedIn como Markdown para bases de conhecimento, newsletters e treino de IA.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/x-articles-bluesky-scraping-frontier-2026">Bluesky vs X Articles 2026: Fronteira</a>
+      <div class="post-meta">15 de Junho, 2026 &middot; 9 min de leitura &middot; Comparação</div>
+      <div class="post-desc">Bluesky lançou conteúdo longo para competir com X Articles. Compare como ambas funcionam para raspagem, arquivamento e reaproveitamento em 2026.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/bluesky-post-archiving-solutions-2026">Arquivamento de Posts do Bluesky 2026: 5 Maneiras de Salvar Posts, Threads e Feeds</a>
+      <div class="post-meta">14 de Junho, 2026 &middot; 9 min de leitura &middot; por ThreadGrab</div>
+      <div class="post-desc">Compare favoritos do Bluesky, a API do AT Protocol, ThreadGrab, Jetstream e o SDK atproto para salvar posts e feeds do Bluesky em 2026.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/social-content-repurposing-tools-2026">Ferramentas de Repropósito de Conteúdo 2026: 5 Melhores</a>
+      <div class="post-meta">13 de Junho, 2026 &middot; 10 min de leitura &middot; Comparação</div>
+      <div class="post-desc">Compare 5 ferramentas de reaproveitamento em 2026 — ConvertlyAI, Typefully, Buffer, Canva e ThreadGrab. Transforme threads e blogs em posts sociais.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/twitter-trend-scraping-tools-2026">Ferramentas de Tendências Twitter 2026: 5 Melhores</a>
+      <div class="post-meta">12 de Junho, 2026 &middot; 9 min de leitura &middot; Comparação</div>
+      <div class="post-desc">Compare as 5 melhores ferramentas de tendências do Twitter em 2026 — Snscrape, Apify, Nitter, Playwright e ThreadGrab. Descubra qual atende seu orçamento.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/x-articles-v1190-threadgrab-2026">X v11.90 Articles Scraper: threadgrab Long-Form 2026</a>
+      <div class="post-meta">11 de Junho, 2026 &middot; 8 min de leitura &middot; por ThreadGrab</div>
+      <div class="post-desc">O novo layout &#x27;Ver Todos os Artigos&#x27; do X v11.90 reformulou como posts longos são estruturados. Veja como extrair o novo layout com threadgrab e Markdown limpo.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/x-thread-archiving-tools-2026">Arquivamento de Threads do X em 2026: 5 Ferramentas Comparadas</a>
+      <div class="post-meta">10 de Junho, 2026 &middot; 9 min de leitura &middot; por ThreadGrab</div>
+      <div class="post-desc">Compare as 5 melhores ferramentas para salvar threads e artigos do X (Twitter) em 2026 — ThreadGrab, Nitter, Thread Reader, archive.today e scripts curl+API.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/x-articles-freedom-of-reach-2026">Liberdade de Alcance dos Artigos do X 2026</a>
+      <div class="post-meta">9 de Junho, 2026 &middot; 8 min de leitura &middot; por ThreadGrab</div>
+      <div class="post-desc">O que a caixa preta do algoritmo &#x27;Liberdade de Alcance&#x27; do X significa para criadores de conteúdo longo em 2026 — como o alcance é ocultado e onde fazer cross-post.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/x-to-markdown-3-methods-2026">X para Markdown 2026: 3 Maneiras de Salvar Threads do X</a>
+      <div class="post-meta">8 de Junho, 2026 &middot; 8 min de leitura &middot; por ThreadGrab</div>
+      <div class="post-desc">Compare tweet.md, API ThreadGrab e ferramentas de navegador para converter threads e artigos do X em Markdown limpo em 2026.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/linkedin-long-form-post-embarrassing-era-2026">LinkedIn Long-Form 2026: Era Pós-Constrangedora</a>
+      <div class="post-meta">7 de Junho, 2026 &middot; 8 min de leitura &middot; Estratégia</div>
+      <div class="post-desc">LinkedIn 2026 era pós-constrangedora: o que mudou no algoritmo, quem se beneficia e como arquivar newsletters do LinkedIn como Markdown.</div>
+    </li>
+    <li>
+      <a href="/pt/blog/x-articles-vs-bluesky-vs-linkedin-newsletter-2026">Artigos do X vs Bluesky vs LinkedIn Newsletter</a>
+      <div class="post-meta">6 de Junho, 2026 &middot; 9 min de leitura &middot; por ThreadGrab</div>
+      <div class="post-desc">Compare Artigos do X, Bluesky long-form e LinkedIn Newsletter em 2026 — funcionalidades, público, monetização e qual é a certa para seu conteúdo.</div>
+    </li>
   </ul>
   </main>
 
   <footer>
-    &copy; 2026 ThreadGrab &middot; <a href="/pt/">Início</a> &middot; <a href="/pt/blog/">Blog</a> &middot; <a href="/pt/about/">Sobre</a> &middot; <a href="/pt/privacy/">Privacidade</a>
+    © 2026 ThreadGrab · <a href="/pt/">Início</a> · <a href="/pt/blog/">Blog</a> · <a href="/pt/about">Sobre</a> · <a href="/pt/privacy">Privacidade</a> · <a href="/pt/#faq">FAQ</a> · <a href="/pt/contact">Contato</a>
+    <br>Não afiliado a Meta ou Threads.
   </footer>
 </body>
 </html>

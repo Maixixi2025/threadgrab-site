@@ -74,11 +74,23 @@
     footer { padding: 30px 24px; text-align: center; color: #888; font-size: 0.9rem; border-top: 1px solid #1a1a1a; margin-top: 60px; }
     footer a { color: #888; text-decoration: none; }
     footer a:hover { color: #1d9bf0; }
+      .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+@media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
   </style>
 </head>
 <body>
   <header>
     <a href="/pt/" class="logo">ThreadGrab</a>
+    <nav class="site-nav" aria-label="Primary">
+    <a href="/pt/">Início</a>
+    <a href="/pt/blog/" class="active">Blog</a>
+    <a href="/pt/about">Sobre</a>
+    <a href="/pt/privacy">Privacidade</a>
+    <a href="/pt/#faq">FAQ</a> · <a href="/pt/contact">Contato</a>
+  </nav>
     <span class="tagline">Arquive threads do X como Markdown</span>
   </header>
 
@@ -233,13 +245,8 @@ https://threadgrab.com/api/profile/handle
   </main>
 
   <footer>
-    <a href="/pt/">Início</a> &middot;
-    <a href="/pt/blog/">Blog</a> &middot;
-    <a href="/pt/blog/x-to-markdown-3-methods-2026">X para Markdown</a>
-    <br>
-    ThreadGrab é uma ferramenta independente. Não afiliada a X Corp., Twitter ou qualquer serviço mencionado.
-    <br>
-    &copy; 2026 ThreadGrab
+    © 2026 ThreadGrab · <a href="/pt/">Início</a> · <a href="/pt/blog/">Blog</a> · <a href="/pt/about">Sobre</a> · <a href="/pt/privacy">Privacidade</a> · <a href="/pt/#faq">FAQ</a> · <a href="/pt/contact">Contato</a>
+    <br>Não afiliado a Meta ou Threads.
   </footer>
 
   <script type="application/ld+json">
