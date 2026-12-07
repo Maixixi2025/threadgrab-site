@@ -4,44 +4,44 @@
 
 ## Main pages
 
-- [Home (English)](https://threadgrab.com/en/): Save X threads and articles as clean text in one click.
+- [Home (English)](https://threadgrab.com/): Save X threads and articles as clean text in one click.
 - [Home (Bahasa Indonesia)](https://threadgrab.com/id/): ThreadGrab versi Bahasa Indonesia.
 - [Home (Português)](https://threadgrab.com/pt/): ThreadGrab em português.
 
 ## Blog
-- [Claude in Chrome 2026: Automate Content Capture with a Browser Agent | ThreadGrab](https://threadgrab.com/en/blog/claude-in-chrome-browser-agent-2026): Anthropic made Claude in Chrome GA on Aug 26, 2026. How the Chrome browser agent automates web content capture and feeds your X thread archive as clean Markdown.
+- [Claude in Chrome 2026: Automate Content Capture with a Browser Agent | ThreadGrab](https://threadgrab.com/blog/claude-in-chrome-browser-agent-2026): Anthropic made Claude in Chrome GA on Aug 26, 2026. How the Chrome browser agent automates web content capture and feeds your X thread archive as clean Markdown.
 
-- [X Paywalled Tweets 2026: Archive the Public Threads | ThreadGrab](https://threadgrab.com/en/blog/x-paywalled-tweets-archive-2026): X is gating more posts behind subscriptions in 2026 — Exclusive Threads, X Pro, creator paywalls. Save the still-public threads as Markdown before the timeline moves behind a paywall.
+- [X Paywalled Tweets 2026: Archive the Public Threads | ThreadGrab](https://threadgrab.com/blog/x-paywalled-tweets-archive-2026): X is gating more posts behind subscriptions in 2026 — Exclusive Threads, X Pro, creator paywalls. Save the still-public threads as Markdown before the timeline moves behind a paywall.
 
-- [X Archive Cleanup 2026: Delete the Noise, Keep Best Threads | ThreadGrab](https://threadgrab.com/en/blog/x-twitter-archive-cleanup-2026): Clean up your X or Twitter archive with TweetEraser, TweetDelete, TweetDeleter, Redact, or Circleboom without losing your best work — preserve the threads that matter as Markdown before you mass-delete.
+- [X Archive Cleanup 2026: Delete the Noise, Keep Best Threads | ThreadGrab](https://threadgrab.com/blog/x-twitter-archive-cleanup-2026): Clean up your X or Twitter archive with TweetEraser, TweetDelete, TweetDeleter, Redact, or Circleboom without losing your best work — preserve the threads that matter as Markdown before you mass-delete.
 
-- [X Original Content Rewards 2026: Creator Workflow | ThreadGrab](https://threadgrab.com/en/blog/x-original-content-rewards-creator-workflow-2026): X retires Revenue Sharing and launches Original Content Rewards on September 8, 2026 — Premium, 500 verified followers, and 500,000 verified-user impressions in 90 days, plus originality rules and a Markdown archive workflow to protect your payouts.
+- [X Original Content Rewards 2026: Creator Workflow | ThreadGrab](https://threadgrab.com/blog/x-original-content-rewards-creator-workflow-2026): X retires Revenue Sharing and launches Original Content Rewards on September 8, 2026 — Premium, 500 verified followers, and 500,000 verified-user impressions in 90 days, plus originality rules and a Markdown archive workflow to protect your payouts.
 
-- [X v11.90 Articles Scraper: threadgrab Long-Form 2026 | ThreadGrab](https://threadgrab.com/en/blog/x-articles-v1190-threadgrab-2026): X v11.90 changed the See All Articles entry to a top-level segmented control and switched the article id to 19-char base64. Here is how to scrape the new layout with threadgrab and clean Markdown.
-- [2026 X Thread Archiving: 5 Tools Compared | ThreadGrab](https://threadgrab.com/en/blog/x-thread-archiving-tools-2026): Compare the 5 best tools for saving X (Twitter) threads and articles in 2026 — ThreadGrab, Nitter, Thread Reader, archive.today, and curl+API scripts.
+- [X v11.90 Articles Scraper: threadgrab Long-Form 2026 | ThreadGrab](https://threadgrab.com/blog/x-articles-v1190-threadgrab-2026): X v11.90 changed the See All Articles entry to a top-level segmented control and switched the article id to 19-char base64. Here is how to scrape the new layout with threadgrab and clean Markdown.
+- [2026 X Thread Archiving: 5 Tools Compared | ThreadGrab](https://threadgrab.com/blog/x-thread-archiving-tools-2026): Compare the 5 best tools for saving X (Twitter) threads and articles in 2026 — ThreadGrab, Nitter, Thread Reader, archive.today, and curl+API scripts.
 
-- [X Articles Freedom of Reach 2026 | ThreadGrab](https://threadgrab.com/en/blog/x-articles-freedom-of-reach-2026): What X's Freedom of Reach algorithm black box means for long-form creators in 2026 — how reach is hidden, and where to cross-post.
-- [X to Markdown 2026: 3 Ways to Save X Threads | ThreadGrab](https://threadgrab.com/en/blog/x-to-markdown-3-methods-2026): A practical guide to converting X threads and articles to clean Markdown using tweet.md, ThreadGrab API, and browser reader mode.
-- [LinkedIn Long-Form 2026: Post-Embarrassing Era | ThreadGrab](https://threadgrab.com/en/blog/linkedin-long-form-post-embarrassing-era-2026): A creator strategy guide to LinkedIn 2026: what changed in the algorithm, who benefits from the long-form shift, and how to archive LinkedIn newsletters as Markdown for offline reading.
-- [X Articles vs Bluesky vs LinkedIn Newsletter | ThreadGrab](https://threadgrab.com/en/blog/x-articles-vs-bluesky-vs-linkedin-newsletter-2026): A practical 2026 comparison of the three long-form social platforms — X Articles, Bluesky long-form, and LinkedIn Newsletter.
+- [X Articles Freedom of Reach 2026 | ThreadGrab](https://threadgrab.com/blog/x-articles-freedom-of-reach-2026): What X's Freedom of Reach algorithm black box means for long-form creators in 2026 — how reach is hidden, and where to cross-post.
+- [X to Markdown 2026: 3 Ways to Save X Threads | ThreadGrab](https://threadgrab.com/blog/x-to-markdown-3-methods-2026): A practical guide to converting X threads and articles to clean Markdown using tweet.md, ThreadGrab API, and browser reader mode.
+- [LinkedIn Long-Form 2026: Post-Embarrassing Era | ThreadGrab](https://threadgrab.com/blog/linkedin-long-form-post-embarrassing-era-2026): A creator strategy guide to LinkedIn 2026: what changed in the algorithm, who benefits from the long-form shift, and how to archive LinkedIn newsletters as Markdown for offline reading.
+- [X Articles vs Bluesky vs LinkedIn Newsletter | ThreadGrab](https://threadgrab.com/blog/x-articles-vs-bluesky-vs-linkedin-newsletter-2026): A practical 2026 comparison of the three long-form social platforms — X Articles, Bluesky long-form, and LinkedIn Newsletter.
 
 
-- [Caliper 2026: AI Agent Reliability for Social Content](https://threadgrab.com/en/blog/caliper-ai-agent-reliability-2026): Caliper measures pass@k for AI coding agents. How social creators use it to ship reliable X Articles, Bluesky posts, and LinkedIn drafts in 2026.
+- [Caliper 2026: AI Agent Reliability for Social Content](https://threadgrab.com/blog/caliper-ai-agent-reliability-2026): Caliper measures pass@k for AI coding agents. How social creators use it to ship reliable X Articles, Bluesky posts, and LinkedIn drafts in 2026.
 
-- [AI Social Content 2026: Keep Your Human Voice | ThreadGrab](https://threadgrab.com/en/blog/ai-assisted-social-content-human-voice-2026): A four-pass workflow for using AI without flattening your voice across X Articles, Bluesky, and LinkedIn, with a Markdown archive.
+- [AI Social Content 2026: Keep Your Human Voice | ThreadGrab](https://threadgrab.com/blog/ai-assisted-social-content-human-voice-2026): A four-pass workflow for using AI without flattening your voice across X Articles, Bluesky, and LinkedIn, with a Markdown archive.
 - [Conteúdo Social com Voz Humana em 2026 | ThreadGrab](https://threadgrab.com/pt/blog/conteudo-social-com-voz-humana-2026): Fluxo de quatro passes para usar IA sem apagar sua voz em X Articles, Bluesky e LinkedIn, com arquivo Markdown.
 - [Konten Sosial 2026: Pertahankan Suara Manusia | ThreadGrab](https://threadgrab.com/id/blog/konten-sosial-suara-manusia-2026): Alur empat tahap memakai AI tanpa menghapus suara Anda di X Articles, Bluesky, dan LinkedIn, dengan arsip Markdown.
-- [Marvelous 2026: Git Markdown Editor for Creators | ThreadGrab](https://threadgrab.com/en/blog/marvelous-git-markdown-creator-2026): A Git-backed Markdown editor for social creators. Every Ctrl+S commits a snapshot. Pair with ThreadGrab for versioned content archives.
+- [Marvelous 2026: Git Markdown Editor for Creators | ThreadGrab](https://threadgrab.com/blog/marvelous-git-markdown-creator-2026): A Git-backed Markdown editor for social creators. Every Ctrl+S commits a snapshot. Pair with ThreadGrab for versioned content archives.
 - [Marvelous 2026: Editor Markdown com Git para Criadores | ThreadGrab](https://threadgrab.com/pt/blog/marvelous-git-markdown-criador-2026): Editor Markdown com Git para criadores sociais. Cada Ctrl+S cria um commit.
 - [Marvelous 2026: Editor Markdown dengan Git untuk Kreator | ThreadGrab](https://threadgrab.com/id/blog/marvelous-git-markdown-kreator-2026): Editor Markdown dengan Git untuk kreator sosial. Setiap Ctrl+S membuat commit.
-- [Cloudflare Computer 2026: Agent Runtime for Social Archives | ThreadGrab](https://threadgrab.com/en/blog/cloudflare-computer-social-archive-2026): Cloudflare's early-preview agent runtime gives agents a durable workspace filesystem plus isolate and container runtimes. How to use it for archiving X Articles, Bluesky posts, and LinkedIn newsletters.
+- [Cloudflare Computer 2026: Agent Runtime for Social Archives | ThreadGrab](https://threadgrab.com/blog/cloudflare-computer-social-archive-2026): Cloudflare's early-preview agent runtime gives agents a durable workspace filesystem plus isolate and container runtimes. How to use it for archiving X Articles, Bluesky posts, and LinkedIn newsletters.
 - [Cloudflare Computer 2026: Runtime para Arquivos Sociais | ThreadGrab](https://threadgrab.com/pt/blog/cloudflare-computer-arquivo-social-2026): Runtime de agente em pré-visualização da Cloudflare com filesystem durável e runtimes isolate e container para arquivar X Articles, Bluesky e LinkedIn.
 - [Cloudflare Computer 2026: Runtime Agen untuk Arsip Sosial | ThreadGrab](https://threadgrab.com/id/blog/cloudflare-computer-arsip-sosial-2026): Runtime agen pratinjau Cloudflare dengan filesystem tahan lama serta runtime isolate dan container untuk mengarsip X Articles, Bluesky, dan LinkedIn.
-- [Bluesky Long-Form Publishing 2026: Standard.site + Archive | ThreadGrab](https://threadgrab.com/en/blog/bluesky-longform-publishing-archive-2026): Publish long-form on Bluesky via the AT Protocol Standard.site and the Atmosphere, then archive every post to Markdown with ThreadGrab. A 2026 creator workflow.
+- [Bluesky Long-Form Publishing 2026: Standard.site + Archive | ThreadGrab](https://threadgrab.com/blog/bluesky-longform-publishing-archive-2026): Publish long-form on Bluesky via the AT Protocol Standard.site and the Atmosphere, then archive every post to Markdown with ThreadGrab. A 2026 creator workflow.
 - [Publicação Long-Form no Bluesky 2026: Standard.site + Arquivo | ThreadGrab](https://threadgrab.com/pt/blog/bluesky-publicacao-texto-longo-arquivo-2026): Publique texto longo no Bluesky via AT Protocol Standard.site e a Atmosphere, e arquive cada post em Markdown com ThreadGrab.
 - [Publikasi Konten Panjang Bluesky 2026: Standard.site + Arsip | ThreadGrab](https://threadgrab.com/id/blog/bluesky-publikasi-konten-panjang-arsip-2026): Terbitkan konten panjang di Bluesky via AT Protocol Standard.site dan Atmosphere, lalu arsipkan setiap pos ke Markdown dengan ThreadGrab.
 
-- [Tweet.md Stable 2026: When Nothing Changed, What Did We Learn?](https://threadgrab.com/en/blog/tweet-md-stable-archive-landscape-2026): A landscape retrospective on the X-to-Markdown market in late August 2026: tweet.md's stable paid niche, where ThreadGrab's free multi-platform stack covers the rest.
+- [Tweet.md Stable 2026: When Nothing Changed, What Did We Learn?](https://threadgrab.com/blog/tweet-md-stable-archive-landscape-2026): A landscape retrospective on the X-to-Markdown market in late August 2026: tweet.md's stable paid niche, where ThreadGrab's free multi-platform stack covers the rest.
 - [Tweet.md Estável 2026: Quando Nada Mudou, o que Aprendemos?](https://threadgrab.com/pt/blog/tweet-md-stable-archive-landscape-2026): Um retrospecto do cenário X-para-Markdown em agosto de 2026: o nicho pago estável do tweet.md e onde a stack gratuita multi-plataforma do ThreadGrab cobre o resto.
 - [Tweet.md Stabil 2026: Pelajaran dari Minggu Sepi](https://threadgrab.com/id/blog/tweet-md-stable-archive-landscape-2026): Retrospeksi lanskap pasar X-ke-Markdown akhir Agustus 2026: ceruk berbayar stabil tweet.md, dan di mana stack multi-platform gratis ThreadGrab menutup sisanya.
 
@@ -61,5 +61,5 @@
 
 ## Legal
 
-- [Privacy Policy](https://threadgrab.com/en/privacy/)
-- [Terms of Service](https://threadgrab.com/en/terms/)
+- [Privacy Policy](https://threadgrab.com/privacy/)
+- [Terms of Service](https://threadgrab.com/terms/)
