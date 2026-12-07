@@ -12,6 +12,8 @@
 //   pending_credits — grants for an email with no account yet; claimed on
 //                    first sign-in with that email (never silently dropped)
 //   payments / webhook_events — the webhook audit trail (see dodo-webhook.js)
+//   credit_revocations — one row per processed refund (refund_id PRIMARY
+//                    KEY), the dedup ledger for revocations (see dodo-webhook.js)
 //
 // Balance rule: users.credits_balance is the source of truth for "can this
 // user spend", and every grant/spend/claim updates it in the same D1 batch
@@ -61,6 +63,21 @@ function subscriptionResetStatements(db, userId) {
       "UPDATE credit_grants SET credits_remaining = 0 WHERE user_id = ? AND kind = 'subscription' AND credits_remaining > 0"
     ).bind(userId),
   ];
+}
+
+// Proportional revocation for refunds (Terms §5): a full refund revokes
+// every credit the payment granted; a partial refund revokes
+// floor(granted * refunded / paid). Returns null when a partial refund
+// cannot be computed (missing/invalid amounts) — the caller records
+// needs_review instead of guessing. A granted total of 0 revokes 0.
+export function refundRevokeAmount(grantedCredits, paymentAmountCents, refundAmountCents, isPartial) {
+  if (typeof grantedCredits !== 'number' || grantedCredits < 0) return null;
+  if (grantedCredits === 0) return 0;
+  if (!isPartial) return grantedCredits;
+  if (typeof refundAmountCents !== 'number' || refundAmountCents < 0
+    || typeof paymentAmountCents !== 'number' || paymentAmountCents <= 0) return null;
+  if (refundAmountCents >= paymentAmountCents) return grantedCredits;
+  return Math.floor((grantedCredits * refundAmountCents) / paymentAmountCents);
 }
 
 // Amount fallback for payments whose product_cart is empty (subscription
