@@ -63,6 +63,8 @@
 
 - [Privacy Policy](https://threadgrab.com/privacy/)
 - [Terms of Service](https://threadgrab.com/terms/)
+- [Termos de Serviço](https://threadgrab.com/pt/terms/)
+- [Ketentuan Layanan](https://threadgrab.com/id/terms/)
 
 ---
 
@@ -73,7 +75,7 @@
 
 ## Complete page index
 
-### English (113 pages)
+### English (114 pages)
 
 - https://threadgrab.com/
 - https://threadgrab.com/about.html
@@ -188,8 +190,9 @@
 - https://threadgrab.com/blog/x-trend-tracker-tools-2026.html
 - https://threadgrab.com/blog/x-twitter-archive-cleanup-2026.html
 - https://threadgrab.com/privacy.html
+- https://threadgrab.com/terms.html
 
-### Bahasa Indonesia (112 pages)
+### Bahasa Indonesia (113 pages)
 
 - https://threadgrab.com/id/
 - https://threadgrab.com/id/about.html
@@ -303,8 +306,9 @@
 - https://threadgrab.com/id/blog/x-to-markdown-3-methods-2026.html
 - https://threadgrab.com/id/blog/x-trend-tracker-tools-2026.html
 - https://threadgrab.com/id/privacy.html
+- https://threadgrab.com/id/terms.html
 
-### Português (112 pages)
+### Português (113 pages)
 
 - https://threadgrab.com/pt/
 - https://threadgrab.com/pt/about.html
@@ -418,3 +422,4 @@
 - https://threadgrab.com/pt/blog/x-traducao-automatica-grok-multilingue-2026.html
 - https://threadgrab.com/pt/blog/x-trend-tracker-tools-2026.html
 - https://threadgrab.com/pt/privacy.html
+- https://threadgrab.com/pt/terms.html
