@@ -2,7 +2,9 @@
 //
 // Verifies the Standard Webhooks signature, then grants credits for every
 // payment.succeeded (first purchase AND every subscription renewal — Dodo
-// sends payment.succeeded for renewals too). Subscription lifecycle events
+// sends payment.succeeded for renewals too) and revokes credits for every
+// refund.succeeded (full refund: all granted credits; partial refund: a
+// proportional share, rounded down — Terms §5). Subscription lifecycle events
 // are logged only; they never grant (a renewal's payment.succeeded is the
 // single source of grants, so a renewal can never double-grant).
 //
@@ -28,7 +30,12 @@
 //
 // Idempotency: webhook_events.webhook_id (PRIMARY KEY) + payments.payment_id
 // (PRIMARY KEY). A duplicate delivery returns 200 with status "duplicate"
-// and grants nothing twice.
+// and grants nothing twice. Refunds have a second ledger:
+// credit_revocations.refund_id (PRIMARY KEY) — the same refund re-delivered
+// under a new webhook-id is caught by a pre-check on refund_id before any
+// deduction, so a refund is never deducted twice. Cumulative partial refunds
+// on one payment are capped at the credits that payment granted (the running
+// sum in credit_revocations is subtracted before computing each deduction).
 //
 // Test mode: an event that verifies against DODO_WEBHOOK_SECRET_TEST is
 // logged (webhook_events + payments rows, mode "test") but grants NOTHING —
@@ -49,7 +56,7 @@
 // does not extend the service period — with no metered usage on this site
 // that must not grant; it is recorded as skipped.
 
-import { PRODUCTS_BY_ID, productByAmount, buildGrantStatements } from './_lib/credits.js';
+import { PRODUCTS_BY_ID, productByAmount, buildGrantStatements, refundRevokeAmount } from './_lib/credits.js';
 
 const TIMESTAMP_TOLERANCE_SECONDS = 24 * 3600; // see note above
 
@@ -136,7 +143,9 @@ export const onRequestPost = async (context) => {
   const type = typeof evt.type === 'string' ? evt.type : '';
   const data = evt.data && typeof evt.data === 'object' ? evt.data : {};
   const paymentId = typeof data.payment_id === 'string' ? data.payment_id : null;
-  const email = data.customer && typeof data.customer.email === 'string'
+  let refundId = null; // refund.succeeded only; hoisted so the batch-failure
+  // path below can tell a genuine duplicate refund from a real DB error
+  let email = data.customer && typeof data.customer.email === 'string'
     ? data.customer.email.trim().toLowerCase() : '';
   const tsNow = nowSec();
 
@@ -219,9 +228,190 @@ export const onRequestPost = async (context) => {
         env.DB.prepare("UPDATE users SET plan = 'free' WHERE email = ? AND plan != 'free'").bind(email)
       );
     }
+  } else if (type === 'refund.succeeded' || type === 'refund.failed') {
+    // Refunds (Terms §5): a succeeded refund revokes the credits the
+    // original payment granted — all of them for a full refund, a
+    // proportional share (rounded down) for a partial one. A failed refund
+    // moved no money, so it is logged only and revokes nothing.
+    // Docs (verified 2026-12-07, docs.dodopayments.com Webhook Events
+    // Guide + Refund webhooks): the only refund events are
+    // refund.succeeded / refund.failed, fired when a refund reaches a
+    // final status. data: refund_id, payment_id (the original payment),
+    // amount (smallest unit, nullable), currency, status
+    // (succeeded|failed|pending|review), is_partial, customer, reason.
+    // A refund without items is FULL (Dodo refunds API); is_partial is
+    // required in the payload, but a missing flag is treated as full.
+    refundId = typeof data.refund_id === 'string' ? data.refund_id : null;
+    const refundAmount = typeof data.amount === 'number' ? data.amount : null;
+    const isPartial = data.is_partial === true;
+    detail.refund_id = refundId;
+    detail.refund_amount_cents = refundAmount;
+    detail.is_partial = isPartial;
+    detail.refund_status = data.status ?? null;
+    detail.refund_reason = typeof data.reason === 'string' ? data.reason : null;
+    if (type === 'refund.failed') {
+      status = 'logged';
+      detail.reason = 'refund failed: no money moved, nothing revoked';
+    } else if (data.status && data.status !== 'succeeded') {
+      status = 'needs_review';
+      detail.reason = `refund status is ${data.status}, not succeeded`;
+    } else if (!refundId || !paymentId) {
+      status = 'needs_review';
+      detail.reason = 'refund_id or payment_id missing';
+    } else if (data.currency && data.currency !== 'USD') {
+      status = 'needs_review';
+      detail.reason = `refund currency is ${data.currency}, not USD`;
+    } else if (mode === 'test') {
+      status = 'test';
+      detail.reason = 'test mode: logged only, nothing revoked';
+    } else {
+      // Live revocation. Reads first, then one atomic batch
+      // (webhook_events + credit_revocations + all deductions), mirroring
+      // the grant path: a revocation is never recorded without its audit
+      // rows, or vice versa.
+      const payment = await env.DB.prepare('SELECT * FROM payments WHERE payment_id = ?').bind(paymentId).first();
+      if (!payment) {
+        // The original payment was never recorded here (arrived out of
+        // order, predates Phase 3, or belongs to another mode): revoke
+        // nothing — a human sorts it out via contact@threadgrab.com.
+        status = 'needs_review';
+        detail.reason = 'no matching payments record for this refund';
+      } else if (payment.mode && payment.mode !== mode) {
+        status = 'needs_review';
+        detail.reason = `payment was recorded in ${payment.mode} mode, refund arrived in ${mode} mode`;
+      } else {
+        if (!email && payment.email) email = payment.email;
+        product = payment.product_id ? PRODUCTS_BY_ID[payment.product_id] || null : null;
+        if (product) product = { id: payment.product_id, ...product };
+        const prior = await env.DB.prepare('SELECT refund_id FROM credit_revocations WHERE refund_id = ?').bind(refundId).first();
+        if (prior) {
+          status = 'duplicate';
+          detail.reason = 'refund_id already revoked (same refund, new webhook-id)';
+        } else {
+          const grantsRes = await env.DB.prepare('SELECT * FROM credit_grants WHERE payment_id = ? ORDER BY created_at ASC').bind(paymentId).all();
+          const grants = (grantsRes && grantsRes.results) || [];
+          const pendingRes = await env.DB.prepare('SELECT * FROM pending_credits WHERE payment_id = ? AND claimed_at IS NULL').bind(paymentId).all();
+          const pendingList = (pendingRes && pendingRes.results) || [];
+          const revokedRowsRes = await env.DB.prepare("SELECT credits_revoked, amount_cents, is_partial FROM credit_revocations WHERE payment_id = ? AND status = 'revoked'").bind(paymentId).all();
+          const revokedRows = (revokedRowsRes && revokedRowsRes.results) || [];
+          const alreadyRevoked = revokedRows.reduce((a, r) => a + (r.credits_revoked || 0), 0);
+          // Cumulative partial refunds: the revoked total must equal the
+          // Terms formula applied to the TOTAL refunded so far, not the sum
+          // of per-refund floors (which would lose a credit to rounding
+          // when a payment is refunded in several parts).
+          const priorPartialCents = revokedRows
+            .filter((r) => r.is_partial === 1)
+            .reduce((a, r) => a + (r.amount_cents || 0), 0);
+          // Credits this payment granted: the grant rows if claimed, the
+          // pending row if not, else the product catalogue.
+          const granted = grants.length
+            ? grants.reduce((a, g) => a + (g.credits_total || 0), 0)
+            : pendingList.length
+              ? pendingList.reduce((a, p) => a + (p.credits || 0), 0)
+              : product ? product.credits : null;
+          const target = granted == null || (isPartial && refundAmount == null)
+            ? null
+            : isPartial
+              ? refundRevokeAmount(granted, payment.amount_cents, priorPartialCents + refundAmount, true)
+              : refundRevokeAmount(granted, payment.amount_cents, refundAmount, false);
+          if (target == null) {
+            status = 'needs_review';
+            detail.reason = 'cannot compute revocation: missing granted credits or refund/payment amount';
+          } else {
+            let toRevoke = Math.max(0, target - alreadyRevoked);
+            detail.granted_credits = granted;
+            detail.already_revoked = alreadyRevoked;
+            detail.refunded_total_cents = isPartial ? priorPartialCents + (refundAmount ?? 0) : payment.amount_cents;
+            // 1) Take from the payment's grant rows first. Credits already
+            // spent are gone — only the remaining balance is revocable.
+            let grantDeduct = 0;
+            const revokeUserId = grants.length ? grants[0].user_id : null;
+            for (const g of grants) {
+              if (toRevoke <= 0) break;
+              const take = Math.min(toRevoke, Math.max(0, g.credits_remaining || 0));
+              if (take <= 0) continue;
+              extraStatements.push(
+                env.DB.prepare('UPDATE credit_grants SET credits_remaining = MAX(credits_remaining - ?, 0) WHERE id = ?').bind(take, g.id)
+              );
+              grantDeduct += take;
+              toRevoke -= take;
+            }
+            // 2) Whatever is left comes from the unclaimed pending row:
+            // full refund deletes it, partial shrinks it (to 0 deletes it).
+            // The DELETE is guarded on claimed_at IS NULL so a sign-in
+            // claim landing between the read and this batch wins over the
+            // delete — see the race note in the report.
+            let pendingDeduct = 0;
+            for (const p of pendingList) {
+              if (toRevoke <= 0) break;
+              const take = Math.min(toRevoke, Math.max(0, p.credits || 0));
+              if (take <= 0) continue;
+              if (take >= p.credits) {
+                extraStatements.push(
+                  env.DB.prepare('DELETE FROM pending_credits WHERE id = ? AND claimed_at IS NULL').bind(p.id)
+                );
+              } else {
+                extraStatements.push(
+                  env.DB.prepare('UPDATE pending_credits SET credits = MAX(credits - ?, 0) WHERE id = ?').bind(take, p.id)
+                );
+              }
+              pendingDeduct += take;
+              toRevoke -= take;
+            }
+            const revoked = grantDeduct + pendingDeduct;
+            detail.revoked_credits = revoked;
+            // Spent (or already reset) credits cannot be clawed back.
+            detail.shortfall_vs_target = target - alreadyRevoked - revoked;
+            // 3) Balance: deduct exactly what came off the grants (pending
+            // credits never touched the balance). Floored at 0; a balance
+            // lower than the grant deduction is logged, never negative.
+            if (grantDeduct > 0 && revokeUserId) {
+              const balRow = await env.DB.prepare('SELECT credits_balance FROM users WHERE id = ?').bind(revokeUserId).first();
+              const balance = balRow ? balRow.credits_balance : 0;
+              detail.balance_before = balance;
+              if (balance < grantDeduct) detail.balance_shortfall = grantDeduct - balance;
+              extraStatements.push(
+                env.DB.prepare('UPDATE users SET credits_balance = MAX(credits_balance - ?, 0) WHERE id = ?').bind(grantDeduct, revokeUserId)
+              );
+            }
+            // 4) Plan: a full refund demotes the user to free ONLY when the
+            // refunded payment is their latest subscription grant.
+            // users.plan is a label only — download.js gates on
+            // credits_balance, never on plan — so a stale label grants
+            // nothing; this keeps the label honest without touching access.
+            // A refund of an older month (a renewal already granted) leaves
+            // the plan alone, and partial refunds never move the plan.
+            let planReset = false;
+            if (!isPartial && revokeUserId) {
+              const subGrants = grants.filter((g) => g.kind === 'subscription');
+              if (subGrants.length) {
+                const latest = await env.DB.prepare("SELECT id FROM credit_grants WHERE user_id = ? AND kind = 'subscription' ORDER BY created_at DESC, id DESC LIMIT 1").bind(revokeUserId).first();
+                if (latest && subGrants.some((g) => g.id === latest.id)) {
+                  extraStatements.push(
+                    env.DB.prepare("UPDATE users SET plan = 'free' WHERE id = ? AND plan != 'free'").bind(revokeUserId)
+                  );
+                  planReset = true;
+                }
+              }
+            }
+            detail.plan_reset = planReset;
+            // 5) The revocation ledger row — refund_id PRIMARY KEY is the
+            // backstop against the same refund being deducted twice under a
+            // new webhook-id; the pre-check above is the first line.
+            extraStatements.push(
+              env.DB.prepare(
+                'INSERT INTO credit_revocations (refund_id, payment_id, user_id, email, credits_revoked, amount_cents, is_partial, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+              ).bind(refundId, paymentId, revokeUserId, email || null, revoked, refundAmount, isPartial ? 1 : 0, 'revoked', tsNow)
+            );
+            creditsGranted = -revoked; // ledger delta in the audit row
+            status = 'revoked';
+          }
+        }
+      }
+    }
   }
-  // All other events (subscription.active/renewed/updated, refunds,
-  // disputes, ...) are logged only — the grant, if any, comes from the
+  // All other events (subscription.active/renewed/updated, disputes, ...)
+  // are logged only — the grant, if any, comes from the
   // payment.succeeded for the same purchase.
 
   const statements = [
@@ -244,8 +434,23 @@ export const onRequestPost = async (context) => {
     // The batch is atomic: if it failed on a PRIMARY KEY conflict, this
     // payment was already granted by an earlier delivery (same payment, new
     // webhook-id). Confirm and answer 200 so Dodo stops retrying.
+    // Refunds are different: their payment row ALWAYS exists (the branch
+    // only reaches the batch after finding it), so the payments check below
+    // would mislabel every refund batch failure as a duplicate. For refunds
+    // the genuine-duplicate proof is the credit_revocations row; without
+    // one, the failure is real and must 500 so Dodo retries.
     try {
-      if (paymentId) {
+      if (type === 'refund.succeeded' && refundId) {
+        const done = await env.DB.prepare('SELECT refund_id FROM credit_revocations WHERE refund_id = ?').bind(refundId).first();
+        if (done) {
+          try {
+            await env.DB.prepare(
+              'INSERT INTO webhook_events (webhook_id, event_type, payment_id, email, product_id, credits_granted, status, detail, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+            ).bind(id, type, paymentId, email || null, product ? product.id : null, null, 'duplicate', JSON.stringify({ reason: 'refund already revoked' }).slice(0, 500), tsNow).run();
+          } catch { /* audit row is best-effort here */ }
+          return json({ ok: true, status: 'duplicate' });
+        }
+      } else if (paymentId) {
         const dup = await env.DB.prepare('SELECT payment_id FROM payments WHERE payment_id = ?').bind(paymentId).first();
         if (dup) {
           try {
