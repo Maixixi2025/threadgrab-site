@@ -63,3 +63,5 @@
 
 - [Privacy Policy](https://threadgrab.com/privacy/)
 - [Terms of Service](https://threadgrab.com/terms/)
+- [Termos de Serviço](https://threadgrab.com/pt/terms/)
+- [Ketentuan Layanan](https://threadgrab.com/id/terms/)
