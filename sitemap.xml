@@ -3460,6 +3460,16 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://threadgrab.com/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://threadgrab.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://threadgrab.com/id/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://threadgrab.com/terms"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://threadgrab.com/pt/about</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://threadgrab.com/about"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/about"/>
@@ -3490,6 +3500,16 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://threadgrab.com/pt/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://threadgrab.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://threadgrab.com/id/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://threadgrab.com/terms"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://threadgrab.com/id/about</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://threadgrab.com/about"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/about"/>
@@ -3515,6 +3535,16 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/contact"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://threadgrab.com/id/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://threadgrab.com/contact"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://threadgrab.com/id/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://threadgrab.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://threadgrab.com/id/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://threadgrab.com/terms"/>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
