@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reddit Killed RSS on Nov 13, 2026: What Replaces It</title>
+  <meta name="description" content="Reddit stopped RSS on Nov 13, 2026 with no replacement for feed readers. Arctic Shift, Devvit and Bluesky's new /rss path: what actually works.">
+  <meta name="keywords" content="Reddit RSS shutdown, Reddit API migration, RSS feed archive, Arctic Shift, Devvit Reddit, Bluesky RSS, social content archiving, ThreadGrab">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="ThreadGrab">
+  <link rel="canonical" href="https://threadgrab.com/blog/reddit-rss-shutdown-archive-alternatives-2026">
+  <link rel="alternate" hreflang="en" href="https://threadgrab.com/blog/reddit-rss-shutdown-archive-alternatives-2026">
+  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/blog/reddit-rss-shutdown-archive-alternatives-2026">
+  <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/blog/reddit-rss-shutdown-archive-alternatives-2026">
+  <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/blog/reddit-rss-shutdown-archive-alternatives-2026">
+  <meta property="og:title" content="Reddit Killed RSS on Nov 13, 2026: What Replaces It">
+  <meta property="og:description" content="Reddit stopped RSS on Nov 13, 2026 with no replacement for feed readers. Arctic Shift, Devvit and Bluesky's new /rss path: what actually works.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://threadgrab.com/blog/reddit-rss-shutdown-archive-alternatives-2026">
+  <meta property="og:site_name" content="ThreadGrab">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-11-28">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Reddit Killed RSS on Nov 13, 2026: What Replaces It">
+  <meta name="twitter:description" content="Reddit stopped RSS on Nov 13, 2026 with no replacement for feed readers. Arctic Shift, Devvit and Bluesky's new /rss path: what actually works.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; line-height: 1.6; }
+    header { padding: 20px 24px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1a1a1a; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .logo span { color: #20d5ec; }
+    .lang-bar { margin-left: auto; display: flex; gap: 6px; }
+    .lang-bar a { color: #888; text-decoration: none; font-size: 0.85rem; padding: 4px 8px; border-radius: 4px; }
+    .lang-bar a:hover, .lang-bar a.active { color: #fff; background: #222; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+    .breadcrumb { color: #666; font-size: 0.85rem; margin-bottom: 24px; }
+    .breadcrumb a { color: #20d5ec; text-decoration: none; }
+    h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.25; margin-bottom: 12px; }
+    h1 span { color: #20d5ec; }
+    .meta { color: #888; font-size: 0.9rem; margin-bottom: 32px; }
+    h2 { font-size: 1.4rem; margin: 36px 0 16px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 12px; }
+    p { margin-bottom: 16px; color: #ccc; }
+    a { color: #20d5ec; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #222; }
+    th { color: #20d5ec; font-weight: 600; }
+    td { color: #ccc; }
+    pre { background: #1a1a1a; border-radius: 8px; padding: 16px; overflow-x: auto; margin: 16px 0 24px; }
+    pre code { font-family: 'SF Mono', Monaco, monospace; font-size: 0.85rem; color: #e0e0e0; }
+    ul { margin: 0 0 16px 20px; color: #ccc; }
+    li { margin-bottom: 8px; }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+    .faq-item p { color: #aaa; font-size: 0.95rem; }
+    .related { background: #141414; border: 1px solid #1f1f1f; border-radius: 10px; padding: 18px 22px; margin: 28px 0; }
+    .related h3 { margin-top: 0; }
+    .related ul { list-style: none; padding: 0; margin: 0; }
+    .related a { text-decoration: none; }
+    .cta { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border-radius: 12px; padding: 28px; margin: 32px 0 24px; }
+    .cta h3 { margin-top: 0; margin-bottom: 8px; color: #fff; }
+    .cta-btn { display: inline-block; margin-top: 12px; padding: 10px 22px; background: #20d5ec; color: #000; font-weight: 600; border-radius: 6px; text-decoration: none; }
+    footer { border-top: 1px solid #1a1a1a; padding: 24px; text-align: center; color: #666; font-size: 0.85rem; }
+    footer a { color: #888; text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: #20d5ec; }
+    .sources { color: #777; font-size: 0.88rem; line-height: 1.7; }
+    .sources a { color: #20d5ec; }
+      .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+@media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="/">Thread<span>Grab</span></a>
+    <nav class="site-nav" aria-label="Primary">
+    <a href="/">Home</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/about">About</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/#faq">FAQ</a> · <a href="/contact">Contact</a>
+  </nav>
+    <div class="lang-bar">
+      <a href="https://threadgrab.com/blog/reddit-rss-shutdown-archive-alternatives-2026" class="active">EN</a>
+      <a href="https://threadgrab.com/pt/blog/reddit-rss-shutdown-archive-alternatives-2026">PT</a>
+      <a href="https://threadgrab.com/id/blog/reddit-rss-shutdown-archive-alternatives-2026">ID</a>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb">
+      <a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; Reddit Killed RSS on Nov 13, 2026: What Replaces It
+    </div>
+
+    <h1>Reddit Killed RSS on Nov 13, 2026: <span>What Replaces It</span></h1>
+    <p class="meta">November 28, 2026 &middot; 11 min read &middot; Guide</p>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Reddit Killed RSS on Nov 13, 2026: What Replaces It",
+  "description": "Reddit stopped RSS on Nov 13, 2026 with no replacement for feed readers. Arctic Shift, Devvit and Bluesky's new /rss path: what actually works.",
+  "datePublished": "2026-11-28",
+  "dateModified": "2026-11-28",
+  "author": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://threadgrab.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://threadgrab.com/blog/reddit-rss-shutdown-archive-alternatives-2026"
+  }
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://threadgrab.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://threadgrab.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Reddit Killed RSS on Nov 13, 2026: What Replaces It",
+      "item": "https://threadgrab.com/blog/reddit-rss-shutdown-archive-alternatives-2026"
+    }
+  ]
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Has Reddit shut down RSS feeds for good?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The subreddit feed endpoint now returns HTTP 404 Not Found. Reddit set the shutdown for November 13, 2026, and Reddit states plainly that there is no replacement for feed readers outside a community you moderate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I still pull Reddit data after the API migration?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with a registered app on Reddit's Developer Platform. New requests for public API access stopped being accepted on October 31, 2026. Removal begins on January 12, 2027 for apps and users who have not registered, and remaining public access ends in March 2027."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my feed reader notice, or will it break silently?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It breaks silently in the worst way. old.reddit.com still answers with HTTP 200 but serves an HTML page instead of a feed, so a reader that only checks the status code keeps a subscription that never updates again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Did Bluesky's RSS change too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The old path returns HTML for every handle, including handles that do not exist. The feed now lives at a different path and returns a real RSS 2.0 document. Our June 2026 RSS guide still shows the old path, and we have corrected it in this article."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Discord Relay replacement work for ordinary readers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Discord Relay is a Devvit app for moderator teams. Reddit is explicit that there is no replacement for RSS feeds used outside a community you moderate, so ordinary archiving has to move down to the data layer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which third-party Reddit archives still respond?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Arctic Shift responds and was returning posts and comments dated November 28, 2026 when we tested. PullPush was rate-limiting requests at the time of testing, and the legacy PushShift API endpoint now returns HTTP 403."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I change in my own pipeline first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Change the health check first. Assert on the content type and the body, not on the status code, and fail the pipeline when a feed URL stops returning a document with a feed root element."
+      }
+    }
+  ]
+}
+    </script>
+
+<p>On September 30, 2026, Reddit posted the same announcement twice: once to moderators in r/modnews and once to developers in r/redditdev. Both posts carried one deadline that mattered more than the rest. Reddit would stop supporting RSS feeds on <strong>November 13, 2026</strong>, and it gave readers of those feeds 44 days to notice.</p>
+
+<p>Fifteen days after that deadline, the feed URLs are gone. A request for <code>https://www.reddit.com/r/programming/.rss</code> returns HTTP 404 Not Found, and the same is true for the per-subreddit listing feeds. The change did not come with a deprecation header, a sunset banner, or a redirect to a new endpoint. There is nothing to redirect to. Reddit's own changelog puts it in one sentence: <em>"If you use RSS for feeds outside of a community you moderate, there is no replacement."</em></p>
+
+<p>This is the part that matters for anyone who archives social content. Feed readers and API clients live in two different worlds, and Reddit just closed the door on one of them while quietly narrowing the other. The practical consequence is not that Reddit disappeared. It is that a specific ingestion path you may have relied on for years stopped existing, and the pipeline around it needs to move down one layer, from feeds to data.</p>
+
+<p>Below is what actually happened, what the API migration timeline looks like, which third-party archives still respond, and the two failure modes that will quietly corrupt your archive if you only check HTTP status codes.</p>
+
+<h2>What happened on November 13, 2026</h2>
+
+<p>Reddit's October 8, 2026 changelog carries two separate entries that people tend to read as one. They are not the same, and the difference decides what you have to fix.</p>
+
+<p>The first entry, under the heading "RSS feed support ending", says Reddit will stop supporting RSS feeds on November 13, 2026, points moderator teams at the Discord Relay Devvit app for common mod alerts, and adds the sentence about there being no replacement for anyone using RSS for feeds outside a community they moderate. The second entry, "Moving API apps and bots to the Developer Platform", is about the Data API and carries a completely separate, three-stage timeline.</p>
+
+<p>The stated reason for the RSS shutdown is the same reason the API migration exists. Reddit's r/modnews announcement framed RSS as a surface that had become a common target for large-scale scraping and automated abuse, and the changelog describes the API move as being part of efforts to reduce scraping and automated abuse. The shift is not away from scraping as a policy. It is the opposite: Reddit is closing the cheap, unauthenticated, publicly discoverable doors and consolidating access into registered apps on its own Developer Platform, where every request carries a token and an app identity.</p>
+
+<p>The timeline did not start in September. On May 28, 2026, a Reddit administrator posted in r/modnews asking moderator teams to describe how they used RSS feeds, noting that feeds were another common surface for scraping. That survey was the opening move, and the September 30 shutdown was the close. The Open RSS write-up from June 22, 2026 covers that precursor in detail and makes the earlier pattern visible: Reddit had already raised prices on open developer access in 2025, cutting off a wave of third-party clients, and had removed some data endpoints in the May announcement.</p>
+
+<h2>The API migration has its own three-stage clock</h2>
+
+<p>If your ingestion runs through the Data API rather than RSS, you have more time, but the dates are hard and the first one has already passed.</p>
+
+<table>
+<thead><tr><th>Date</th><th>What happens</th><th>What it means for you</th></tr></thead>
+<tbody>
+<tr><td>October 31, 2026</td><td>New requests for public API access are no longer accepted</td><td>Registration is closed to newcomers. This date passed 28 days ago, so a brand new app cannot get public access at all.</td></tr>
+<tr><td>January 12, 2027</td><td>API access removal begins for apps and users that have not registered or responded to Reddit's outreach</td><td>45 days from now. Unregistered clients start losing access in stages.</td></tr>
+<tr><td>March 2027</td><td>Remaining public API access ends</td><td>Between 93 and 123 days from now, depending on the exact cut-off inside March.</td></tr>
+</tbody>
+</table>
+
+<p>The destination is Devvit, Reddit's Developer Platform, and the migration is not a copy of the old OAuth flow. Apps are declared in a <code>devvit.json</code> file, and apps that need to call out to an external service use the External Endpoints capability: callback tokens for work that returns a result later, managed tokens for services that call into your app. Both token types start with <code>devvit_at_</code>. External endpoints accept request bodies up to 10 megabytes and are limited to 5 requests per second, and the capability is limited-access, so you have to request it through a form rather than just enabling it.</p>
+
+<p>Moderator teams get a genuinely working replacement in Discord Relay, a Devvit app that pushes mod queue alerts into a Discord or Slack channel. Reddit's setup guide says no coding experience is needed and that setup takes roughly 15 to 20 minutes once you have the access. That is a real migration path, and it is also scoped tightly to moderation. It does not solve general archiving.</p>
+
+<h2>The two traps that break a pipeline silently</h2>
+
+<p>Here is the failure mode worth designing around. When a feed URL dies, it usually does not fail loudly. It fails in one of two ways, and both can leave you believing your archive is healthy.</p>
+
+<table>
+<thead><tr><th>Endpoint</th><th>Status</th><th>Content type</th><th>Actually a feed?</th></tr></thead>
+<tbody>
+<tr><td>www.reddit.com/r/programming/.rss</td><td>404 Not Found</td><td>none</td><td>No. Loud failure, at least.</td></tr>
+<tr><td>old.reddit.com/r/programming/.rss</td><td>200 OK</td><td>text/html</td><td>No. Serves a 342 KB HTML page titled "Welcome to Reddit".</td></tr>
+<tr><td>bsky.app/profile/handle.rss</td><td>200 OK</td><td>text/html</td><td>No. Returns the same 27,740 byte app shell for every handle, including handles that do not exist.</td></tr>
+<tr><td>bsky.app/profile/handle/rss</td><td>200 OK</td><td>application/xml</td><td>Yes. A real RSS 2.0 document.</td></tr>
+</tbody>
+</table>
+
+<p>The old.reddit.com case is the nastier one, because it returns 200. A feed reader that only checks the status code will happily keep a subscription that never updates again, and because the page is a valid HTML document with a title and a nav bar, some parsers will not even raise an error. The Bluesky case is a variant of the same trap with a nicer discovery story, and it is the reason the health check below checks the body and not just the status.</p>
+
+<p>So the first change to any pipeline is not to find a new feed URL. It is to make the existing check honest. A feed endpoint has to be verified by looking for a feed root element in the response body.</p>
+
+<pre><code>#!/usr/bin/env bash
+# 1. Verify a feed endpoint by CONTENT, not by status code.
+#    old.reddit.com/r/PROG/.rss returns 200 with an HTML page - this catches it.
+check_feed() {
+  local url="$1"
+  local body
+  body=$(curl -sL --max-time 20 -A "Mozilla/5.0" "$url")
+  if printf '%s' "$body" | head -c 400 | grep -qE "&lt;(rss|feed)[ &gt;]"; then
+    echo "OK    $url"
+  else
+    echo "DEAD  $url (no feed root element)"
+  fi
+}
+
+check_feed "https://www.reddit.com/r/programming/.rss"
+check_feed "https://old.reddit.com/r/programming/.rss"
+check_feed "https://bsky.app/profile/bsky.app.rss"
+check_feed "https://bsky.app/profile/bsky.app/rss"
+check_feed "https://mastodon.social/@Gargron.rss"</code></pre>
+
+<h2>What still responds: the archive layer</h2>
+
+<p>The feed is gone, but the underlying post and comment data did not vanish with it. That data is the layer that social archiving tools actually want, because a feed gives you a rolling window of the most recent items while an archive gives you history with timestamps, scores and comment counts.</p>
+
+<table>
+<thead><tr><th>Service</th><th>Endpoint shape</th><th>Status on November 28, 2026</th></tr></thead>
+<tbody>
+<tr><td>Arctic Shift</td><td>Public JSON API, posts and comments, filterable by subreddit and date</td><td>Working. Returned posts and comments timestamped within hours of the test, including a comment dated November 28, 2026 at 02:11 UTC.</td></tr>
+<tr><td>PullPush</td><td>Public JSON API, submissions and comments</td><td>Alive but rate-limiting. Both endpoint families returned HTTP 429 during testing.</td></tr>
+<tr><td>Legacy PushShift</td><td>api.pushshift.io search endpoints</td><td>Dead for this purpose. Returns HTTP 403 Forbidden; the main pushshift.io domain now serves an unrelated NCRI page.</td></tr>
+<tr><td>Reddit Data API</td><td>oauth.reddit.com, token required</td><td>Working for registered apps. Removal starts January 12, 2027 for unregistered clients.</td></tr>
+</tbody>
+</table>
+
+<p>Arctic Shift is the one that answered cleanly during testing, and the shape of the response is what you would expect from a real archive rather than a feed. Each post record carries an id, subreddit, author, title, created_utc, score, num_comments and permalink, and each comment record carries body, author and its own identifiers. You can filter by date with an after parameter, which is exactly what a backfill job needs.</p>
+
+<p>Mastodon, for contrast, kept its RSS working. The instance feed at <code>https://mastodon.social/@Gargron.rss</code> still returns a genuine <code>application/rss+xml</code> document. The social web did not turn off feeds. Reddit turned off its own.</p>
+
+<h2>Migrating an archive pipeline</h2>
+
+<p>The migration has two halves, and it is worth doing them in this order. First, make the health check detect the failure correctly, because until you do, you cannot tell a migration failure from a quiet pipeline. Second, repoint the feeds that survived, which mostly means the Bluesky path change.</p>
+
+<p>For the Bluesky move, the change is small and the blast radius is large. The path gained a slash before the feed segment, and the old path does not return an error, which is why archives keep working while quietly collecting nothing.</p>
+
+<pre><code>#!/usr/bin/env python3
+# 2. Pull Reddit history from the archive layer, not from a feed.
+#    Arctic Shift returns full post records with timestamps and scores.
+import json
+import urllib.parse
+import urllib.request
+
+API = "https://arctic-shift.photon-reddit.com/api/posts/search"
+params = urllib.parse.urlencode({
+    "subreddit": "programming",
+    "after": "2026-11-01",
+    "limit": 50,
+})
+req = urllib.request.Request(API + "?" + params, headers={"User-Agent": "Mozilla/5.0"})
+with urllib.request.urlopen(req, timeout=30) as resp:
+    posts = json.loads(resp.read().decode("utf-8")).get("data", [])
+
+for post in posts:
+    print(post.get("created_utc"), post.get("author"), post.get("title", "")[:60])
+print("fetched", len(posts), "posts")</code></pre>
+
+<p>For Reddit itself, replace the feed fetch with a dated query against an archive or a registered app, and write the raw response to disk before you parse it. Keeping the raw JSON means a future parser fix does not require re-fetching history you may no longer be able to request.</p>
+
+<pre><code>#!/usr/bin/env bash
+# 3. Store the RAW payload plus provenance next to every archived item.
+#    Keep the JSON so a future parser fix never needs a re-fetch.
+set -euo pipefail
+
+mkdir -p archive/reddit/programming
+STAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+OUT="archive/reddit/programming/${STAMP}.json"
+
+curl -sL --max-time 30 -A "Mozilla/5.0"   "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=programming&amp;limit=50&amp;sort=desc"   -o "$OUT"
+
+cat &gt; "${OUT%.json}.provenance.yml" &lt;&lt;EOF
+source_url: https://arctic-shift.photon-reddit.com/api/posts/search
+subreddit: programming
+captured_at: ${STAMP}
+raw_payload: $(basename "$OUT")
+EOF
+
+echo "wrote $OUT"
+echo "wrote ${OUT%.json}.provenance.yml"</code></pre>
+
+<p>Two habits make the difference between an archive you can trust and one you cannot. Archive the API response instead of the rendered page, so you keep the fields you need without depending on a layout. And record provenance next to every artifact, because when a URL stops resolving, the question that matters is not what the page said but when you captured it and from where.</p>
+
+<h2>Correcting our June 2026 RSS guide</h2>
+
+<p>ThreadGrab published <a href="/blog/rss-revival-2026-bluesky-feeds">RSS Revival 2026: How Bluesky Saved the Open Web</a> on June 28, 2026. It argues that RSS was coming back because the platforms people were fleeing to shipped it, and it documents Bluesky's feed endpoint as <code>https://bsky.app/profile/{handle}.rss</code>.</p>
+
+<p>Two things in that piece are now wrong, and both matter. The path moved, and as of our testing the old path returns an HTML shell with HTTP 200 for every handle, which is a worse failure than a 404 because it does not announce itself. More broadly, the "RSS is back" framing lost its most important case in the same quarter: Reddit, the largest social platform that ever shipped a usable feed, switched its own feeds off on November 13, 2026 with no replacement for readers.</p>
+
+<p>We are leaving the original article in place rather than quietly rewriting it, because the reasoning in it was sound when it was written and the world changed underneath it. But the guidance inside it should not be followed as published, and the Bluesky endpoint in it is the single most likely thing in it to send a reader down a broken path.</p>
+
+<h2>Where this fits in a social content workflow</h2>
+
+<p>The broader lesson is about where you put the dependency. A feed is a convenience layer over a data layer, and convenience layers get withdrawn by the platform that owns them. Reddit did it politely, with a 44 day notice and a documented migration path for developers, but the withdrawal still broke every reader who was not a moderator.</p>
+
+<p>For anyone archiving social content, the durable pattern is the one that survived this: capture at the API or archive layer, keep raw payloads, store the source URL and capture timestamp with every artifact, and treat any feed URL as a cache rather than a system of record. Feeds are good for discovery and terrible for archives, and Reddit just made that distinction enforceable.</p>
+
+<h2>FAQ</h2>
+
+<div class="faq-item"><h3>Has Reddit shut down RSS feeds for good?</h3><p>Yes. The subreddit feed endpoint now returns HTTP 404 Not Found. Reddit set the shutdown for November 13, 2026, and Reddit states plainly that there is no replacement for feed readers outside a community you moderate.</p></div>
+<div class="faq-item"><h3>Can I still pull Reddit data after the API migration?</h3><p>Yes, with a registered app on Reddit's Developer Platform. New requests for public API access stopped being accepted on October 31, 2026. Removal begins on January 12, 2027 for apps and users who have not registered, and remaining public access ends in March 2027.</p></div>
+<div class="faq-item"><h3>Will my feed reader notice, or will it break silently?</h3><p>It breaks silently in the worst way. old.reddit.com still answers with HTTP 200 but serves an HTML page instead of a feed, so a reader that only checks the status code keeps a subscription that never updates again.</p></div>
+<div class="faq-item"><h3>Did Bluesky's RSS change too?</h3><p>Yes. The old path returns HTML for every handle, including handles that do not exist. The feed now lives at a different path and returns a real RSS 2.0 document. Our June 2026 RSS guide still shows the old path, and we have corrected it in this article.</p></div>
+<div class="faq-item"><h3>Does the Discord Relay replacement work for ordinary readers?</h3><p>No. Discord Relay is a Devvit app for moderator teams. Reddit is explicit that there is no replacement for RSS feeds used outside a community you moderate, so ordinary archiving has to move down to the data layer.</p></div>
+<div class="faq-item"><h3>Which third-party Reddit archives still respond?</h3><p>Arctic Shift responds and was returning posts and comments dated November 28, 2026 when we tested. PullPush was rate-limiting requests at the time of testing, and the legacy PushShift API endpoint now returns HTTP 403.</p></div>
+<div class="faq-item"><h3>What should I change in my own pipeline first?</h3><p>Change the health check first. Assert on the content type and the body, not on the status code, and fail the pipeline when a feed URL stops returning a document with a feed root element.</p></div>
+
+<h2>The bottom line</h2>
+
+<p>Reddit's RSS shutdown is done, and it was not a temporary throttle. The subreddit feed URLs return 404, the old.reddit.com equivalents return 200 while serving HTML, and the API path is narrowing in stages toward a January 12, 2027 removal for unregistered clients and a full public shutdown in March 2027.</p>
+
+<p>If your pipeline reads feeds, the first thing to do is fix the health check, because two of the three dead paths look alive to a status-code check. The second is to repoint Bluesky at the new path. The third is to move Reddit ingestion down to a JSON archive such as Arctic Shift, or to a registered Devvit app if you have one. If you registered before October 31, you have runway. If you did not, the archive layer is the practical route.</p>
+
+<p>And if you have been archiving feeds because someone told you feeds were the resilient choice, that advice has expired. Reddit was the largest social feed still shipping in 2026, and it turned its own off with a changelog entry and a sentence explaining that there is no replacement.</p>
+<div class="related"><h3>Related on ThreadGrab</h3><ul><li><a href="/blog/rss-revival-2026-bluesky-feeds">RSS Revival 2026: How Bluesky Saved the Open Web</a></li>
+<li><a href="/blog/social-media-content-backup-strategy-2026">Social Content Backup Strategy 2026: Protect Your Work</a></li>
+<li><a href="/blog/x-thread-archiving-tools-2026">2026 X Thread Archiving: 5 Tools Compared</a></li>
+<li><a href="/blog/bluesky-post-archiving-solutions-2026">Bluesky Post Archiving 2026: 5 Ways to Save Posts, Threads & Feeds</a></li>
+<li><a href="/blog/tweet-md-stable-archive-landscape-2026">Tweet.md Stable 2026: When Nothing Changed, What Did We Learn?</a></li></ul></div>
+
+<div class="cta">
+  <h3>Archive the API response, not the feed</h3>
+  <p style="margin-bottom: 8px;">ThreadGrab stores rendered social pages with their source URL and capture timestamp, so a broken feed URL never means a lost post.</p>
+  <a href="/" class="cta-btn">Try ThreadGrab</a>
+</div>
+
+<div class="sources">
+<p><strong>Primary sources</strong></p>
+<ul>
+<li><a href="https://support.reddithelp.com/api/v2/help_center/en-us/articles/54353370049684.json">Reddit Help Center &mdash; Changelog, October 8, 2026 (machine-readable copy of the same article body)</a></li>
+<li><a href="https://support.reddithelp.com/api/v2/help_center/en-us/articles/54058188280852.json">Reddit Help Center &mdash; Setting up mod alerts in Discord or Slack (machine-readable copy of the same article body)</a></li>
+<li><a href="https://support.reddithelp.com/hc/en-us/articles/54353370049684-Changelog-October-8-2026">Reddit Help Center &mdash; Changelog, October 8, 2026: "RSS feed support ending" and "Moving API apps and bots to the Developer Platform"</a></li>
+<li><a href="https://support.reddithelp.com/hc/en-us/articles/54058188280852-Setting-up-mod-alerts-in-Discord-or-Slack">Reddit Help Center &mdash; Setting up mod alerts in Discord or Slack (Discord Relay setup guide)</a></li>
+<li><a href="https://www.reddit.com/r/modnews/comments/1wubgvt/continuing_our_infrastructure_updates_whats/">r/modnews &mdash; Continuing our infrastructure updates (Reddit moderator announcement, September 30, 2026)</a></li>
+<li><a href="https://www.reddit.com/r/redditdev/comments/1wubcvf/moving_data_api_apps_to_the_developer_platform/">r/redditdev &mdash; Moving Data API apps to the Developer Platform (migration timeline)</a></li>
+<li><a href="https://developers.reddit.com/docs/">Reddit for Developers &mdash; Devvit documentation (Reddit Developer Platform)</a></li>
+<li><a href="https://developers.reddit.com/docs/capabilities/server/external-endpoints">Reddit for Developers &mdash; External Endpoints: callback and managed tokens, request limits</a></li>
+<li><a href="https://developers.reddit.com/app-registration">Reddit for Developers &mdash; App registration</a></li>
+<li><a href="https://developers.reddit.com/apps/discord-relay">Reddit for Developers &mdash; Discord Relay (Devvit app for mod alerts)</a></li>
+<li><a href="https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=programming&limit=1">Arctic Shift &mdash; public Reddit archive API (posts and comments, live-tested November 28, 2026)</a></li>
+<li><a href="https://bsky.app/profile/bsky.app/rss">Bluesky &mdash; RSS feed at the current /profile/handle/rss path</a></li>
+<li><a href="https://mastodon.social/@Gargron.rss">Mastodon &mdash; instance RSS feed, unchanged and still serving application/rss+xml</a></li>
+</ul>
+<p><strong>Secondary reading</strong></p>
+<ul>
+<li><a href="https://openrss.org/blog/go-easy-on-the-feeds-reddit">Open RSS &mdash; Go easy on the feeds, Reddit (June 22, 2026; covers the May 28, 2026 moderator survey post)</a></li>
+<li><a href="https://gattyworks.com/news/reddit-ends-rss-feeds-and-public-api">GattyWorks &mdash; Reddit RSS and Public API Shutdown Dates (2026)</a></li>
+</ul>
+</div>
+
+  </main>
+  <footer>
+    © 2026 ThreadGrab · <a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/#faq">FAQ</a> · <a href="/contact">Contact</a>
+    <br>Not affiliated with Meta or Threads.
+  </footer>
+</body>
+</html>
