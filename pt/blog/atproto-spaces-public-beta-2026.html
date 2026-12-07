@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATProto Spaces em beta pública: grupos privados são a nova fronteira da captura</title>
+  <meta name="description" content="O ATProto Spaces abriu a beta pública em 1º de dezembro de 2026, com 1.300 PDS em 24 horas. O que grupos privados portáteis significam para o arquivo social.">
+  <meta name="keywords" content="ATProto Spaces, beta pública ATProto Spaces, Atmosphere Groups, grupos privados Bluesky, PDS, arquivo de conteúdo social, ThreadGrab">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="ThreadGrab">
+  <link rel="canonical" href="https://threadgrab.com/pt/blog/atproto-spaces-public-beta-2026">
+  <link rel="alternate" hreflang="en" href="https://threadgrab.com/en/blog/atproto-spaces-public-beta-2026">
+  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/blog/atproto-spaces-public-beta-2026">
+  <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/blog/atproto-spaces-public-beta-2026">
+  <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/en/blog/atproto-spaces-public-beta-2026">
+  <meta property="og:title" content="ATProto Spaces em beta pública: grupos privados são a nova fronteira da captura">
+  <meta property="og:description" content="O ATProto Spaces abriu a beta pública em 1º de dezembro de 2026, com 1.300 PDS em 24 horas. O que grupos privados portáteis significam para o arquivo social.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://threadgrab.com/pt/blog/atproto-spaces-public-beta-2026">
+  <meta property="og:site_name" content="ThreadGrab">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-02">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ATProto Spaces em beta pública: grupos privados são a nova fronteira da captura">
+  <meta name="twitter:description" content="O ATProto Spaces abriu a beta pública em 1º de dezembro de 2026, com 1.300 PDS em 24 horas. O que grupos privados portáteis significam para o arquivo social.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; line-height: 1.6; }
+    header { padding: 20px 24px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1a1a1a; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .logo span { color: #20d5ec; }
+    .lang-bar { margin-left: auto; display: flex; gap: 6px; }
+    .lang-bar a { color: #888; text-decoration: none; font-size: 0.85rem; padding: 4px 8px; border-radius: 4px; }
+    .lang-bar a:hover, .lang-bar a.active { color: #fff; background: #222; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+    .breadcrumb { color: #666; font-size: 0.85rem; margin-bottom: 24px; }
+    .breadcrumb a { color: #20d5ec; text-decoration: none; }
+    h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.25; margin-bottom: 12px; }
+    h1 span { color: #20d5ec; }
+    .meta { color: #888; font-size: 0.9rem; margin-bottom: 32px; }
+    h2 { font-size: 1.4rem; margin: 36px 0 16px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 12px; }
+    p { margin-bottom: 16px; color: #ccc; }
+    a { color: #20d5ec; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #222; }
+    th { color: #20d5ec; font-weight: 600; }
+    td { color: #ccc; }
+    pre { background: #1a1a1a; border-radius: 8px; padding: 16px; overflow-x: auto; margin: 16px 0 24px; }
+    pre code { font-family: 'SF Mono', Monaco, monospace; font-size: 0.85rem; color: #e0e0e0; }
+    ul, ol { margin: 0 0 16px 20px; color: #ccc; }
+    li { margin-bottom: 8px; }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+    .faq-item p { color: #aaa; font-size: 0.95rem; }
+    .related { background: #141414; border: 1px solid #1f1f1f; border-radius: 10px; padding: 18px 22px; margin: 28px 0; }
+    .related h3 { margin-top: 0; }
+    .related ul { list-style: none; padding: 0; margin: 0; }
+    .related a { text-decoration: none; }
+    .cta { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border-radius: 12px; padding: 28px; margin: 32px 0 24px; }
+    .cta h3 { margin-top: 0; margin-bottom: 8px; color: #fff; }
+    .cta-btn { display: inline-block; margin-top: 12px; padding: 10px 22px; background: #20d5ec; color: #000; font-weight: 600; border-radius: 6px; text-decoration: none; }
+    footer { border-top: 1px solid #1a1a1a; padding: 24px; text-align: center; color: #666; font-size: 0.85rem; }
+    footer a { color: #888; text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: #20d5ec; }
+    .sources { color: #777; font-size: 0.88rem; line-height: 1.7; }
+    .sources a { color: #20d5ec; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="https://threadgrab.com/pt/">Thread<span>Grab</span></a>
+    <div class="lang-bar">
+      <a href="https://threadgrab.com/en/blog/atproto-spaces-public-beta-2026">EN</a>
+      <a href="https://threadgrab.com/pt/blog/atproto-spaces-public-beta-2026" class="active">PT</a>
+      <a href="https://threadgrab.com/id/blog/atproto-spaces-public-beta-2026">ID</a>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb">
+      <a href="https://threadgrab.com/pt/">Início</a> &rsaquo; <a href="/pt/blog/">Blog</a> &rsaquo; ATProto Spaces em beta pública: grupos privados são a nova fronteira da captura
+    </div>
+
+    <h1>ATProto Spaces em beta pública: <span>grupos privados</span> são a nova fronteira da captura</h1>
+    <p class="meta">2 de Dezembro, 2026 &middot; 8 min read &middot; Social Media Tools</p>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "ATProto Spaces em beta pública: grupos privados são a nova fronteira da captura",
+  "description": "O ATProto Spaces abriu a beta pública em 1º de dezembro de 2026, com 1.300 PDS em 24 horas. O que grupos privados portáteis significam para o arquivo social.",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "author": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/pt/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/pt/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://threadgrab.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://threadgrab.com/pt/blog/atproto-spaces-public-beta-2026"
+  }
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://threadgrab.com/pt/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://threadgrab.com/pt/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "ATProto Spaces em beta pública: grupos privados são a nova fronteira da captura",
+      "item": "https://threadgrab.com/pt/blog/atproto-spaces-public-beta-2026"
+    }
+  ]
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O que é um ATProto Space?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Um contexto social delimitado no AT Protocol: um grupo cujos dados vivem nas PDS dos membros, definidos por lexicons e exibidos por apps, com uma fronteira que decide quem tem acesso. Pode ser pequeno como um diário ou grande como uma comunidade de milhões."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como um Space difere de um feed ou de uma lista do Bluesky?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Feeds e listas são visões sobre posts públicos. Um space é um contêiner com membros: ele decide quem pode ver e usar os dados dentro dele, e o mesmo grupo aparece em apps diferentes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso entrar em um Space com minha conta atual do Bluesky?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. A beta pública está ativa em toda a rede, e as pessoas podem entrar com suas contas existentes. O suporte a spaces está ativado no Bluesky, Self Hosted Social, Eurosky, Blacksky, Northsky e outros provedores."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Os Spaces são privados?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Um space define uma fronteira, não uma promessa de sigilo: se um dado space é visível depende do app e dos membros dele. Trate qualquer coisa atrás de uma fronteira de membros como privada — registre para o seu próprio arquivo e não republicar o que você só pôde ver como membro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que devo registrar primeiro ao arquivar um Space?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O identificador do space e o app que o mostrou, a lista de membros no momento da captura, o lexicon ou tipo de registro usado pelos posts e a hora da captura. A lista de membros muda; sem a data, um leitor futuro não consegue dizer qual versão do grupo a sua captura mostra."
+      }
+    }
+  ]
+}
+    </script>
+
+
+<p>Em 1º de dezembro de 2026, a equipe do AT Protocol lançou a beta pública do atproto spaces &mdash; a maior expansão do protocolo desde o início. Um space permite compartilhar dados com um grupo de pessoas, em vez de com toda a internet pública: pode ser pequeno como um diário pessoal ou grande como uma comunidade de milhares ou até milhões de pessoas.</p>
+
+<p>A adoção foi rápida. Em 24 horas após o lançamento, mais de 1.300 hosts PDS já tinham o suporte a spaces ativado, e o suporte está ativo no Bluesky, Self Hosted Social, Eurosky, Blacksky, Northsky e outros provedores de infraestrutura. Qualquer pessoa com uma conta existente no Atmosphere pode entrar e começar a usar os apps de spaces hoje.</p>
+
+<p>Para quem salva conteúdo social, este é um novo tipo de alvo. Um post público é um tipo de registro; um grupo delimitado, com seus próprios membros, regras e história, é outro &mdash; e ele deixa de ser visível na web pública no momento em que você para de tratá-lo como público. Este artigo explica o que são os Spaces, como eles diferem das ferramentas de grupo que substituem e como registrar um deles da forma certa.</p>
+
+<h2>O que é um Space, na prática</h2>
+
+<p>Um space é uma versão leve e em miniatura da rede global atproto. Os dados continuam na PDS de cada pessoa, são definidos por lexicons e exibidos por apps &mdash; a mesma arquitetura da rede pública. A diferença é a fronteira: onde a rede global foi feita para acesso público, um space define um contexto social e uma fronteira ao redor dele que decide quem tem acesso. Se uma pessoa ou um app recebe acesso a um space, pode acessar todos os dados dentro dele.</p>
+
+<p>Essa fronteira é o que faz dos spaces o lugar certo para as partes da vida online que nunca pertenceram a uma timeline pública: fotos de família, organização da comunidade local, conversas em grupo com amigos, coleções pessoais. A equipe do protocolo trabalhou nos spaces durante a maior parte de 2026, rodou um alpha em agosto e refez o desenho com os desenvolvedores antes desta beta. Documentação, tutoriais, apps de exemplo e atualizações dos SDKs de TypeScript e Go foram lançados junto, além de um utilitário Jetstream para spaces e do suporte a spaces na PDS de referência.</p>
+
+<p>A primeira vitrine é o Atmosphere Groups, uma especificação de grupos sociais abertos sobre o protocolo spaces, construída por desenvolvedores do ecossistema &mdash; grupos sociais por padrão, que guardam todos os tipos de dados, funcionam entre apps e aparecem juntos em apps diferentes no Atmosphere. O app de compartilhamento de fotos Grain já traz o Atmosphere Groups embutido.</p>
+
+<h2>Rede pública vs Spaces vs as ferramentas de grupo antigas</h2>
+
+<p>Os Spaces não substituem a postagem pública. Eles ficam ao lado dela &mdash; e ao lado das ferramentas de grupo das grandes plataformas, que estão todas se movendo ao mesmo tempo:</p>
+
+<table>
+<tr><th>Ferramenta</th><th>Quem pode ver</th><th>Portátil?</th><th>O que registrar</th></tr>
+<tr><td>Posts públicos do Bluesky</td><td>Qualquer pessoa na internet</td><td>Sim &mdash; a conta se move entre hosts PDS e apps</td><td>Registro do post, DID do autor, hora da captura</td></tr>
+<tr><td>ATProto Spaces</td><td>Membros do space; a fronteira decide</td><td>Sim &mdash; os grupos aparecem entre apps</td><td>ID do space, lista de membros, lexicon, hora da captura</td></tr>
+<tr><td>Comunidades do X</td><td>Membros &mdash; mas o X está encerrando as Comunidades em favor dos grupos XChat</td><td>Não &mdash; preso ao X</td><td>Exporte antes do fim do encerramento</td></tr>
+<tr><td>Comunidades do Threads</td><td>Qualquer pessoa pode propor uma; os membros votam para criá-la</td><td>Não &mdash; preso ao Threads</td><td>Rótulo da comunidade, data da proposta, resultado da votação</td></tr>
+<tr><td>Servidores do Discord</td><td>Apenas membros com convite</td><td>Não &mdash; preso ao Discord</td><td>ID do servidor, lista de canais, hora da captura</td></tr>
+</table>
+
+<p>O padrão é o ponto: as duas plataformas que se movem mais rápido se moveram para grupos na mesma semana &mdash; o Threads abriu propostas e votação de comunidades, e o atproto lançou grupos portáteis. A versão portátil é a que um arquivista pode acompanhar entre apps; as presas a uma plataforma precisam ser capturadas onde vivem.</p>
+
+<h2>Como acompanhar um Space como arquivista</h2>
+
+<ol>
+<li><strong>Comece pelo anúncio, não por um boato.</strong> Salve o post oficial e a especificação do Atmosphere Groups como os primeiros registros, com a data anexada.</li>
+<li><strong>Anote a PDS e o app.</strong> Um space vive nas PDS dos membros e é exibido por apps &mdash; registre qual host PDS e qual app mostrou ele para você, porque o mesmo space pode parecer diferente em outro app.</li>
+<li><strong>Registre a fronteira, não só o conteúdo.</strong> Quem é membro, para que serve o space e qual lexicon define os registros dele &mdash; essa é a parte que diz a um leitor futuro o que a captura realmente cobre.</li>
+<li><strong>Indexe o que você salvou, sempre do mesmo jeito.</strong> Uma linha por exportação, para que uma pasta de capturas continue pesquisável.</li>
+<li><strong>Capture de novo em um cronograma.</strong> A lista de membros muda; um space aberto em dezembro pode ser só para membros em janeiro, e uma exportação só para membros é a única prova do que ele continha.</li>
+</ol>
+
+<p>Primeiro, salve as duas páginas que definem o lançamento:</p>
+
+<pre><code># Save the announcement and the Groups spec as the first records.
+mkdir -p archive/atproto-spaces-2026
+curl -sL "https://atproto.com/blog/the-spaces-public-beta-is-now-live" \
+  -o archive/atproto-spaces-2026/announcement.html
+curl -sL "https://www.atmospheregroups.org/" \
+  -o archive/atproto-spaces-2026/groups-spec.html
+ls -l archive/atproto-spaces-2026/</code></pre>
+
+<p>Depois, mantenha um índice de cada exportação de Space que você salvar, para que a pasta continue pesquisável em vez de virar uma pilha de arquivos:</p>
+
+<pre><code>import glob
+import json
+import os
+
+# Index every saved Space export the same way: file, size, top-level keys.
+for path in sorted(glob.glob("archive/spaces/*.json")):
+    data = json.load(open(path, encoding="utf-8"))
+    keys = ", ".join(sorted(data.keys()))
+    print(os.path.basename(path), "|", os.path.getsize(path), "bytes |", keys)</code></pre>
+
+<h2>FAQ</h2>
+
+<div class="faq-item"><h3>O que é um ATProto Space?</h3><p>Um contexto social delimitado no AT Protocol: um grupo cujos dados vivem nas PDS dos membros, definidos por lexicons e exibidos por apps, com uma fronteira que decide quem tem acesso. Pode ser pequeno como um diário ou grande como uma comunidade de milhões.</p></div>
+<div class="faq-item"><h3>Como um Space difere de um feed ou de uma lista do Bluesky?</h3><p>Feeds e listas são visões sobre posts públicos. Um space é um contêiner com membros: ele decide quem pode ver e usar os dados dentro dele, e o mesmo grupo aparece em apps diferentes.</p></div>
+<div class="faq-item"><h3>Posso entrar em um Space com minha conta atual do Bluesky?</h3><p>Sim. A beta pública está ativa em toda a rede, e as pessoas podem entrar com suas contas existentes. O suporte a spaces está ativado no Bluesky, Self Hosted Social, Eurosky, Blacksky, Northsky e outros provedores.</p></div>
+<div class="faq-item"><h3>Os Spaces são privados?</h3><p>Um space define uma fronteira, não uma promessa de sigilo: se um dado space é visível depende do app e dos membros dele. Trate qualquer coisa atrás de uma fronteira de membros como privada &mdash; registre para o seu próprio arquivo e não republicar o que você só pôde ver como membro.</p></div>
+<div class="faq-item"><h3>O que devo registrar primeiro ao arquivar um Space?</h3><p>O identificador do space e o app que o mostrou, a lista de membros no momento da captura, o lexicon ou tipo de registro usado pelos posts e a hora da captura. A lista de membros muda; sem a data, um leitor futuro não consegue dizer qual versão do grupo a sua captura mostra.</p></div>
+
+<h2>A conclusão</h2>
+
+<p>Os Spaces são o AT Protocol amadurecendo: a rede pública provou que contas podem ser portáteis, e agora os grupos também são portáteis. A beta é jovem &mdash; a equipe chama isto de tiro de largada, não de linha de chegada &mdash; mas 1.300 hosts PDS em um dia mostram que a base já está pronta.</p>
+
+<p>Para arquivistas, a regra é simples e urgente: um grupo que você vê hoje pode estar atrás de uma fronteira amanhã. Registre o space, os membros e a hora &mdash; enquanto ele ainda está na sua frente.</p>
+
+<div class="related"><h3>Relacionado no ThreadGrab</h3><ul>
+<li><a href="/pt/blog/marca-atproto-bluesky-threadgrab-2026">Marca ATProto e Bluesky: o que muda com o ThreadGrab</a></li>
+<li><a href="/pt/blog/x-comunidades-encerradas-xchat-grupos-2026">Comunidades do X encerradas: o que acontece com os grupos XChat</a></li>
+<li><a href="/pt/blog/bluesky-publicacao-texto-longo-arquivo-2026">Publicação de texto longo no Bluesky vs X Articles vs LinkedIn Newsletter</a></li>
+<li><a href="/pt/blog/bluesky-arquivo-posts-2026">Arquivo de posts do Bluesky 2026</a></li>
+<li><a href="/pt/blog/bluesky-para-markdown-salvar-posts-2026">Bluesky para Markdown: como salvar posts</a></li></ul></div>
+
+<div class="cta">
+  <h3>Arquive o grupo, não só o post</h3>
+  <p style="margin-bottom: 8px;">O ThreadGrab salva threads públicas do X, posts do Bluesky e artigos do LinkedIn como Markdown e JSON limpos, com a hora da captura anexada. Grupos se movem e fecham; o arquivo é o que continua sendo seu depois.</p>
+  <a href="https://threadgrab.com/pt/" class="cta-btn">Experimente o ThreadGrab →</a>
+</div>
+
+<div class="sources">
+
+<p><strong>Fontes primárias</strong></p>
+<ul>
+<li><a href="https://atproto.com/blog/the-spaces-public-beta-is-now-live">AT Protocol — The Spaces Public Beta is Now Live (verificado em 2026-12-02)</a></li>
+<li><a href="https://www.atmospheregroups.org/">Atmosphere Groups — especificação de grupos sociais abertos para atproto spaces</a></li></ul>
+
+</div>
+
+  </main>
+  <footer>
+    <a href="https://threadgrab.com/pt/">Home</a>
+    <a href="/pt/blog/">Blog</a>
+    <a href="https://threadgrab.com/pt/about/">About</a>
+    <a href="https://threadgrab.com/pt/privacy/">Privacy</a>
+    <span style="margin-left:12px;">&copy; 2026 ThreadGrab</span>
+  </footer>
+</body>
+</html>

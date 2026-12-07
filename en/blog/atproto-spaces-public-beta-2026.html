@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATProto Spaces Public Beta: Private Groups Are the New Capture Frontier</title>
+  <meta name="description" content="ATProto Spaces opened its public beta on Dec 1, 2026, with 1,300 PDS hosts on board in 24 hours. What portable private groups mean for saving social content.">
+  <meta name="keywords" content="ATProto Spaces, atproto spaces public beta, Atmosphere Groups, Bluesky private groups, PDS, social content archive, ThreadGrab">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="ThreadGrab">
+  <link rel="canonical" href="https://threadgrab.com/en/blog/atproto-spaces-public-beta-2026">
+  <link rel="alternate" hreflang="en" href="https://threadgrab.com/en/blog/atproto-spaces-public-beta-2026">
+  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/blog/atproto-spaces-public-beta-2026">
+  <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/blog/atproto-spaces-public-beta-2026">
+  <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/en/blog/atproto-spaces-public-beta-2026">
+  <meta property="og:title" content="ATProto Spaces Public Beta: Private Groups Are the New Capture Frontier">
+  <meta property="og:description" content="ATProto Spaces opened its public beta on Dec 1, 2026, with 1,300 PDS hosts on board in 24 hours. What portable private groups mean for saving social content.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://threadgrab.com/en/blog/atproto-spaces-public-beta-2026">
+  <meta property="og:site_name" content="ThreadGrab">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-02">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ATProto Spaces Public Beta: Private Groups Are the New Capture Frontier">
+  <meta name="twitter:description" content="ATProto Spaces opened its public beta on Dec 1, 2026, with 1,300 PDS hosts on board in 24 hours. What portable private groups mean for saving social content.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; line-height: 1.6; }
+    header { padding: 20px 24px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1a1a1a; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .logo span { color: #20d5ec; }
+    .lang-bar { margin-left: auto; display: flex; gap: 6px; }
+    .lang-bar a { color: #888; text-decoration: none; font-size: 0.85rem; padding: 4px 8px; border-radius: 4px; }
+    .lang-bar a:hover, .lang-bar a.active { color: #fff; background: #222; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+    .breadcrumb { color: #666; font-size: 0.85rem; margin-bottom: 24px; }
+    .breadcrumb a { color: #20d5ec; text-decoration: none; }
+    h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.25; margin-bottom: 12px; }
+    h1 span { color: #20d5ec; }
+    .meta { color: #888; font-size: 0.9rem; margin-bottom: 32px; }
+    h2 { font-size: 1.4rem; margin: 36px 0 16px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 12px; }
+    p { margin-bottom: 16px; color: #ccc; }
+    a { color: #20d5ec; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #222; }
+    th { color: #20d5ec; font-weight: 600; }
+    td { color: #ccc; }
+    pre { background: #1a1a1a; border-radius: 8px; padding: 16px; overflow-x: auto; margin: 16px 0 24px; }
+    pre code { font-family: 'SF Mono', Monaco, monospace; font-size: 0.85rem; color: #e0e0e0; }
+    ul, ol { margin: 0 0 16px 20px; color: #ccc; }
+    li { margin-bottom: 8px; }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+    .faq-item p { color: #aaa; font-size: 0.95rem; }
+    .related { background: #141414; border: 1px solid #1f1f1f; border-radius: 10px; padding: 18px 22px; margin: 28px 0; }
+    .related h3 { margin-top: 0; }
+    .related ul { list-style: none; padding: 0; margin: 0; }
+    .related a { text-decoration: none; }
+    .cta { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border-radius: 12px; padding: 28px; margin: 32px 0 24px; }
+    .cta h3 { margin-top: 0; margin-bottom: 8px; color: #fff; }
+    .cta-btn { display: inline-block; margin-top: 12px; padding: 10px 22px; background: #20d5ec; color: #000; font-weight: 600; border-radius: 6px; text-decoration: none; }
+    footer { border-top: 1px solid #1a1a1a; padding: 24px; text-align: center; color: #666; font-size: 0.85rem; }
+    footer a { color: #888; text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: #20d5ec; }
+    .sources { color: #777; font-size: 0.88rem; line-height: 1.7; }
+    .sources a { color: #20d5ec; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="https://threadgrab.com/en/">Thread<span>Grab</span></a>
+    <div class="lang-bar">
+      <a href="https://threadgrab.com/en/blog/atproto-spaces-public-beta-2026" class="active">EN</a>
+      <a href="https://threadgrab.com/pt/blog/atproto-spaces-public-beta-2026">PT</a>
+      <a href="https://threadgrab.com/id/blog/atproto-spaces-public-beta-2026">ID</a>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb">
+      <a href="https://threadgrab.com/en/">Home</a> &rsaquo; <a href="/en/blog/">Blog</a> &rsaquo; ATProto Spaces Public Beta: Private Groups Are the New Capture Frontier
+    </div>
+
+    <h1>ATProto Spaces Public Beta: <span>Private Groups</span> Are the New Capture Frontier</h1>
+    <p class="meta">December 2, 2026 &middot; 8 min read &middot; Social Media Tools</p>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "ATProto Spaces Public Beta: Private Groups Are the New Capture Frontier",
+  "description": "ATProto Spaces opened its public beta on Dec 1, 2026, with 1,300 PDS hosts on board in 24 hours. What portable private groups mean for saving social content.",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "author": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/en/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://threadgrab.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://threadgrab.com/en/blog/atproto-spaces-public-beta-2026"
+  }
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://threadgrab.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://threadgrab.com/en/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "ATProto Spaces Public Beta: Private Groups Are the New Capture Frontier",
+      "item": "https://threadgrab.com/en/blog/atproto-spaces-public-beta-2026"
+    }
+  ]
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is an ATProto Space?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A bounded social context on the AT Protocol: a group whose data lives in its members' PDS hosts, defined by lexicons and displayed by apps, with a boundary that decides who has access. It can be as small as a journal or as large as a community of millions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is a Space different from a Bluesky feed or list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Feeds and lists are views over public posts. A space is a container with membership: it decides who can see and use the data inside, and the same group shows up across different apps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I join a Space with my existing Bluesky account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The public beta is live across the network, and people can sign in with their existing accounts. Spaces support is enabled on Bluesky, Self Hosted Social, Eurosky, Blacksky, Northsky, and other providers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are Spaces private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A space defines a boundary, not a promise of secrecy: whether a given space is visible depends on the app and its membership. Treat anything behind a membership boundary as private — record it for your own archive, and do not republish what you were only allowed to see as a member."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I record first when I archive a Space?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The space's identifier and the app that showed it, the member list at capture time, the lexicon or record type its posts use, and the capture time. Membership changes; without the date, a later reader cannot tell which version of the group your capture shows."
+      }
+    }
+  ]
+}
+    </script>
+
+
+<p>On December 1, 2026, the AT Protocol team launched the public beta of atproto spaces &mdash; the biggest expansion to the protocol since it began. A space lets anyone share data with a group of people instead of the entire public internet: as small as a personal journal, as large as a community of thousands or even millions.</p>
+
+<p>The uptake was fast. Within 24 hours of release, more than 1,300 PDS hosts had spaces support enabled, and support is live across Bluesky, Self Hosted Social, Eurosky, Blacksky, Northsky, and other infrastructure providers. Anyone with an existing account across the Atmosphere can sign in and start using spaces apps today.</p>
+
+<p>For anyone who saves social content, this is a new kind of target. A public post is one kind of record; a bounded group with its own membership, rules, and history is another &mdash; and it stops being visible on the public web the moment you stop treating it as public. This article explains what Spaces are, how they differ from the group tools they replace, and how to record one properly.</p>
+
+<h2>What a Space actually is</h2>
+
+<p>A space is a lightweight, miniature version of the global atproto network. The data still lives in each person&rsquo;s own PDS, is defined by lexicons, and is displayed by apps &mdash; the same architecture as the public network. The difference is the boundary: where the global network is built for public access, a space defines a social context and a boundary around it that decides who has access. If a person or app is granted access to a space, it can access all of the data inside it.</p>
+
+<p>That boundary is what makes spaces a home for the parts of online life that never belonged on a public timeline: family photos, local community organizing, friend-sized group chats, personal collections. The protocol team worked on spaces for most of 2026, ran an alpha in August, and rebuilt the design with developers before this beta. Docs, tutorials, sample apps, and updates to the TypeScript and Go SDKs shipped with the launch, along with a Jetstream spaces utility and spaces support in the reference PDS.</p>
+
+<p>The first showcase is Atmosphere Groups, a spec for open social groups on the spaces protocol, built by ecosystem developers &mdash; groups that are social by default, hold all types of data, work across apps, and show up together in different apps across the Atmosphere. The Grain photo-sharing app already has Atmosphere Groups built in.</p>
+
+<h2>Public network vs Spaces vs the old group tools</h2>
+
+<p>Spaces do not replace public posting. They sit next to it &mdash; and next to the group tools on the big platforms, which are all moving at once:</p>
+
+<table>
+<tr><th>Tool</th><th>Who can see it</th><th>Portable?</th><th>What to record</th></tr>
+<tr><td>Bluesky public posts</td><td>Anyone on the internet</td><td>Yes &mdash; the account moves between PDS hosts and apps</td><td>Post record, author DID, capture time</td></tr>
+<tr><td>ATProto Spaces</td><td>Members of the space; the boundary decides</td><td>Yes &mdash; groups show up across apps</td><td>Space ID, member list, lexicon, capture time</td></tr>
+<tr><td>X Communities</td><td>Members &mdash; but X is shutting Communities down in favour of XChat groups</td><td>No &mdash; locked to X</td><td>Export before the shutdown completes</td></tr>
+<tr><td>Threads communities</td><td>Anyone can propose one; members vote to create it</td><td>No &mdash; locked to Threads</td><td>Community label, proposal date, vote result</td></tr>
+<tr><td>Discord servers</td><td>Invite-gated members</td><td>No &mdash; locked to Discord</td><td>Server ID, channel list, capture time</td></tr>
+</table>
+
+<p>The pattern is the point: the two platforms moving fastest both moved toward groups in the same week &mdash; Threads opened community proposals and voting, and atproto shipped portable ones. The portable version is the one an archiver can follow across apps; the locked ones have to be captured where they live.</p>
+
+<h2>How to track a Space as an archiver</h2>
+
+<ol>
+<li><strong>Start from the announcement, not from a rumour.</strong> Save the official post and the Atmosphere Groups spec as the first records, with the date attached.</li>
+<li><strong>Note the PDS and the app.</strong> A space lives in its members&rsquo; PDS hosts and is displayed by apps &mdash; record which PDS host and which app showed it to you, because the same space can look different in another app.</li>
+<li><strong>Record the boundary, not just the content.</strong> Who is a member, what the space is for, and which lexicon defines its records &mdash; that is the part that tells a later reader what the capture actually covers.</li>
+<li><strong>Index what you saved, the same way every time.</strong> One line per export, so a folder of captures stays searchable.</li>
+<li><strong>Re-capture on a schedule.</strong> Membership changes; a space that was open in December can be members-only in January, and a member-only export is the only proof of what it contained.</li>
+</ol>
+
+<p>First, save the two pages that define the launch:</p>
+
+<pre><code># Save the announcement and the Groups spec as the first records.
+mkdir -p archive/atproto-spaces-2026
+curl -sL "https://atproto.com/blog/the-spaces-public-beta-is-now-live" \
+  -o archive/atproto-spaces-2026/announcement.html
+curl -sL "https://www.atmospheregroups.org/" \
+  -o archive/atproto-spaces-2026/groups-spec.html
+ls -l archive/atproto-spaces-2026/</code></pre>
+
+<p>Then keep an index of every Space export you save, so the folder stays searchable instead of turning into a pile of files:</p>
+
+<pre><code>import glob
+import json
+import os
+
+# Index every saved Space export the same way: file, size, top-level keys.
+for path in sorted(glob.glob("archive/spaces/*.json")):
+    data = json.load(open(path, encoding="utf-8"))
+    keys = ", ".join(sorted(data.keys()))
+    print(os.path.basename(path), "|", os.path.getsize(path), "bytes |", keys)</code></pre>
+
+<h2>FAQ</h2>
+
+<div class="faq-item"><h3>What is an ATProto Space?</h3><p>A bounded social context on the AT Protocol: a group whose data lives in its members&rsquo; PDS hosts, defined by lexicons and displayed by apps, with a boundary that decides who has access. It can be as small as a journal or as large as a community of millions.</p></div>
+<div class="faq-item"><h3>How is a Space different from a Bluesky feed or list?</h3><p>Feeds and lists are views over public posts. A space is a container with membership: it decides who can see and use the data inside, and the same group shows up across different apps.</p></div>
+<div class="faq-item"><h3>Can I join a Space with my existing Bluesky account?</h3><p>Yes. The public beta is live across the network, and people can sign in with their existing accounts. Spaces support is enabled on Bluesky, Self Hosted Social, Eurosky, Blacksky, Northsky, and other providers.</p></div>
+<div class="faq-item"><h3>Are Spaces private?</h3><p>A space defines a boundary, not a promise of secrecy: whether a given space is visible depends on the app and its membership. Treat anything behind a membership boundary as private &mdash; record it for your own archive, and do not republish what you were only allowed to see as a member.</p></div>
+<div class="faq-item"><h3>What should I record first when I archive a Space?</h3><p>The space&rsquo;s identifier and the app that showed it, the member list at capture time, the lexicon or record type its posts use, and the capture time. Membership changes; without the date, a later reader cannot tell which version of the group your capture shows.</p></div>
+
+<h2>The bottom line</h2>
+
+<p>Spaces are the AT Protocol growing up: the public network proved accounts can be portable, and now groups are portable too. The beta is young &mdash; the team calls this the starting gun, not the finish line &mdash; but 1,300 PDS hosts in a day says the plumbing is already there.</p>
+
+<p>For archivers, the rule is simple and urgent: a group you can see today may sit behind a boundary tomorrow. Record the space, its members, and the time &mdash; while it is still in front of you.</p>
+
+<div class="related"><h3>Related on ThreadGrab</h3><ul>
+<li><a href="/en/blog/atproto-bluesky-data-portability-2026">ATProto Data Portability: What Moves With Your Bluesky Account</a></li>
+<li><a href="/en/blog/x-communities-shutdown-xchat-groups-2026">X Communities Shutdown: What Happens to XChat Groups</a></li>
+<li><a href="/en/blog/bluesky-long-form-vs-x-articles-linkedin-newsletter-2026">Bluesky Long-Form vs X Articles vs LinkedIn Newsletter</a></li>
+<li><a href="/en/blog/bluesky-post-archiving-solutions-2026">Bluesky Post Archiving Solutions 2026</a></li>
+<li><a href="/en/blog/social-content-cross-posting-workflow-2026">Social Content Cross-Posting Workflow 2026</a></li></ul></div>
+
+<div class="cta">
+  <h3>Archive the group, not just the post</h3>
+  <p style="margin-bottom: 8px;">ThreadGrab saves public X threads, Bluesky posts and LinkedIn articles as clean Markdown and JSON, with the capture time attached. Groups move and close; the archive is what still belongs to you afterwards.</p>
+  <a href="https://threadgrab.com/en/" class="cta-btn">Try ThreadGrab →</a>
+</div>
+
+<div class="sources">
+
+<p><strong>Primary sources</strong></p>
+<ul>
+<li><a href="https://atproto.com/blog/the-spaces-public-beta-is-now-live">AT Protocol — The Spaces Public Beta is Now Live (verified 2026-12-02)</a></li>
+<li><a href="https://www.atmospheregroups.org/">Atmosphere Groups — open social groups spec for atproto spaces</a></li></ul>
+
+</div>
+
+  </main>
+  <footer>
+    <a href="https://threadgrab.com/en/">Home</a>
+    <a href="/en/blog/">Blog</a>
+    <a href="https://threadgrab.com/en/about/">About</a>
+    <a href="https://threadgrab.com/en/privacy/">Privacy</a>
+    <span style="margin-left:12px;">&copy; 2026 ThreadGrab</span>
+  </footer>
+</body>
+</html>
