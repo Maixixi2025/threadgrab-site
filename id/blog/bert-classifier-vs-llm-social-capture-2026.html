@@ -1,0 +1,330 @@
+<!--
+DRAFT — threadgrab.com (NOT published, awaiting user approval)
+slug: bert-classifier-vs-llm-social-capture-2026
+date: 2026-12-05
+title_en: BERT First, LLM Second: Triage Social Posts Before You Pay to Read Them
+title_pt: BERT primeiro, LLM depois: faça a triagem de posts sociais antes de pagar para lê-los
+title_id: BERT Dulu, LLM Kemudian: Pilah Postingan Sosial Sebelum Membayar untuk Membacanya
+description_en: Good-Job's BERT classifier sorts social posts into jobs and noise at 89.91% accuracy, 39 posts a second on CPU. Route only the keepers to an LLM — and archive the rest for free.
+description_pt: O classificador BERT do Good-Job separa posts sociais entre vagas e ruído com 89,91% de acurácia, 39 posts por segundo na CPU. Envie só o que importa ao LLM — e arquive o resto de graça.
+description_id: Klasifier BERT Good-Job memilah postingan menjadi lowongan dan noise dengan akurasi 89,91%, 39 postingan per detik di CPU. Kirim hanya yang penting ke LLM.
+target_en: en/blog/bert-classifier-vs-llm-social-capture-2026.html
+target_pt: pt/blog/bert-classifier-vs-llm-social-capture-2026.html
+target_id: id/blog/bert-classifier-vs-llm-social-capture-2026.html
+heat_source: Hermes daily briefing 2026-12-01, starred topic for threadgrab: BERT classifier instead of LLM for social job posts (samyak112/Good-Job)
+source: https://github.com/samyak112/Good-Job (verified 2026-12-05, HTTP 200 via browser read); model: https://huggingface.co/SpiderHomie/goodjob
+PUBLISH STEPS (do NOT execute until user approves): 1) copy the three files to en/blog/, pt/blog/, id/blog/ on the server; 2) update en/blog/index.html, pt/blog/index.html, id/blog/index.html posts lists; 3) if CLOUDFLARE_API_TOKEN is present: wrangler pages deploy . --project-name=threadgrab — otherwise commit + report the manual deploy command; 4) update drafts/state.json published[] (one entry per language, lang en/pt/id); 5) run regenerate-sitemap.py (verify it only picks up published blog pages, not drafts/) and confirm the three new pages are in sitemap.xml.
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BERT Dulu, LLM Kemudian: Pilah Postingan Sosial Sebelum Membayar untuk Membacanya</title>
+  <meta name="description" content="Klasifier BERT Good-Job memilah postingan menjadi lowongan dan noise dengan akurasi 89,91%, 39 postingan per detik di CPU. Kirim hanya yang penting ke LLM.">
+  <meta name="keywords" content="klasifier BERT media sosial, Good-Job, triase LLM postingan sosial, biaya tangkap konten sosial, arsip postingan sosial, ThreadGrab">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="ThreadGrab">
+  <link rel="canonical" href="https://threadgrab.com/id/blog/bert-classifier-vs-llm-social-capture-2026">
+  <link rel="alternate" hreflang="en" href="https://threadgrab.com/en/blog/bert-classifier-vs-llm-social-capture-2026">
+  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/blog/bert-classifier-vs-llm-social-capture-2026">
+  <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/blog/bert-classifier-vs-llm-social-capture-2026">
+  <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/en/blog/bert-classifier-vs-llm-social-capture-2026">
+  <meta property="og:title" content="BERT Dulu, LLM Kemudian: Pilah Postingan Sosial Sebelum Membayar untuk Membacanya">
+  <meta property="og:description" content="Klasifier BERT Good-Job memilah postingan menjadi lowongan dan noise dengan akurasi 89,91%, 39 postingan per detik di CPU. Kirim hanya yang penting ke LLM.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://threadgrab.com/id/blog/bert-classifier-vs-llm-social-capture-2026">
+  <meta property="og:site_name" content="ThreadGrab">
+  <meta property="og:locale" content="id_ID">
+  <meta property="article:published_time" content="2026-12-05">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BERT Dulu, LLM Kemudian: Pilah Postingan Sosial Sebelum Membayar untuk Membacanya">
+  <meta name="twitter:description" content="Klasifier BERT Good-Job memilah postingan menjadi lowongan dan noise dengan akurasi 89,91%, 39 postingan per detik di CPU. Kirim hanya yang penting ke LLM.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; line-height: 1.6; }
+    header { padding: 20px 24px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1a1a1a; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .logo span { color: #20d5ec; }
+    .lang-bar { margin-left: auto; display: flex; gap: 6px; }
+    .lang-bar a { color: #888; text-decoration: none; font-size: 0.85rem; padding: 4px 8px; border-radius: 4px; }
+    .lang-bar a:hover, .lang-bar a.active { color: #fff; background: #222; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+    .breadcrumb { color: #666; font-size: 0.85rem; margin-bottom: 24px; }
+    .breadcrumb a { color: #20d5ec; text-decoration: none; }
+    h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.25; margin-bottom: 12px; }
+    h1 span { color: #20d5ec; }
+    .meta { color: #888; font-size: 0.9rem; margin-bottom: 32px; }
+    h2 { font-size: 1.4rem; margin: 36px 0 16px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 12px; }
+    p { margin-bottom: 16px; color: #ccc; }
+    a { color: #20d5ec; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #222; }
+    th { color: #20d5ec; font-weight: 600; }
+    td { color: #ccc; }
+    pre { background: #1a1a1a; border-radius: 8px; padding: 16px; overflow-x: auto; margin: 16px 0 24px; }
+    pre code { font-family: 'SF Mono', Monaco, monospace; font-size: 0.85rem; color: #e0e0e0; }
+    ul, ol { margin: 0 0 16px 20px; color: #ccc; }
+    li { margin-bottom: 8px; }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+    .faq-item p { color: #aaa; font-size: 0.95rem; }
+    .related { background: #141414; border: 1px solid #1f1f1f; border-radius: 10px; padding: 18px 22px; margin: 28px 0; }
+    .related h3 { margin-top: 0; }
+    .related ul { list-style: none; padding: 0; margin: 0; }
+    .related a { text-decoration: none; }
+    .cta { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border-radius: 12px; padding: 28px; margin: 32px 0 24px; }
+    .cta h3 { margin-top: 0; margin-bottom: 8px; color: #fff; }
+    .cta-btn { display: inline-block; margin-top: 12px; padding: 10px 22px; background: #20d5ec; color: #000; font-weight: 600; border-radius: 6px; text-decoration: none; }
+    footer { border-top: 1px solid #1a1a1a; padding: 24px; text-align: center; color: #666; font-size: 0.85rem; }
+    footer a { color: #888; text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: #20d5ec; }
+    .sources { color: #777; font-size: 0.88rem; line-height: 1.7; }
+    .sources a { color: #20d5ec; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="https://threadgrab.com/id/">Thread<span>Grab</span></a>
+    <div class="lang-bar">
+      <a href="https://threadgrab.com/en/blog/bert-classifier-vs-llm-social-capture-2026">EN</a>
+      <a href="https://threadgrab.com/pt/blog/bert-classifier-vs-llm-social-capture-2026">PT</a>
+      <a href="https://threadgrab.com/id/blog/bert-classifier-vs-llm-social-capture-2026" class="active">ID</a>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb">
+      <a href="https://threadgrab.com/id/">Beranda</a> &rsaquo; <a href="/id/blog/">Blog</a> &rsaquo; BERT Dulu, LLM Kemudian: Pilah Postingan Sosial Sebelum Membayar untuk Membacanya
+    </div>
+
+    <h1>BERT Dulu, <span>LLM Kemudian:</span> Pilah Postingan Sosial Sebelum Membayar untuk Membacanya</h1>
+    <p class="meta">5 Desember 2026 &middot; 8 mnt baca &middot; Alat Media Sosial</p>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "BERT Dulu, LLM Kemudian: Pilah Postingan Sosial Sebelum Membayar untuk Membacanya",
+  "description": "Klasifier BERT Good-Job memilah postingan menjadi lowongan dan noise dengan akurasi 89,91%, 39 postingan per detik di CPU. Kirim hanya yang penting ke LLM.",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "author": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/id/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/id/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://threadgrab.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://threadgrab.com/id/blog/bert-classifier-vs-llm-social-capture-2026"
+  }
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Beranda",
+      "item": "https://threadgrab.com/id/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://threadgrab.com/id/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "BERT Dulu, LLM Kemudian: Pilah Postingan Sosial Sebelum Membayar untuk Membacanya",
+      "item": "https://threadgrab.com/id/blog/bert-classifier-vs-llm-social-capture-2026"
+    }
+  ]
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Apa yang dilakukan klasifier Good-Job?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ini adalah klasifier BERT yang membaca postingan media sosial dan memilahnya ke dalam satu dari empat kelas: ML Job, Job, Other (pekerjaan berbayar lain), atau Not Job. Flag biner is_job diturunkan dari empat kelas tersebut, sehingga apa pun yang bukan Not Job dihitung sebagai peluang potensial."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Seberapa akurat klasifier BERT kecil pada postingan sosial?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pada test set yang ditahan berisi 823 postingan, Good-Job mencapai akurasi 89,91% dengan macro-F1 0,874. Recall-nya 98,12% pada kelas Not Job, 89,36% pada ML Job, 87,57% pada Job, dan 84,71% pada Other. Pembagian data dikelompokkan berdasarkan penulis, sehingga akun yang sama tidak pernah muncul di data latih dan data uji."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Seberapa cepat, dan berapa biaya menjalankannya?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sekitar 39 postingan per detik di CPU dengan 6 thread dan batch size 32, mengukur waktu forward pass tanpa kuantisasi. Klasifier ini berjalan lokal, sehingga tidak ada biaya per postingan lewat API — biayanya hanyalah waktu CPU Anda sendiri."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kapan saya tetap harus memakai LLM, bukan klasifier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gunakan LLM setelah triase, pada postingan yang dipertahankan klasifier. Ekstraksi, peringkasan, dan penilaian kasus sulit adalah pekerjaan LLM. Klasifikasi atas sekumpulan kategori yang sudah diketahui adalah pekerjaan klasifier — mengirim setiap postingan ke LLM terlebih dahulu berarti membayar untuk membaca noise juga."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bisakah saya memakai Good-Job untuk topik selain lowongan kerja?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tidak secara langsung — klasifier ini dilatih pada postingan lowongan kerja. Namun polanya bisa dipindahkan: bersihkan teks, hapus near-duplicate, bagi berdasarkan penulis agar evaluasinya jujur, lalu latih satu head BERT kecil dengan label Anda sendiri. Repositorinya mendokumentasikan seluruh proses persiapan data dan pelatihan."
+      }
+    }
+  ]
+}
+    </script>
+
+
+<p>Setiap alur tangkap konten sosial menemui dinding yang sama: timeline sebagian besar noise, dan alat yang paling baik membacanya — large language model — menagih per token. Kirim setiap postingan yang ditangkap ke LLM dan Anda membayar untuk membaca postingan yang memang akan Anda buang.</p>
+
+<p>Solusinya adalah memilah dulu, baru membaca. Sebuah klasifier kecil, yang dilatih untuk satu tugas sempit, dapat melakukan pemilahan di CPU Anda sendiri dengan biaya praktis nol — dan hanya postingan yang lolos pemilahan yang sampai ke LLM. Sebuah proyek open-source baru, Good-Job, menunjukkan seberapa jauh ide ini bisa berjalan: sebuah klasifier BERT yang membaca postingan media sosial dan memilahnya menjadi lowongan kerja dan segala hal lain, dengan akurasi 89,91% dan sekitar 39 postingan per detik di CPU.</p>
+
+<p>Artikel ini menjelaskan pola triase, membandingkan tiga cara memilah timeline, dan menunjukkan cara menambahkan langkah klasifier ke alur tangkap — supaya arsip Anda tetap lengkap dan tagihan LLM Anda hanya mencakup postingan yang penting.</p>
+
+<h2>Mengapa triase sebelum LLM</h2>
+
+<p>Media sosial memang repetitif. Pengumuman lowongan yang sama diposting ulang oleh job board, dikutip agregator, dan ditulis ulang oleh belasan akun. Sebuah tangkapan berisi seribu postingan bisa dengan mudah memuat beberapa ratus salinan dari segelintir pengumuman yang sama, bercampur meme, opini, dan iklan. Sebuah LLM membaca semuanya dengan harga penuh.</p>
+
+<p>Klasifier mengubah hitungannya. Ia melakukan satu hal sempit — memasukkan setiap postingan ke satu ember — dan melakukannya secara lokal. Angka-angka Good-Job membuat poin ini konkret: pada test set yang ditahan berisi 823 postingan, ia mencapai akurasi 89,91% dengan macro-F1 0,874, dan berjalan sekitar 39 postingan per detik di CPU dengan 6 thread dan batch size 32, tanpa kuantisasi. Itu cukup cepat untuk memilah tangkapan sehari dalam hitungan detik, di perangkat yang sudah Anda miliki.</p>
+
+<p>Angka lain yang penting adalah recall pada kelas noise: 98,12% pada <em>Not Job</em>. Langkah triase yang membuang sinyal asli lebih buruk daripada tanpa triase sama sekali. Klasifier yang hampir tidak pernah mengira peluang asli sebagai noise aman diletakkan di depan langkah yang mahal — 1,88% yang terlewat adalah harga filter, dan Anda tetap menyimpan arsip lengkapnya, jadi tidak ada yang benar-benar hilang.</p>
+
+<h2>Tiga cara memilah timeline</h2>
+
+<p>Ada tiga cara praktis untuk memutuskan postingan tangkapan mana yang layak mendapat perhatian LLM. Ketiganya berbeda dalam biaya, kecepatan, dan cara mereka gagal.</p>
+
+<table>
+<tr><th>Metode</th><th>Biaya</th><th>Kecepatan</th><th>Akurasi pada tugas tetap</th><th>Paling cocok untuk</th></tr>
+<tr><td>Aturan kata kunci</td><td>Gratis</td><td>Instan</td><td>Rapuh — melewatkan parafrasa, tersandung slang</td><td>Potongan kasar pertama, atau feed yang sudah Anda kenal baik</td></tr>
+<tr><td>Klasifier BERT (Good-Job)</td><td>Gratis setelah pelatihan — berjalan di CPU lokal</td><td>Sekitar 39 postingan/detik di CPU</td><td>Akurasi 89,91%, macro-F1 0,874 pada 823 postingan yang ditahan</td><td>Triase bervolume tinggi untuk satu kategori yang diketahui</td></tr>
+<tr><td>LLM zero-shot</td><td>Biaya API per token untuk setiap postingan, termasuk noise</td><td>Satu panggilan API per postingan (atau batch)</td><td>Tinggi, tetapi Anda membayar fleksibilitas yang jarang dipakai</td><td>Kasus sulit, ekstraksi, dan penilaian postingan yang dipertahankan</td></tr>
+</table>
+
+<p>Tabel ini menunjukkan pembagian kerja, bukan pemenang. Kata kunci adalah jaring murah dengan lubang besar. Klasifier adalah jaring yang dilatih: ia belajar seperti apa postingan lowongan dari contoh nyata, termasuk yang ditulis ulang, dan tidak memungut biaya per postingan setelah dilatih. LLM adalah pembaca paling mampu dan paling mahal — jadi ia harus membaca terakhir, dan hanya apa yang dipertahankan langkah-langkah yang lebih murah.</p>
+
+<h2>Cara kerja Good-Job</h2>
+
+<p>Good-Job adalah encoder BERT dengan satu classification head empat kelas. Setiap postingan mendapat satu dari empat label: <em>ML Job</em> untuk peran machine learning dan AI, <em>Job</em> untuk pekerjaan berbayar lain yang terkait software, <em>Other</em> untuk pekerjaan berbayar yang bukan software — anotasi data, RLHF, pekerjaan evaluator — dan <em>Not Job</em> untuk segala hal lain. Flag biner <em>is_job</em> diturunkan dari empat kelas: apa pun yang bukan <em>Not Job</em> dihitung sebagai peluang potensial.</p>
+
+<p>Yang membuat proyek ini layak ditiru bukan modelnya — melainkan persiapan datanya. Penulisnya tegas: dataset yang besar belum tentu beragam: postingan berulang membuat training set terlihat lebih besar tanpa menambah informasi. Maka pipeline-nya membersihkan teks, menghapus near-duplicate dengan deteksi kemiripan (MiniLM dan TF-IDF, diselesaikan dengan graph, bukan ambang datar), dan membagi data dengan pengelompokan penulis, supaya akun yang sama tidak bocor dari pelatihan ke pengujian. Ketidakseimbangan kelas ditangani tanpa mendistorsi distribusi validasi dan pengujian.</p>
+
+<p>Disiplin itulah alasan angka pengujiannya dapat dipercaya. Akurasi pada test set yang penuh postingan dari akun yang sudah dilihat model hanyalah sanjungan; akurasi 89,91% pada 823 postingan dari penulis yang belum pernah dilihat adalah pengukuran nyata. Proyek ini publik di GitHub, model terlatihnya ada di Hugging Face, dan repositorinya mendokumentasikan pembersihan data maupun proses pelatihan secara lengkap.</p>
+
+<h2>Tambahkan langkah triase ke alur tangkap Anda</h2>
+
+<ol>
+<li><strong>Tangkap semuanya, seperti biasa.</strong> Simpan dulu postingan mentahnya. Triase tidak pernah menghapus — ia hanya memutuskan apa yang dibaca LLM berikutnya. Arsip tetap lengkap apa pun yang terjadi.</li>
+<li><strong>Muat klasifier secara lokal.</strong> Model terlatihnya publik di Hugging Face, jadi Anda dapat menjalankannya dengan pipeline transformers standar tanpa melatih apa pun sendiri.</li>
+<li><strong>Klasifikasikan batch dan lampirkan labelnya.</strong> Jalankan setiap postingan yang ditangkap lewat klasifier dan simpan labelnya bersama postingan. Langkah inilah yang memakan waktu hitungan detik, bukan dolar.</li>
+<li><strong>Kirim hanya yang dipertahankan ke LLM.</strong> Saring berdasarkan label yang Anda pedulikan dan serahkan kumpulan yang lebih kecil itu ke LLM untuk ekstraksi atau ringkasan.</li>
+<li><strong>Periksa ulang yang ditolak secara berkala.</strong> Cicipi tumpukan <em>Not Job</em> sesekali. Jika klasifier mulai melewatkan jenis postingan baru, itu sinyal untuk memberi label ulang dan melatih kembali — bukan untuk membuang filter.</li>
+</ol>
+
+<p>Pertama, muat model publik dan klasifikasikan satu batch tangkapan:</p>
+
+<pre><code>from transformers import pipeline
+
+# Load the public Good-Job classifier (BERT, four classes).
+clf = pipeline(
+    "text-classification",
+    model="SpiderHomie/goodjob",
+    top_k=None,
+)
+
+posts = [
+    "Hiring: ML engineer, remote, $180k — apply by Friday.",
+    "My cat learned to open doors.",
+]
+for post in posts:
+    print(clf(post))</code></pre>
+
+<p>Lalu arsipkan semuanya, tetapi antrekan hanya yang dipertahankan untuk LLM:</p>
+
+<pre><code>import json
+
+# Keep every post in the cheap archive; send only likely jobs to the LLM.
+rows = json.load(open("classified.json", encoding="utf-8"))
+keep = [r for r in rows if r["label"] != "Not Job"]
+json.dump(rows, open("archive/all_posts.json", "w"), ensure_ascii=False)
+json.dump(keep, open("llm_queue.json", "w"), ensure_ascii=False)
+print(len(rows), "captured /", len(keep), "sent to the LLM")</code></pre>
+
+<h2>FAQ</h2>
+
+<div class="faq-item"><h3>Apa yang dilakukan klasifier Good-Job?</h3><p>Ini adalah klasifier BERT yang membaca postingan media sosial dan memilahnya ke dalam satu dari empat kelas: ML Job, Job, Other (pekerjaan berbayar lain), atau Not Job. Flag biner is_job diturunkan dari empat kelas tersebut, sehingga apa pun yang bukan Not Job dihitung sebagai peluang potensial.</p></div>
+<div class="faq-item"><h3>Seberapa akurat klasifier BERT kecil pada postingan sosial?</h3><p>Pada test set yang ditahan berisi 823 postingan, Good-Job mencapai akurasi 89,91% dengan macro-F1 0,874. Recall-nya 98,12% pada kelas Not Job, 89,36% pada ML Job, 87,57% pada Job, dan 84,71% pada Other. Pembagian data dikelompokkan berdasarkan penulis, sehingga akun yang sama tidak pernah muncul di data latih dan data uji.</p></div>
+<div class="faq-item"><h3>Seberapa cepat, dan berapa biaya menjalankannya?</h3><p>Sekitar 39 postingan per detik di CPU dengan 6 thread dan batch size 32, mengukur waktu forward pass tanpa kuantisasi. Klasifier ini berjalan lokal, sehingga tidak ada biaya per postingan lewat API — biayanya hanyalah waktu CPU Anda sendiri.</p></div>
+<div class="faq-item"><h3>Kapan saya tetap harus memakai LLM, bukan klasifier?</h3><p>Gunakan LLM setelah triase, pada postingan yang dipertahankan klasifier. Ekstraksi, peringkasan, dan penilaian kasus sulit adalah pekerjaan LLM. Klasifikasi atas sekumpulan kategori yang sudah diketahui adalah pekerjaan klasifier — mengirim setiap postingan ke LLM terlebih dahulu berarti membayar untuk membaca noise juga.</p></div>
+<div class="faq-item"><h3>Bisakah saya memakai Good-Job untuk topik selain lowongan kerja?</h3><p>Tidak secara langsung — klasifier ini dilatih pada postingan lowongan kerja. Namun polanya bisa dipindahkan: bersihkan teks, hapus near-duplicate, bagi berdasarkan penulis agar evaluasinya jujur, lalu latih satu head BERT kecil dengan label Anda sendiri. Repositorinya mendokumentasikan seluruh proses persiapan data dan pelatihan.</p></div>
+
+<h2>Kesimpulan</h2>
+
+<p>Good-Job adalah bukti kecil dengan implikasi besar: klasifier BERT yang dilatih untuk satu tugas sempit dapat memilah postingan sosial dengan akurasi 89,91%, 39 postingan per detik, di CPU yang sudah Anda miliki — dan hampir tidak pernah mengira peluang asli sebagai noise. LLM tetap menjadi pembaca terbaik yang Anda punya. Hanya saja ia tidak seharusnya menjadi yang pertama. Pilah dengan model murah, baca dengan model mahal, dan simpan seluruh arsipnya apa pun yang terjadi.</p>
+
+<p>Aturan yang sama berlaku untuk alur tangkap apa pun: biaya membaca semuanya bukanlah biaya alatnya, melainkan biaya membaca noise. Letakkan filter di depannya.</p>
+
+<div class="related"><h3>Terkait di ThreadGrab</h3><ul>
+<li><a href="/id/blog/tweet-md-api-alur-kerja-llm-2026">Tweet ke Markdown: Alur Kerja LLM untuk Postingan yang Diarsipkan</a></li>
+<li><a href="/id/blog/x-to-markdown-3-methods-2026">X ke Markdown: 3 Metode Menyimpan Thread</a></li>
+<li><a href="/id/blog/x-thread-archiving-tools-2026">Alat Pengarsipan Thread X 2026</a></li>
+<li><a href="/id/blog/social-content-repurposing-tools-2026">Alat Repurposing Konten Sosial 2026</a></li>
+<li><a href="/id/blog/x-articles-vs-bluesky-vs-linkedin-newsletter-2026">X Articles vs Bluesky vs LinkedIn Newsletter</a></li></ul></div>
+
+<div class="cta">
+  <h3>Tangkap dulu, pilah kemudian, baca yang penting</h3>
+  <p style="margin-bottom: 8px;">ThreadGrab menyimpan thread X publik, postingan Bluesky, dan artikel LinkedIn sebagai Markdown dan JSON yang bersih, dengan waktu tangkap terlampir. Jalankan klasifier pada arsip Anda, kirim hanya yang dipertahankan ke LLM Anda, dan simpan semuanya — arsip adalah milik Anda yang tetap tinggal sesudahnya.</p>
+  <a href="https://threadgrab.com/id/" class="cta-btn">Coba ThreadGrab →</a>
+</div>
+
+<div class="sources">
+
+<p><strong>Sumber utama</strong></p>
+<ul>
+<li><a href="https://github.com/samyak112/Good-Job">Good-Job — klasifier BERT untuk lowongan kerja dalam postingan media sosial (terverifikasi 2026-12-05)</a></li>
+<li><a href="https://huggingface.co/SpiderHomie/goodjob">Model Good-Job di Hugging Face — SpiderHomie/goodjob</a></li></ul>
+
+</div>
+
+  </main>
+  <footer>
+    <a href="https://threadgrab.com/id/">Beranda</a>
+    <a href="/id/blog/">Blog</a>
+    <a href="https://threadgrab.com/id/about/">Tentang</a>
+    <a href="https://threadgrab.com/id/privacy/">Privasi</a>
+    <span style="margin-left:12px;">&copy; 2026 ThreadGrab</span>
+  </footer>
+</body>
+</html>

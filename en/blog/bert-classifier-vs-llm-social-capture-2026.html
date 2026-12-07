@@ -1,0 +1,330 @@
+<!--
+DRAFT — threadgrab.com (NOT published, awaiting user approval)
+slug: bert-classifier-vs-llm-social-capture-2026
+date: 2026-12-05
+title_en: BERT First, LLM Second: Triage Social Posts Before You Pay to Read Them
+title_pt: BERT primeiro, LLM depois: faça a triagem de posts sociais antes de pagar para lê-los
+title_id: BERT Dulu, LLM Kemudian: Pilah Postingan Sosial Sebelum Membayar untuk Membacanya
+description_en: Good-Job's BERT classifier sorts social posts into jobs and noise at 89.91% accuracy, 39 posts a second on CPU. Send only the keepers to an LLM.
+description_pt: O classificador BERT do Good-Job separa posts sociais entre vagas e ruído com 89,91% de acurácia, 39 posts por segundo na CPU. Envie só o que importa ao LLM — e arquive o resto de graça.
+description_id: Klasifier BERT Good-Job memilah postingan sosial menjadi lowongan dan noise dengan akurasi 89,91%, 39 postingan per detik di CPU. Kirim hanya yang penting ke LLM — dan arsipkan sisanya gratis.
+target_en: en/blog/bert-classifier-vs-llm-social-capture-2026.html
+target_pt: pt/blog/bert-classifier-vs-llm-social-capture-2026.html
+target_id: id/blog/bert-classifier-vs-llm-social-capture-2026.html
+heat_source: Hermes daily briefing 2026-12-01, starred topic for threadgrab: BERT classifier instead of LLM for social job posts (samyak112/Good-Job)
+source: https://github.com/samyak112/Good-Job (verified 2026-12-05, HTTP 200 via browser read); model: https://huggingface.co/SpiderHomie/goodjob
+PUBLISH STEPS (do NOT execute until user approves): 1) copy the three files to en/blog/, pt/blog/, id/blog/ on the server; 2) update en/blog/index.html, pt/blog/index.html, id/blog/index.html posts lists; 3) if CLOUDFLARE_API_TOKEN is present: wrangler pages deploy . --project-name=threadgrab — otherwise commit + report the manual deploy command; 4) update drafts/state.json published[] (one entry per language, lang en/pt/id); 5) run regenerate-sitemap.py (verify it only picks up published blog pages, not drafts/) and confirm the three new pages are in sitemap.xml.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BERT First, LLM Second: Triage Social Posts Before You Pay to Read Them</title>
+  <meta name="description" content="Good-Job's BERT classifier sorts social posts into jobs and noise at 89.91% accuracy, 39 posts a second on CPU. Send only the keepers to an LLM.">
+  <meta name="keywords" content="BERT classifier social media, Good-Job classifier, LLM triage social posts, social content capture cost, archive social posts, ThreadGrab">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="ThreadGrab">
+  <link rel="canonical" href="https://threadgrab.com/en/blog/bert-classifier-vs-llm-social-capture-2026">
+  <link rel="alternate" hreflang="en" href="https://threadgrab.com/en/blog/bert-classifier-vs-llm-social-capture-2026">
+  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/blog/bert-classifier-vs-llm-social-capture-2026">
+  <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/blog/bert-classifier-vs-llm-social-capture-2026">
+  <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/en/blog/bert-classifier-vs-llm-social-capture-2026">
+  <meta property="og:title" content="BERT First, LLM Second: Triage Social Posts Before You Pay to Read Them">
+  <meta property="og:description" content="Good-Job's BERT classifier sorts social posts into jobs and noise at 89.91% accuracy, 39 posts a second on CPU. Send only the keepers to an LLM.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://threadgrab.com/en/blog/bert-classifier-vs-llm-social-capture-2026">
+  <meta property="og:site_name" content="ThreadGrab">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-05">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BERT First, LLM Second: Triage Social Posts Before You Pay to Read Them">
+  <meta name="twitter:description" content="Good-Job's BERT classifier sorts social posts into jobs and noise at 89.91% accuracy, 39 posts a second on CPU. Send only the keepers to an LLM.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; line-height: 1.6; }
+    header { padding: 20px 24px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1a1a1a; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .logo span { color: #20d5ec; }
+    .lang-bar { margin-left: auto; display: flex; gap: 6px; }
+    .lang-bar a { color: #888; text-decoration: none; font-size: 0.85rem; padding: 4px 8px; border-radius: 4px; }
+    .lang-bar a:hover, .lang-bar a.active { color: #fff; background: #222; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+    .breadcrumb { color: #666; font-size: 0.85rem; margin-bottom: 24px; }
+    .breadcrumb a { color: #20d5ec; text-decoration: none; }
+    h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.25; margin-bottom: 12px; }
+    h1 span { color: #20d5ec; }
+    .meta { color: #888; font-size: 0.9rem; margin-bottom: 32px; }
+    h2 { font-size: 1.4rem; margin: 36px 0 16px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 12px; }
+    p { margin-bottom: 16px; color: #ccc; }
+    a { color: #20d5ec; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #222; }
+    th { color: #20d5ec; font-weight: 600; }
+    td { color: #ccc; }
+    pre { background: #1a1a1a; border-radius: 8px; padding: 16px; overflow-x: auto; margin: 16px 0 24px; }
+    pre code { font-family: 'SF Mono', Monaco, monospace; font-size: 0.85rem; color: #e0e0e0; }
+    ul, ol { margin: 0 0 16px 20px; color: #ccc; }
+    li { margin-bottom: 8px; }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+    .faq-item p { color: #aaa; font-size: 0.95rem; }
+    .related { background: #141414; border: 1px solid #1f1f1f; border-radius: 10px; padding: 18px 22px; margin: 28px 0; }
+    .related h3 { margin-top: 0; }
+    .related ul { list-style: none; padding: 0; margin: 0; }
+    .related a { text-decoration: none; }
+    .cta { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border-radius: 12px; padding: 28px; margin: 32px 0 24px; }
+    .cta h3 { margin-top: 0; margin-bottom: 8px; color: #fff; }
+    .cta-btn { display: inline-block; margin-top: 12px; padding: 10px 22px; background: #20d5ec; color: #000; font-weight: 600; border-radius: 6px; text-decoration: none; }
+    footer { border-top: 1px solid #1a1a1a; padding: 24px; text-align: center; color: #666; font-size: 0.85rem; }
+    footer a { color: #888; text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: #20d5ec; }
+    .sources { color: #777; font-size: 0.88rem; line-height: 1.7; }
+    .sources a { color: #20d5ec; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="https://threadgrab.com/en/">Thread<span>Grab</span></a>
+    <div class="lang-bar">
+      <a href="https://threadgrab.com/en/blog/bert-classifier-vs-llm-social-capture-2026" class="active">EN</a>
+      <a href="https://threadgrab.com/pt/blog/bert-classifier-vs-llm-social-capture-2026">PT</a>
+      <a href="https://threadgrab.com/id/blog/bert-classifier-vs-llm-social-capture-2026">ID</a>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb">
+      <a href="https://threadgrab.com/en/">Home</a> &rsaquo; <a href="/en/blog/">Blog</a> &rsaquo; BERT First, LLM Second: Triage Social Posts Before You Pay to Read Them
+    </div>
+
+    <h1>BERT First, <span>LLM Second:</span> Triage Social Posts Before You Pay to Read Them</h1>
+    <p class="meta">December 5, 2026 &middot; 8 min read &middot; Social Media Tools</p>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "BERT First, LLM Second: Triage Social Posts Before You Pay to Read Them",
+  "description": "Good-Job's BERT classifier sorts social posts into jobs and noise at 89.91% accuracy, 39 posts a second on CPU. Send only the keepers to an LLM.",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "author": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/en/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://threadgrab.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://threadgrab.com/en/blog/bert-classifier-vs-llm-social-capture-2026"
+  }
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://threadgrab.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://threadgrab.com/en/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "BERT First, LLM Second: Triage Social Posts Before You Pay to Read Them",
+      "item": "https://threadgrab.com/en/blog/bert-classifier-vs-llm-social-capture-2026"
+    }
+  ]
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does the Good-Job classifier do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a BERT classifier that reads a social media post and sorts it into one of four classes: ML Job, Job, Other paid work, or Not Job. A binary is_job flag is derived from the four-class output, so anything that is not Not Job counts as a potential opportunity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is a small BERT classifier on social posts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On a held-out test set of 823 posts, Good-Job scored 89.91% accuracy with a macro-F1 of 0.874. Recall was 98.12% on the Not Job class, 89.36% on ML Job, 87.57% on Job, and 84.71% on Other. The splits were grouped by author, so the same account never appears in both training and test data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How fast is it, and what does it cost to run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 39 posts per second on CPU with 6 threads and a batch size of 32, measuring forward-pass time without quantization. It runs locally, so there is no per-post API fee — the cost is your own CPU time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I still use an LLM instead of a classifier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the LLM after triage, on the posts the classifier kept. Extraction, summarising, and judging edge cases are LLM jobs. Classification of a known set of categories is a classifier job — sending every post to the LLM first means paying to read the noise too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use Good-Job for topics other than job posts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not directly — it was trained on job-related posts. But the pattern transfers: clean the text, remove near-duplicates, split by author so evaluation is honest, then train a small BERT head on your own labels. The repository documents the full data-preparation and training process."
+      }
+    }
+  ]
+}
+    </script>
+
+
+<p>Every social capture workflow hits the same wall: the timeline is mostly noise, and the tool that reads it best — a large language model — charges by the token. Send every captured post to an LLM and you pay to read the posts you were going to throw away anyway.</p>
+
+<p>The fix is to sort first and read second. A small classifier, trained for one narrow job, can do the sorting on your own CPU for effectively nothing — and only the posts that survive the sort ever reach the LLM. A new open-source project, Good-Job, shows exactly how far that idea goes: a BERT classifier that reads social media posts and sorts them into job opportunities and everything else, at 89.91% accuracy and about 39 posts a second on CPU.</p>
+
+<p>This article explains the triage pattern, compares the three ways to sort a timeline, and shows how to add a classifier step to a capture workflow — so your archive stays complete and your LLM bill only covers the posts that matter.</p>
+
+<h2>Why triage before the LLM</h2>
+
+<p>Social media is repetitive by design. The same job announcement gets reposted by job boards, quoted by aggregators, and reworded by a dozen accounts. A capture of a thousand posts can easily contain a few hundred copies of the same handful of announcements, mixed with memes, hot takes, and ads. An LLM reads all of it at full price.</p>
+
+<p>A classifier changes the arithmetic. It does one narrow thing — put each post in a bucket — and it does it locally. Good-Job's numbers make the point concrete: on a held-out test set of 823 posts, it reached 89.91% accuracy with a macro-F1 of 0.874, and it runs at roughly 39 posts per second on CPU with 6 threads and a batch size of 32, without quantization. That is fast enough to sort a day's capture in seconds, on hardware you already own.</p>
+
+<p>The other number that matters is recall on the noise class: 98.12% on <em>Not Job</em>. A triage step that throws away real signal is worse than no triage at all. A classifier that almost never mistakes a real opportunity for noise is safe to put in front of the expensive step — the 1.88% it misses is the price of the filter, and you keep the full archive anyway, so nothing is ever truly lost.</p>
+
+<h2>Three ways to sort a timeline</h2>
+
+<p>There are three practical ways to decide which captured posts deserve LLM attention. They differ in cost, speed, and how gracefully they fail.</p>
+
+<table>
+<tr><th>Method</th><th>Cost</th><th>Speed</th><th>Accuracy on a fixed task</th><th>Best for</th></tr>
+<tr><td>Keyword rules</td><td>Free</td><td>Instant</td><td>Brittle — misses paraphrases, trips on slang</td><td>A first rough cut, or a feed you already know well</td></tr>
+<tr><td>BERT classifier (Good-Job)</td><td>Free after training — runs on local CPU</td><td>About 39 posts/sec on CPU</td><td>89.91% accuracy, 0.874 macro-F1 on 823 held-out posts</td><td>High-volume triage of one known category</td></tr>
+<tr><td>LLM zero-shot</td><td>Per-token API cost on every post, including the noise</td><td>One API call per post (or batch)</td><td>High, but you pay for flexibility you rarely use</td><td>Edge cases, extraction, and judging the keepers</td></tr>
+</table>
+
+<p>The table points to a division of labour, not a winner. Keywords are a cheap net with big holes. A classifier is a trained net: it learned what a job post looks like from real examples, including the reworded ones, and it costs nothing per post once trained. The LLM is the most capable reader and the most expensive one — so it should read last, and only what the cheaper steps kept.</p>
+
+<h2>How Good-Job works</h2>
+
+<p>Good-Job is a BERT encoder with a single four-class classification head. Each post gets one of four labels: <em>ML Job</em> for machine learning and AI roles, <em>Job</em> for other software-related paid work, <em>Other</em> for paid work that is not software — data annotation, RLHF, evaluator work — and <em>Not Job</em> for everything else. A binary <em>is_job</em> flag is derived from the four classes: anything that is not <em>Not Job</em> counts as a potential opportunity.</p>
+
+<p>What makes the project worth copying is not the model — it is the data preparation. The author is explicit that a large dataset is not necessarily a diverse one: repeated posts make a training set look bigger without adding information. So the pipeline cleans the text, removes near-duplicates with similarity detection (MiniLM and TF-IDF, resolved with a graph instead of a flat threshold), and splits the data grouped by author, so the same account never leaks from training into testing. Class imbalance is handled without distorting the validation and test distributions.</p>
+
+<p>That discipline is why the test numbers are believable. Accuracy on a test set full of posts from accounts the model has already seen would be flattery; accuracy on 823 posts from unseen authors, at 89.91%, is a real measurement. The project is public on GitHub, the trained model is on Hugging Face, and the repository documents both the data cleaning and the training process in full.</p>
+
+<h2>Add a triage step to your capture workflow</h2>
+
+<ol>
+<li><strong>Capture everything, as usual.</strong> Save the raw posts first. Triage never deletes — it only decides what the LLM reads next. The archive stays complete either way.</li>
+<li><strong>Load the classifier locally.</strong> The trained model is public on Hugging Face, so you can run it with a standard transformers pipeline and no training of your own.</li>
+<li><strong>Classify the batch and attach labels.</strong> Run every captured post through the classifier and store the label with the post. This is the step that costs seconds, not dollars.</li>
+<li><strong>Send only the keepers to the LLM.</strong> Filter to the labels you care about and hand that smaller set to the LLM for extraction or summaries.</li>
+<li><strong>Re-check the rejects on a schedule.</strong> Sample the <em>Not Job</em> pile now and then. If the classifier starts missing a new kind of post, that is a signal to relabel and retrain — not to drop the filter.</li>
+</ol>
+
+<p>First, load the public model and classify a captured batch:</p>
+
+<pre><code>from transformers import pipeline
+
+# Load the public Good-Job classifier (BERT, four classes).
+clf = pipeline(
+    "text-classification",
+    model="SpiderHomie/goodjob",
+    top_k=None,
+)
+
+posts = [
+    "Hiring: ML engineer, remote, $180k — apply by Friday.",
+    "My cat learned to open doors.",
+]
+for post in posts:
+    print(clf(post))</code></pre>
+
+<p>Then archive everything, but queue only the keepers for the LLM pass:</p>
+
+<pre><code>import json
+
+# Keep every post in the cheap archive; send only likely jobs to the LLM.
+rows = json.load(open("classified.json", encoding="utf-8"))
+keep = [r for r in rows if r["label"] != "Not Job"]
+json.dump(rows, open("archive/all_posts.json", "w"), ensure_ascii=False)
+json.dump(keep, open("llm_queue.json", "w"), ensure_ascii=False)
+print(len(rows), "captured /", len(keep), "sent to the LLM")</code></pre>
+
+<h2>FAQ</h2>
+
+<div class="faq-item"><h3>What does the Good-Job classifier do?</h3><p>It is a BERT classifier that reads a social media post and sorts it into one of four classes: ML Job, Job, Other paid work, or Not Job. A binary is_job flag is derived from the four-class output, so anything that is not Not Job counts as a potential opportunity.</p></div>
+<div class="faq-item"><h3>How accurate is a small BERT classifier on social posts?</h3><p>On a held-out test set of 823 posts, Good-Job scored 89.91% accuracy with a macro-F1 of 0.874. Recall was 98.12% on the Not Job class, 89.36% on ML Job, 87.57% on Job, and 84.71% on Other. The splits were grouped by author, so the same account never appears in both training and test data.</p></div>
+<div class="faq-item"><h3>How fast is it, and what does it cost to run?</h3><p>About 39 posts per second on CPU with 6 threads and a batch size of 32, measuring forward-pass time without quantization. It runs locally, so there is no per-post API fee — the cost is your own CPU time.</p></div>
+<div class="faq-item"><h3>When should I still use an LLM instead of a classifier?</h3><p>Use the LLM after triage, on the posts the classifier kept. Extraction, summarising, and judging edge cases are LLM jobs. Classification of a known set of categories is a classifier job — sending every post to the LLM first means paying to read the noise too.</p></div>
+<div class="faq-item"><h3>Can I use Good-Job for topics other than job posts?</h3><p>Not directly — it was trained on job-related posts. But the pattern transfers: clean the text, remove near-duplicates, split by author so evaluation is honest, then train a small BERT head on your own labels. The repository documents the full data-preparation and training process.</p></div>
+
+<h2>The bottom line</h2>
+
+<p>Good-Job is a small proof with a large implication: a BERT classifier trained for one narrow job can sort social posts at 89.91% accuracy, 39 posts a second, on a CPU you already own — and it almost never mistakes a real opportunity for noise. The LLM is still the best reader you have. It just should not be the first one. Sort with the cheap model, read with the expensive one, and keep the whole archive either way.</p>
+
+<p>The same rule applies to any capture workflow: the cost of reading everything is not the cost of the tool, it is the cost of reading the noise. Put a filter in front of it.</p>
+
+<div class="related"><h3>Related on ThreadGrab</h3><ul>
+<li><a href="/en/blog/tweet-md-api-llm-workflows-2026">Tweet to Markdown: LLM Workflows for Archived Posts</a></li>
+<li><a href="/en/blog/x-to-markdown-3-methods-2026">X to Markdown: 3 Methods to Save a Thread</a></li>
+<li><a href="/en/blog/x-thread-archiving-tools-2026">X Thread Archiving Tools 2026</a></li>
+<li><a href="/en/blog/social-content-repurposing-tools-2026">Social Content Repurposing Tools 2026</a></li>
+<li><a href="/en/blog/x-articles-vs-bluesky-vs-linkedin-newsletter-2026">X Articles vs Bluesky vs LinkedIn Newsletter</a></li></ul></div>
+
+<div class="cta">
+  <h3>Capture first, sort second, read what matters</h3>
+  <p style="margin-bottom: 8px;">ThreadGrab saves public X threads, Bluesky posts and LinkedIn articles as clean Markdown and JSON, with the capture time attached. Run a classifier over the archive, send only the keepers to your LLM, and keep everything — the archive is what still belongs to you afterwards.</p>
+  <a href="https://threadgrab.com/en/" class="cta-btn">Try ThreadGrab →</a>
+</div>
+
+<div class="sources">
+
+<p><strong>Primary sources</strong></p>
+<ul>
+<li><a href="https://github.com/samyak112/Good-Job">Good-Job — BERT classifier for job opportunities in social media posts (verified 2026-12-05)</a></li>
+<li><a href="https://huggingface.co/SpiderHomie/goodjob">Good-Job model on Hugging Face — SpiderHomie/goodjob</a></li></ul>
+
+</div>
+
+  </main>
+  <footer>
+    <a href="https://threadgrab.com/en/">Home</a>
+    <a href="/en/blog/">Blog</a>
+    <a href="https://threadgrab.com/en/about/">About</a>
+    <a href="https://threadgrab.com/en/privacy/">Privacy</a>
+    <span style="margin-left:12px;">&copy; 2026 ThreadGrab</span>
+  </footer>
+</body>
+</html>
