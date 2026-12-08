@@ -1,0 +1,399 @@
+<!--
+DRAFT — threadgrab.com (NOT published, awaiting user approval)
+slug: threads-communities-propose-vote-archive-2026
+date: 2026-12-07
+title_en: Threads Communities You Can Propose and Vote On — Archive Them First
+title_pt: Comunidades do Threads com proposta e voto: arquive antes de lançar
+title_id: Komunitas Threads Bisa Diusulkan dan Dipilih: Arsipkan Sebelum Meluncur
+description_en: Threads now lets anyone propose a community and vote it into existence. Proposed tags are public, searchable, and archivable — here is how to capture one before it goes live.
+description_pt: O Threads agora permite propor uma comunidade e votá-la para existir. Tags propostas são públicas e arquiváveis — veja como capturar uma antes de ir ao ar.
+description_id: Threads kini memungkinkan siapa pun mengusulkan komunitas dan memilihnya hingga jadi. Tag yang diusulkan bersifat publik, dapat dicari, dan diarsipkan — ini cara menangkapnya sebelum meluncur.
+target_en: en/blog/threads-communities-propose-vote-archive-2026.html
+target_pt: pt/blog/threads-communities-propose-vote-archive-2026.html
+target_id: id/blog/threads-communities-propose-vote-archive-2026.html
+heat_source: Hermes daily briefing 2026-12-02, social ⭐ item: Threads lets users propose and vote on new communities (500M MAU; X abandoned communities); Dec 2 ⭐ threadgrab topic (ATProto Spaces) already published 2026-12-02 as atproto-spaces-public-beta-2026
+source: https://techcrunch.com/2026/12/01/threads-now-lets-users-propose-and-vote-on-new-communities-adds-recommendations/ (verified 2026-12-07 via browser read, published 2026-12-01); https://www.threads.com/ and https://www.threads.com/search?q=Urban%20Sketching (verified 2026-12-07, HTTP 200 via curl)
+PUBLISH STEPS (do NOT execute until user approves): 1) copy the three files to en/blog/, pt/blog/, id/blog/ on the server; 2) update en/blog/index.html, pt/blog/index.html, id/blog/index.html posts lists; 3) if CLOUDFLARE_API_TOKEN is present: wrangler pages deploy . --project-name=threadgrab — otherwise commit + report the manual deploy command; 4) update drafts/state.json published[] (one entry per language, lang en/pt/id); 5) run regenerate-sitemap.py (verify it only picks up published blog pages, not drafts/) and confirm the three new pages are in sitemap.xml.
+-->
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comunidades do Threads com proposta e voto: arquive antes de lançar</title>
+  <meta name="description" content="O Threads agora permite propor uma comunidade e votá-la para existir. Tags propostas são públicas e arquiváveis — veja como capturar uma antes de ir ao ar.">
+  <meta name="keywords" content="comunidades Threads propor votar, arquivar comunidade Threads, tags comunidade Threads, X Communities encerramento, arquivo conteúdo social, ThreadGrab">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="ThreadGrab">
+  <link rel="canonical" href="https://threadgrab.com/pt/blog/threads-communities-propose-vote-archive-2026">
+  <link rel="alternate" hreflang="en" href="https://threadgrab.com/blog/threads-communities-propose-vote-archive-2026">
+  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/blog/threads-communities-propose-vote-archive-2026">
+  <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/blog/threads-communities-propose-vote-archive-2026">
+  <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/blog/threads-communities-propose-vote-archive-2026">
+  <meta property="og:title" content="Comunidades do Threads com proposta e voto: arquive antes de lançar">
+  <meta property="og:description" content="O Threads agora permite propor uma comunidade e votá-la para existir. Tags propostas são públicas e arquiváveis — veja como capturar uma antes de ir ao ar.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://threadgrab.com/pt/blog/threads-communities-propose-vote-archive-2026">
+  <meta property="og:site_name" content="ThreadGrab">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Comunidades do Threads com proposta e voto: arquive antes de lançar">
+  <meta name="twitter:description" content="O Threads agora permite propor uma comunidade e votá-la para existir. Tags propostas são públicas e arquiváveis — veja como capturar uma antes de ir ao ar.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; line-height: 1.6; }
+    header { padding: 20px 24px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1a1a1a; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .logo span { color: #20d5ec; }
+    .lang-bar { margin-left: auto; display: flex; gap: 6px; }
+    .lang-bar a { color: #888; text-decoration: none; font-size: 0.85rem; padding: 4px 8px; border-radius: 4px; }
+    .lang-bar a:hover, .lang-bar a.active { color: #fff; background: #222; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+    .breadcrumb { color: #666; font-size: 0.85rem; margin-bottom: 24px; }
+    .breadcrumb a { color: #20d5ec; text-decoration: none; }
+    h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.25; margin-bottom: 12px; }
+    h1 span { color: #20d5ec; }
+    .meta { color: #888; font-size: 0.9rem; margin-bottom: 32px; }
+    h2 { font-size: 1.4rem; margin: 36px 0 16px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 12px; }
+    p { margin-bottom: 16px; color: #ccc; }
+    a { color: #20d5ec; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #222; }
+    th { color: #20d5ec; font-weight: 600; }
+    td { color: #ccc; }
+    pre { background: #1a1a1a; border-radius: 8px; padding: 16px; overflow-x: auto; margin: 16px 0 24px; }
+    pre code { font-family: 'SF Mono', Monaco, monospace; font-size: 0.85rem; color: #e0e0e0; }
+    ul, ol { margin: 0 0 16px 20px; color: #ccc; }
+    li { margin-bottom: 8px; }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+    .faq-item p { color: #aaa; font-size: 0.95rem; }
+    .related { background: #141414; border: 1px solid #1f1f1f; border-radius: 10px; padding: 18px 22px; margin: 28px 0; }
+    .related h3 { margin-top: 0; }
+    .related ul { list-style: none; padding: 0; margin: 0; }
+    .related a { text-decoration: none; }
+    .cta { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border-radius: 12px; padding: 28px; margin: 32px 0 24px; }
+    .cta h3 { margin-top: 0; margin-bottom: 8px; color: #fff; }
+    .cta-btn { display: inline-block; margin-top: 12px; padding: 10px 22px; background: #20d5ec; color: #000; font-weight: 600; border-radius: 6px; text-decoration: none; }
+    footer { border-top: 1px solid #1a1a1a; padding: 24px; text-align: center; color: #666; font-size: 0.85rem; }
+    footer a { color: #888; text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: #20d5ec; }
+    .sources { color: #777; font-size: 0.88rem; line-height: 1.7; }
+    .sources a { color: #20d5ec; }
+      .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+@media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="https://threadgrab.com/pt/">Thread<span>Grab</span></a>
+    <nav class="site-nav" aria-label="Primary">
+    <a href="/pt/">Início</a>
+    <a href="/pt/blog/" class="active">Blog</a>
+    <a href="/pt/about">Sobre</a>
+    <a href="/pt/privacy">Privacidade</a>
+    <a href="/pt/terms">Termos</a>
+    <a href="/pt/#faq">FAQ</a> · <a href="/pt/contact">Contato</a>
+  </nav>
+    <div class="lang-bar">
+      <a href="https://threadgrab.com/blog/threads-communities-propose-vote-archive-2026">EN</a>
+      <a href="https://threadgrab.com/pt/blog/threads-communities-propose-vote-archive-2026" class="active">PT</a>
+      <a href="https://threadgrab.com/id/blog/threads-communities-propose-vote-archive-2026">ID</a>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb">
+      <a href="https://threadgrab.com/pt/">Início</a> &rsaquo; <a href="/pt/blog/">Blog</a> &rsaquo; Comunidades do Threads com proposta e voto: arquive antes de lançar
+    </div>
+
+    <h1>Comunidades do Threads com proposta e voto: <span>arquive antes de lançar</span></h1>
+    <p class="meta">7 de Dezembro, 2026 &middot; 8 min de leitura &middot; Ferramentas de Mídia Social</p>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Comunidades do Threads com proposta e voto: arquive antes de lançar",
+  "description": "O Threads agora permite propor uma comunidade e votá-la para existir. Tags propostas são públicas e arquiváveis — veja como capturar uma antes de ir ao ar.",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "author": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/pt/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/pt/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://threadgrab.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://threadgrab.com/pt/blog/threads-communities-propose-vote-archive-2026"
+  }
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://threadgrab.com/pt/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://threadgrab.com/pt/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Comunidades do Threads com proposta e voto: arquive antes de lançar",
+      "item": "https://threadgrab.com/pt/blog/threads-communities-propose-vote-archive-2026"
+    }
+  ]
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Qualquer pessoa pode propor uma comunidade no Threads agora?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. Desde 1º de dezembro de 2026, qualquer pessoa pode sugerir um tema para uma comunidade, e outros usuários votam se ela vira uma comunidade de verdade. Os votos sozinhos não decidem — a Meta revisa cada proposta segundo seus Padrões da Comunidade e verifica duplicatas antes de ela ir ao ar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Onde posso ver uma comunidade proposta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No perfil de quem propôs, onde a tag é pública, e clicando na tag para navegar nos resultados de busca daquele tema. Tags propostas aparecem em preto; comunidades oficiais aparecem em azul com um emoji. Os resultados de busca da tag também mostram uma barra de progresso de quão perto a proposta está de virar uma comunidade de verdade."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Os posts de uma comunidade proposta são públicos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. Os posts em si continuam públicos na web. O Threads oferece uma opção de respostas só para membros, que limita quem pode responder, não quem pode ler — então os posts de uma comunidade proposta podem ser capturados enquanto ela ainda aguarda aprovação."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual é a diferença para as Comunidades do X?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O X disse no início de 2026 que encerraria suas comunidades em maio de 2026. Elas continuam no ar, mas o aplicativo não permite criar novas comunidades, e o X direciona os usuários para grupos do XChat. O Threads vai na direção oposta: qualquer pessoa agora pode propor uma comunidade, e a Meta recomenda comunidades no feed Para Você e na Busca."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que devo capturar antes de uma comunidade ir ao ar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A tag, quem propôs, a data da proposta, o estado da barra de progresso e os posts já publicados com aquela tag. Capture de novo após o lançamento e guarde os dois registros — o par antes-e-depois é o registro de como a comunidade começou."
+      }
+    }
+  ]
+}
+    </script>
+
+
+<p>Em 1º de dezembro de 2026, o Threads abriu a criação de comunidades para todo mundo. Até então, só a Meta podia criar comunidades. Agora qualquer pessoa pode sugerir um tema, e outros usuários votam se ele vira uma comunidade de verdade. Os votos sozinhos não decidem — a Meta revisa cada proposta segundo seus Padrões da Comunidade e verifica duplicatas — mas a proposta em si é pública desde o primeiro dia.</p>
+
+<p>Essa fase pública é o que importa para quem arquiva conteúdo social. A tag de uma comunidade proposta fica visível no perfil de quem propôs, é clicável e mostra uma barra de progresso até virar uma comunidade de verdade. Os posts com ela são públicos na web. Em outras palavras, toda a história inicial de uma comunidade pode ser arquivada antes de a comunidade existir oficialmente — e, quando ela vai ao ar, a tag, os votos e os primeiros posts são o registro de como ela começou.</p>
+
+<p>Este artigo explica o que mudou, como as comunidades do Threads se comparam às Comunidades do X e como capturar uma comunidade proposta antes do lançamento.</p>
+
+<h2>O que mudou em 1º de dezembro</h2>
+
+<p>O Threads tem mais de 500 milhões de usuários ativos por mês, e as comunidades vêm crescendo no aplicativo desde que foram adicionadas há mais de um ano. Hoje são centenas, cobrindo hobbies, lugares, profissões, mídia, esportes, moda e jogos. As grandes incluem as comunidades da NFL e da WNBA, e as mais novas podem ganhar tração rápido — a comunidade de GTA 6 já tem mais de 50 mil membros.</p>
+
+<p>A atualização de dezembro muda quem pode criar uma comunidade e como as pessoas as encontram:</p>
+
+<ul>
+<li><strong>Qualquer pessoa pode propor.</strong> Quem quer criar uma comunidade sugere um tema e gera interesse postando sobre ele no Threads e em outros lugares da web. Alguns usuários já tinham visto convites para votar durante os testes; o recurso agora está oficialmente disponível para todo mundo.</li>
+<li><strong>As propostas são públicas.</strong> As tags de comunidade em votação são públicas e visíveis no perfil, ao lado das comunidades oficiais das quais a pessoa participa. Tags propostas aparecem em preto; as oficiais são links em azul com um emoji antes do nome.</li>
+<li><strong>O progresso é visível.</strong> Clicar numa tag proposta abre os resultados de busca daquele tema, com uma barra de progresso mostrando quão perto a sugestão está de virar uma comunidade de verdade.</li>
+<li><strong>A descoberta é integrada.</strong> A Meta agora recomenda comunidades no feed Para Você e na página de Busca, e pergunta aos recém-chegados do que eles gostam para sugerir as relevantes. O topo do feed também mostra tendências ligadas aos seus interesses, com links para conversas, comunidades e chats ao vivo.</li>
+<li><strong>Membros ganham cartões de comunidade.</strong> Modelos compartilháveis, em cores diferentes, para os membros se apresentarem e dizerem o que gostariam que os outros soubessem.</li>
+<li><strong>Respostas podem ser só para membros.</strong> Diferente das Comunidades do X, quem não é membro pode participar das discussões — mas uma comunidade pode limitar as respostas só a membros. Os posts em si continuam públicos na web.</li>
+<li><strong>Primeiro no celular, web em breve.</strong> Posts de comunidade já podem ser criados no iOS e no Android; a versão web vem em seguida.</li>
+</ul>
+
+<p>A atualização também é um contraste deliberado com o X. No início de 2026, o X disse que encerraria sua própria seção de comunidades em maio de 2026. As comunidades continuam no ar, e o X não publicou nenhuma reversão oficial — mas o aplicativo não permite criar novas comunidades, e direciona os usuários para o XChat para se conectar em torno de interesses. O Threads está construindo na direção oposta: propostas abertas, votos públicos e recomendações em todo lugar.</p>
+
+<div style="margin:28px 0;">
+<svg width="100%" viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+<text x="360" y="18" text-anchor="middle" font-size="12" letter-spacing="1.5" fill="#888888">COMO COMEÇA UMA COMUNIDADE DO THREADS</text>
+<rect x="0" y="32" width="160" height="96" rx="8" fill="#1a1a1a" stroke="#20d5ec"/>
+<text x="80" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1 · Propor</text>
+<text x="80" y="86" text-anchor="middle" font-size="12" fill="#aaaaaa">Qualquer pessoa</text>
+<text x="80" y="104" text-anchor="middle" font-size="12" fill="#aaaaaa">sugere um tema</text>
+<rect x="180" y="32" width="160" height="96" rx="8" fill="#1a1a1a" stroke="#20d5ec"/>
+<text x="260" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2 · Votar</text>
+<text x="260" y="86" text-anchor="middle" font-size="12" fill="#aaaaaa">Usuários votam</text>
+<text x="260" y="104" text-anchor="middle" font-size="12" fill="#aaaaaa">Meta revisa</text>
+<rect x="360" y="32" width="160" height="96" rx="8" fill="#1a1a1a" stroke="#20d5ec"/>
+<text x="440" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3 · Arquivar</text>
+<text x="440" y="86" text-anchor="middle" font-size="12" fill="#aaaaaa">Posts são públicos</text>
+<text x="440" y="104" text-anchor="middle" font-size="12" fill="#aaaaaa">capture agora</text>
+<rect x="540" y="32" width="160" height="96" rx="8" fill="#1a1a1a" stroke="#20d5ec"/>
+<text x="620" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4 · Lançar</text>
+<text x="620" y="86" text-anchor="middle" font-size="12" fill="#aaaaaa">A tag vira</text>
+<text x="620" y="104" text-anchor="middle" font-size="12" fill="#aaaaaa">comunidade oficial</text>
+<text x="170" y="88" text-anchor="middle" font-size="20" fill="#20d5ec">→</text>
+<text x="350" y="88" text-anchor="middle" font-size="20" fill="#20d5ec">→</text>
+<text x="530" y="88" text-anchor="middle" font-size="20" fill="#20d5ec">→</text>
+</svg>
+</div>
+
+<h2>Comunidades do Threads vs Comunidades do X</h2>
+
+<table>
+<tr><th>Recurso</th><th>Comunidades do Threads</th><th>Comunidades do X</th></tr>
+<tr><td>Quem pode criar</td><td>Qualquer pessoa pode propor um tema; outros usuários votam</td><td>Nenhuma comunidade nova pode ser criada</td></tr>
+<tr><td>Quem decide</td><td>Os votos ajudam, mas a Meta revisa cada proposta segundo os Padrões da Comunidade e duplicatas</td><td>Recurso congelado após o anúncio de encerramento de maio de 2026</td></tr>
+<tr><td>Participar da discussão</td><td>Não membros podem participar; existe a opção de respostas só para membros</td><td>Discussão limitada a membros</td></tr>
+<tr><td>Visibilidade da proposta</td><td>Tags propostas são públicas nos perfis, com barra de progresso nos resultados de busca</td><td>Não há processo de proposta</td></tr>
+<tr><td>Descoberta</td><td>Recomendadas no Para Você e na Busca; recém-chegados informam seus interesses</td><td>Usuários são direcionados para grupos do XChat</td></tr>
+<tr><td>Posts na web</td><td>Públicos</td><td>Posts públicos, mas o recurso em si está fechado para novas criações</td></tr>
+</table>
+
+<p>A comparação importa para arquivamento porque muda onde o registro mora. No X, uma comunidade é uma sala fechada cuja criação já é história passada. No Threads, uma comunidade começa como uma proposta pública com contagem de votos visível e uma tag pública — um registro que existe antes da comunidade.</p>
+
+<h2>Como arquivar uma comunidade proposta antes de ela ir ao ar</h2>
+
+<div style="margin:28px 0;">
+<svg width="100%" viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+<rect x="0" y="0" width="720" height="240" rx="12" fill="#1a1a1a"/>
+<text x="360" y="18" text-anchor="middle" font-size="12" letter-spacing="1.5" fill="#888888">ARQUIVE EM CINCO PASSOS</text>
+<line x1="24" y1="48" x2="24" y2="208" stroke="#20d5ec" stroke-width="2"/>
+<circle cx="24" cy="48" r="13" fill="#1a1a1a" stroke="#20d5ec" stroke-width="2"/>
+<text x="24" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="#20d5ec">1</text>
+<text x="48" y="53" font-size="13" fill="#ffffff">Encontre a proposta</text>
+<circle cx="24" cy="88" r="13" fill="#1a1a1a" stroke="#20d5ec" stroke-width="2"/>
+<text x="24" y="93" text-anchor="middle" font-size="13" font-weight="700" fill="#20d5ec">2</text>
+<text x="48" y="93" font-size="13" fill="#ffffff">Registre a barra de progresso</text>
+<circle cx="24" cy="128" r="13" fill="#1a1a1a" stroke="#20d5ec" stroke-width="2"/>
+<text x="24" y="133" text-anchor="middle" font-size="13" font-weight="700" fill="#20d5ec">3</text>
+<text x="48" y="133" font-size="13" fill="#ffffff">Capture os posts agora</text>
+<circle cx="24" cy="168" r="13" fill="#1a1a1a" stroke="#20d5ec" stroke-width="2"/>
+<text x="24" y="173" text-anchor="middle" font-size="13" font-weight="700" fill="#20d5ec">4</text>
+<text x="48" y="173" font-size="13" fill="#ffffff">Capture de novo após o lançamento</text>
+<circle cx="24" cy="208" r="13" fill="#1a1a1a" stroke="#20d5ec" stroke-width="2"/>
+<text x="24" y="213" text-anchor="middle" font-size="13" font-weight="700" fill="#20d5ec">5</text>
+<text x="48" y="213" font-size="13" fill="#ffffff">Guarde um registro, não só arquivos</text>
+</svg>
+</div>
+
+<ol>
+<li><strong>Encontre a proposta.</strong> Clique na tag no perfil de quem propôs, ou busque o tema no Threads. Tags propostas aparecem em preto; comunidades oficiais são azuis com um emoji. Registre a tag, quem propôs e a data em que você a encontrou.</li>
+<li><strong>Registre a barra de progresso.</strong> Os resultados de busca da tag mostram quão perto a sugestão está de virar uma comunidade de verdade. Salve uma captura de tela e anote a data — a barra se move conforme os votos chegam, e esse movimento faz parte da história.</li>
+<li><strong>Capture os posts com a tag agora.</strong> Os posts são públicos na web, então salve-os como Markdown ou JSON com a hora de captura, antes de a comunidade ir ao ar. Não espere a aprovação: os primeiros posts são os que mais provavelmente serão editados ou apagados depois.</li>
+<li><strong>Capture de novo após o lançamento.</strong> Quando a Meta aprovar a proposta, a mesma tag vira uma comunidade oficial. Capture de novo e guarde os dois registros — o par antes-e-depois é o registro de como a comunidade começou.</li>
+<li><strong>Guarde um registro, não só arquivos.</strong> Uma linha por captura, num único arquivo JSONL, para ver de relance quando cada estado foi registrado.</li>
+</ol>
+
+<p>Os posts com uma tag proposta são públicos — e as fotos e os vídeos neles também podem ser salvos. O <a href="https://threadgrab.com">ThreadGrab</a> baixa vídeos e imagens de qualquer post público do Threads: cole o link do post no threadgrab.com, grátis 3 vezes por dia, sem precisar de conta para começar. Salve a mídia agora, antes que os primeiros posts sejam editados ou apagados.</p>
+
+<p>Primeiro, registre a proposta como um manifesto JSON de uma linha — uma linha por captura, para o registro continuar expansível:</p>
+
+<pre><code>{"tag": "Urban Sketching", "status": "proposed", "progress_bar": "visible", "captured_at": "2026-12-07T10:00:00Z", "source": "https://www.threads.com/search?q=Urban%20Sketching"}</code></pre>
+
+<p>Depois, mantenha o registro com um pequeno script — rode-o cada vez que você revisar a proposta, e o arquivo vira uma linha do tempo da votação:</p>
+
+<pre><code>import json, datetime
+
+# Snapshot a proposed community tag: record what the tag page shows today.
+snapshot = {
+    "tag": "Urban Sketching",
+    "status": "proposed",
+    "progress_bar": "visible",
+    "captured_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+}
+with open("threads-communities.jsonl", "a", encoding="utf-8") as f:
+    f.write(json.dumps(snapshot, ensure_ascii=False) + "\n")
+print("Snapshot saved:", snapshot["captured_at"])</code></pre>
+
+<div style="margin:28px 0;">
+<svg width="100%" viewBox="0 0 720 170" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+<rect x="0" y="16" width="340" height="138" rx="8" fill="#1a1a1a" stroke="#444444"/>
+<text x="170" y="48" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#20d5ec">ANTES DO LANÇAMENTO</text>
+<text x="170" y="76" text-anchor="middle" font-size="12.5" fill="#cccccc">Tag proposta — preta</text>
+<text x="170" y="100" text-anchor="middle" font-size="12.5" fill="#cccccc">Barra de progresso visível</text>
+<text x="170" y="124" text-anchor="middle" font-size="12.5" fill="#cccccc">Posts públicos</text>
+<rect x="380" y="16" width="340" height="138" rx="8" fill="#1a1a1a" stroke="#20d5ec"/>
+<text x="550" y="48" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#20d5ec">DEPOIS DO LANÇAMENTO</text>
+<text x="550" y="76" text-anchor="middle" font-size="12.5" fill="#cccccc">Tag vira comunidade oficial</text>
+<text x="550" y="100" text-anchor="middle" font-size="12.5" fill="#cccccc">Azul com emoji</text>
+<text x="550" y="124" text-anchor="middle" font-size="12.5" fill="#cccccc">Capture de novo — guarde os dois</text>
+<text x="370" y="92" text-anchor="middle" font-size="20" fill="#20d5ec">→</text>
+</svg>
+</div>
+
+<h2>FAQ</h2>
+
+<div class="faq-item"><h3>Qualquer pessoa pode propor uma comunidade no Threads agora?</h3><p>Sim. Desde 1º de dezembro de 2026, qualquer pessoa pode sugerir um tema para uma comunidade, e outros usuários votam se ela vira uma. Os votos sozinhos não decidem — a Meta revisa cada proposta segundo seus Padrões da Comunidade e verifica duplicatas antes de ela ir ao ar.</p></div>
+<div class="faq-item"><h3>Onde posso ver uma comunidade proposta?</h3><p>No perfil de quem propôs, onde a tag é pública, e clicando na tag para navegar nos resultados de busca daquele tema. Tags propostas aparecem em preto; comunidades oficiais aparecem em azul com um emoji. Os resultados de busca da tag também mostram uma barra de progresso de quão perto a proposta está de virar uma comunidade de verdade.</p></div>
+<div class="faq-item"><h3>Os posts de uma comunidade proposta são públicos?</h3><p>Sim. Os posts em si continuam públicos na web. O Threads oferece uma opção de respostas só para membros, que limita quem pode responder, não quem pode ler — então os posts de uma comunidade proposta podem ser capturados enquanto ela ainda aguarda aprovação.</p></div>
+<div class="faq-item"><h3>Qual é a diferença para as Comunidades do X?</h3><p>O X disse no início de 2026 que encerraria suas comunidades em maio de 2026. Elas continuam no ar, mas o aplicativo não permite criar novas comunidades, e o X direciona os usuários para grupos do XChat. O Threads vai na direção oposta: qualquer pessoa agora pode propor uma comunidade, e a Meta recomenda comunidades no feed Para Você e na Busca.</p></div>
+<div class="faq-item"><h3>O que devo capturar antes de uma comunidade ir ao ar?</h3><p>A tag, quem propôs, a data da proposta, o estado da barra de progresso e os posts já publicados com aquela tag. Capture de novo após o lançamento e guarde os dois registros — o par antes-e-depois é o registro de como a comunidade começou.</p></div>
+
+<h2>A conclusão</h2>
+
+<p>As comunidades estão se tornando a unidade em torno da qual o conteúdo social se organiza — no Threads por proposta pública e voto, no X por uma porta que se fechou discretamente. A fase de proposta é a parte interessante para quem guarda registros: ela é pública, é curta e desaparece dentro da comunidade oficial quando a Meta a aprova. Arquive-a enquanto ainda está visível.</p>
+
+<p>Essa é a regra geral por trás de toda essa atualização. O começo de uma comunidade não é o anúncio de lançamento — é a tag no perfil de alguém, a barra de progresso na busca e os primeiros posts com um nome que ainda não existe oficialmente. Capture esses, e você tem a história. Espere o lançamento, e você só tem o comunicado.</p>
+
+<div class="related"><h3>Relacionado no ThreadGrab</h3><ul>
+<li><a href="/pt/blog/threads-meta-arquivar-2026">Arquivo Meta do Threads 2026: salve posts antes que desapareçam</a></li>
+<li><a href="/pt/blog/threads-ipad-cashtags-2026">Threads no iPad e cashtags: o que mudou para arquivamento</a></li>
+<li><a href="/pt/blog/atproto-spaces-public-beta-2026">Beta público do ATProto Spaces: comunidades privadas viram alvo de captura</a></li>
+<li><a href="/pt/blog/bluesky-arquivo-posts-2026">Arquivo de posts do Bluesky 2026</a></li>
+<li><a href="/pt/blog/x-comunidades-encerradas-xchat-grupos-2026">Encerramento das Comunidades do X: o que migra para grupos do XChat</a></li></ul></div>
+
+<div class="cta">
+  <h3>Capture a proposta, não só o lançamento</h3>
+  <p style="margin-bottom: 8px;">O ThreadGrab é um baixador de mídia do Threads: salve vídeos e imagens de qualquer post público do Threads — grátis 3 vezes por dia, sem precisar de conta para começar. Ele também salva posts públicos do Threads, threads do X e posts do Bluesky como Markdown e JSON limpos, com a hora de captura. Salve os posts de uma comunidade proposta enquanto a tag ainda é pública — o arquivo é o que continua sendo seu depois do lançamento.</p>
+  <a href="https://threadgrab.com/pt/" class="cta-btn">Experimente o ThreadGrab →</a>
+</div>
+
+<div class="sources">
+
+<p><strong>Fontes primárias</strong></p>
+<ul>
+<li><a href="https://techcrunch.com/2026/12/01/threads-now-lets-users-propose-and-vote-on-new-communities-adds-recommendations/">TechCrunch — Threads now lets users propose and vote on new communities (verificado em 2026-12-07, publicado em 2026-12-01)</a></li>
+<li><a href="https://www.threads.com/">Threads — threads.com (verificado em 2026-12-07, HTTP 200)</a></li></ul>
+
+</div>
+
+  </main>
+  <footer>
+    © 2026 ThreadGrab · <a href="/pt/">Início</a> · <a href="/pt/blog/">Blog</a> · <a href="/pt/about">Sobre</a> · <a href="/pt/privacy">Privacidade</a> · <a href="/pt/terms">Termos</a> · <a href="/pt/#faq">FAQ</a> · <a href="/pt/contact">Contato</a>
+    <br>Não afiliado a Meta ou Threads.
+  </footer>
+</body>
+</html>
