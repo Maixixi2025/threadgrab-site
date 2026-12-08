@@ -1,0 +1,399 @@
+<!--
+DRAFT — threadgrab.com (NOT published, awaiting user approval)
+slug: threads-communities-propose-vote-archive-2026
+date: 2026-12-07
+title_en: Threads Communities You Can Propose and Vote On — Archive Them First
+title_pt: Comunidades do Threads com proposta e voto: arquive antes de lançar
+title_id: Komunitas Threads Bisa Diusulkan dan Dipilih: Arsipkan Sebelum Meluncur
+description_en: Threads now lets anyone propose a community and vote it into existence. Proposed tags are public and archivable — capture one before it goes live.
+description_pt: O Threads agora permite propor uma comunidade e votá-la para existir. Tags propostas são públicas, pesquisáveis e arquiváveis — veja como capturar uma antes de ir ao ar.
+description_id: Threads kini memungkinkan siapa pun mengusulkan komunitas dan memilihnya hingga jadi. Tag yang diusulkan bersifat publik, dapat dicari, dan diarsipkan — ini cara menangkapnya sebelum meluncur.
+target_en: en/blog/threads-communities-propose-vote-archive-2026.html
+target_pt: pt/blog/threads-communities-propose-vote-archive-2026.html
+target_id: id/blog/threads-communities-propose-vote-archive-2026.html
+heat_source: Hermes daily briefing 2026-12-02, social ⭐ item: Threads lets users propose and vote on new communities (500M MAU; X abandoned communities); Dec 2 ⭐ threadgrab topic (ATProto Spaces) already published 2026-12-02 as atproto-spaces-public-beta-2026
+source: https://techcrunch.com/2026/12/01/threads-now-lets-users-propose-and-vote-on-new-communities-adds-recommendations/ (verified 2026-12-07 via browser read, published 2026-12-01); https://www.threads.com/ and https://www.threads.com/search?q=Urban%20Sketching (verified 2026-12-07, HTTP 200 via curl)
+PUBLISH STEPS (do NOT execute until user approves): 1) copy the three files to en/blog/, pt/blog/, id/blog/ on the server; 2) update en/blog/index.html, pt/blog/index.html, id/blog/index.html posts lists; 3) if CLOUDFLARE_API_TOKEN is present: wrangler pages deploy . --project-name=threadgrab — otherwise commit + report the manual deploy command; 4) update drafts/state.json published[] (one entry per language, lang en/pt/id); 5) run regenerate-sitemap.py (verify it only picks up published blog pages, not drafts/) and confirm the three new pages are in sitemap.xml.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Threads Communities You Can Propose and Vote On — Archive Them First</title>
+  <meta name="description" content="Threads now lets anyone propose a community and vote it into existence. Proposed tags are public and archivable — capture one before it goes live.">
+  <meta name="keywords" content="Threads communities propose vote, archive Threads community, Threads community tags, X Communities shutdown, social content archive, ThreadGrab">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="ThreadGrab">
+  <link rel="canonical" href="https://threadgrab.com/blog/threads-communities-propose-vote-archive-2026">
+  <link rel="alternate" hreflang="en" href="https://threadgrab.com/blog/threads-communities-propose-vote-archive-2026">
+  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/blog/threads-communities-propose-vote-archive-2026">
+  <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/blog/threads-communities-propose-vote-archive-2026">
+  <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/blog/threads-communities-propose-vote-archive-2026">
+  <meta property="og:title" content="Threads Communities You Can Propose and Vote On — Archive Them First">
+  <meta property="og:description" content="Threads now lets anyone propose a community and vote it into existence. Proposed tags are public and archivable — capture one before it goes live.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://threadgrab.com/blog/threads-communities-propose-vote-archive-2026">
+  <meta property="og:site_name" content="ThreadGrab">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Threads Communities You Can Propose and Vote On — Archive Them First">
+  <meta name="twitter:description" content="Threads now lets anyone propose a community and vote it into existence. Proposed tags are public and archivable — capture one before it goes live.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; line-height: 1.6; }
+    header { padding: 20px 24px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1a1a1a; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .logo span { color: #20d5ec; }
+    .lang-bar { margin-left: auto; display: flex; gap: 6px; }
+    .lang-bar a { color: #888; text-decoration: none; font-size: 0.85rem; padding: 4px 8px; border-radius: 4px; }
+    .lang-bar a:hover, .lang-bar a.active { color: #fff; background: #222; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+    .breadcrumb { color: #666; font-size: 0.85rem; margin-bottom: 24px; }
+    .breadcrumb a { color: #20d5ec; text-decoration: none; }
+    h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.25; margin-bottom: 12px; }
+    h1 span { color: #20d5ec; }
+    .meta { color: #888; font-size: 0.9rem; margin-bottom: 32px; }
+    h2 { font-size: 1.4rem; margin: 36px 0 16px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 12px; }
+    p { margin-bottom: 16px; color: #ccc; }
+    a { color: #20d5ec; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #222; }
+    th { color: #20d5ec; font-weight: 600; }
+    td { color: #ccc; }
+    pre { background: #1a1a1a; border-radius: 8px; padding: 16px; overflow-x: auto; margin: 16px 0 24px; }
+    pre code { font-family: 'SF Mono', Monaco, monospace; font-size: 0.85rem; color: #e0e0e0; }
+    ul, ol { margin: 0 0 16px 20px; color: #ccc; }
+    li { margin-bottom: 8px; }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+    .faq-item p { color: #aaa; font-size: 0.95rem; }
+    .related { background: #141414; border: 1px solid #1f1f1f; border-radius: 10px; padding: 18px 22px; margin: 28px 0; }
+    .related h3 { margin-top: 0; }
+    .related ul { list-style: none; padding: 0; margin: 0; }
+    .related a { text-decoration: none; }
+    .cta { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border-radius: 12px; padding: 28px; margin: 32px 0 24px; }
+    .cta h3 { margin-top: 0; margin-bottom: 8px; color: #fff; }
+    .cta-btn { display: inline-block; margin-top: 12px; padding: 10px 22px; background: #20d5ec; color: #000; font-weight: 600; border-radius: 6px; text-decoration: none; }
+    footer { border-top: 1px solid #1a1a1a; padding: 24px; text-align: center; color: #666; font-size: 0.85rem; }
+    footer a { color: #888; text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: #20d5ec; }
+    .sources { color: #777; font-size: 0.88rem; line-height: 1.7; }
+    .sources a { color: #20d5ec; }
+      .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+@media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="https://threadgrab.com/">Thread<span>Grab</span></a>
+    <nav class="site-nav" aria-label="Primary">
+    <a href="/">Home</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/about">About</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <a href="/#faq">FAQ</a> · <a href="/contact">Contact</a>
+  </nav>
+    <div class="lang-bar">
+      <a href="https://threadgrab.com/blog/threads-communities-propose-vote-archive-2026" class="active">EN</a>
+      <a href="https://threadgrab.com/pt/blog/threads-communities-propose-vote-archive-2026">PT</a>
+      <a href="https://threadgrab.com/id/blog/threads-communities-propose-vote-archive-2026">ID</a>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb">
+      <a href="https://threadgrab.com/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; Threads Communities You Can Propose and Vote On — Archive Them First
+    </div>
+
+    <h1>Threads Communities You Can Propose and Vote On — <span>Archive Them First</span></h1>
+    <p class="meta">December 7, 2026 &middot; 8 min read &middot; Social Media Tools</p>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Threads Communities You Can Propose and Vote On — Archive Them First",
+  "description": "Threads now lets anyone propose a community and vote it into existence. Proposed tags are public and archivable — capture one before it goes live.",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "author": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://threadgrab.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://threadgrab.com/blog/threads-communities-propose-vote-archive-2026"
+  }
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://threadgrab.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://threadgrab.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Threads Communities You Can Propose and Vote On — Archive Them First",
+      "item": "https://threadgrab.com/blog/threads-communities-propose-vote-archive-2026"
+    }
+  ]
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can anyone propose a Threads community now?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Since December 1, 2026, anyone can suggest a topic for a community, and other users vote on whether it becomes one. Votes alone do not decide — Meta reviews each proposal against its Community Standards and checks for duplicates before it goes live."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I see a proposed community?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On the proposer's profile, where the tag is public, and by clicking the tag to browse search results for that topic. Proposed tags appear in black; official communities appear in blue with an emoji. The tag search results also show a progress bar for how close the proposal is to becoming a real community."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are posts in a proposed community public?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The posts themselves remain public on the web. Threads offers a members-only replies option that limits who can reply, not who can read — so a proposed community's posts can be captured while it is still waiting for approval."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is this different from X Communities?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "X said earlier in 2026 that it would shut down its communities in May 2026. They are still live, but the app does not allow anyone to create new communities, and X steers users toward XChat groups instead. Threads is moving the opposite way: anyone can now propose a community, and Meta recommends communities in the For You feed and Search."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I capture before a community goes live?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tag, the proposer, the proposal date, the state of the progress bar, and the posts already published under the tag. Capture again after launch and keep both snapshots — the before-and-after pair is the record of how the community started."
+      }
+    }
+  ]
+}
+    </script>
+
+
+<p>On December 1, 2026, Threads opened community creation to everyone. Until then only Meta could create communities. Now anyone can suggest a topic, and other users vote on whether it becomes a real community. Votes alone do not decide — Meta reviews each proposal against its Community Standards and checks for duplicates — but the proposal itself is public from day one.</p>
+
+<p>That public phase is what matters if you archive social content. A proposed community tag is visible on the proposer's profile, clickable, and shows a progress bar toward becoming a real community. The posts under it are public on the web. In other words, a community's entire early history is archivable before the community officially exists — and once it goes live, the tag, the votes, and the early posts are the record of how it started.</p>
+
+<p>This article explains what changed, how Threads communities compare with X Communities, and how to capture a proposed community before it launches.</p>
+
+<h2>What changed on December 1</h2>
+
+<p>Threads has more than 500 million monthly active users, and communities have been growing on the app since they were added over a year ago. There are now hundreds of them, covering hobbies, places, professions, media, sports, fashion, and gaming. Large ones include the NFL and WNBA communities, and newer ones can gain traction fast — the GTA 6 community already has over 50,000 members.</p>
+
+<p>The December update changes who gets to start one, and how people find them:</p>
+
+<ul>
+<li><strong>Anyone can propose.</strong> Would-be creators suggest a topic and generate interest by posting about it on Threads and elsewhere on the web. Some users had already seen vote prompts during testing; the feature is now officially available to everyone.</li>
+<li><strong>Proposals are public.</strong> The community tags users vote on are public and visible on their profile, next to the official communities they have joined. Proposed tags appear in black; official ones are hyperlinked in blue with an emoji before the name.</li>
+<li><strong>Progress is visible.</strong> Clicking a proposed tag opens search results for that topic, with a progress bar showing how close the suggestion is to becoming a real community.</li>
+<li><strong>Discovery is built in.</strong> Meta now recommends communities in the For You feed and on the Search page, and asks newcomers what they are interested in so it can suggest relevant ones. The top of the feed also shows trends tied to your interests, linking to conversations, communities, and live chats.</li>
+<li><strong>Members get community cards.</strong> Shareable templates, in different colours, that let members introduce themselves and say what they would like others to know.</li>
+<li><strong>Replies can be members-only.</strong> Unlike X Communities, people who are not members can join in on discussions — but a community can limit replies to members only. The posts themselves stay public on the web.</li>
+<li><strong>Mobile first, web coming.</strong> Community posts can be created on iOS and Android now; the web version follows soon.</li>
+</ul>
+
+<p>The update is also a deliberate contrast with X. Earlier in 2026, X said it would shut down its own communities section in May 2026. The communities are still live, and X has published no official reversal — but the app does not allow anyone to create new communities, and steers users toward XChat for networking around interests. Threads is building in the opposite direction: open proposals, public votes, and recommendations everywhere.</p>
+
+<div style="margin:28px 0;">
+<svg width="100%" viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+<text x="360" y="18" text-anchor="middle" font-size="12" letter-spacing="1.5" fill="#888888">HOW A THREADS COMMUNITY STARTS</text>
+<rect x="0" y="32" width="160" height="96" rx="8" fill="#1a1a1a" stroke="#20d5ec"/>
+<text x="80" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1 · Propose</text>
+<text x="80" y="86" text-anchor="middle" font-size="12" fill="#aaaaaa">Anyone suggests</text>
+<text x="80" y="104" text-anchor="middle" font-size="12" fill="#aaaaaa">a topic</text>
+<rect x="180" y="32" width="160" height="96" rx="8" fill="#1a1a1a" stroke="#20d5ec"/>
+<text x="260" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2 · Vote</text>
+<text x="260" y="86" text-anchor="middle" font-size="12" fill="#aaaaaa">Users vote</text>
+<text x="260" y="104" text-anchor="middle" font-size="12" fill="#aaaaaa">Meta reviews</text>
+<rect x="360" y="32" width="160" height="96" rx="8" fill="#1a1a1a" stroke="#20d5ec"/>
+<text x="440" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3 · Archive</text>
+<text x="440" y="86" text-anchor="middle" font-size="12" fill="#aaaaaa">Posts are public</text>
+<text x="440" y="104" text-anchor="middle" font-size="12" fill="#aaaaaa">capture now</text>
+<rect x="540" y="32" width="160" height="96" rx="8" fill="#1a1a1a" stroke="#20d5ec"/>
+<text x="620" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4 · Launch</text>
+<text x="620" y="86" text-anchor="middle" font-size="12" fill="#aaaaaa">Tag becomes</text>
+<text x="620" y="104" text-anchor="middle" font-size="12" fill="#aaaaaa">official community</text>
+<text x="170" y="88" text-anchor="middle" font-size="20" fill="#20d5ec">→</text>
+<text x="350" y="88" text-anchor="middle" font-size="20" fill="#20d5ec">→</text>
+<text x="530" y="88" text-anchor="middle" font-size="20" fill="#20d5ec">→</text>
+</svg>
+</div>
+
+<h2>Threads communities vs X Communities</h2>
+
+<table>
+<tr><th>Feature</th><th>Threads communities</th><th>X Communities</th></tr>
+<tr><td>Who can start one</td><td>Anyone can propose a topic; other users vote</td><td>No new communities can be created</td></tr>
+<tr><td>Who decides</td><td>Votes help, but Meta reviews each proposal for Community Standards and duplicates</td><td>Feature frozen after the May 2026 shutdown announcement</td></tr>
+<tr><td>Joining the discussion</td><td>Non-members can join in; a members-only replies option exists</td><td>Discussion is limited to members</td></tr>
+<tr><td>Proposal visibility</td><td>Proposed tags are public on profiles, with a progress bar in search results</td><td>No proposal process</td></tr>
+<tr><td>Discovery</td><td>Recommended in For You and Search; newcomers are asked their interests</td><td>Users are steered to XChat groups</td></tr>
+<tr><td>Posts on the web</td><td>Public</td><td>Public posts, but the feature itself is closed to new creation</td></tr>
+</table>
+
+<p>The comparison matters for archiving because it changes where the record lives. On X, a community is a closed room whose creation is finished history. On Threads, a community starts as a public proposal with a visible vote count and a public tag — a record that exists before the community does.</p>
+
+<h2>How to archive a proposed community before it goes live</h2>
+
+<div style="margin:28px 0;">
+<svg width="100%" viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+<rect x="0" y="0" width="720" height="240" rx="12" fill="#1a1a1a"/>
+<text x="360" y="18" text-anchor="middle" font-size="12" letter-spacing="1.5" fill="#888888">FIVE STEPS TO ARCHIVE A PROPOSED COMMUNITY</text>
+<line x1="24" y1="48" x2="24" y2="208" stroke="#20d5ec" stroke-width="2"/>
+<circle cx="24" cy="48" r="13" fill="#1a1a1a" stroke="#20d5ec" stroke-width="2"/>
+<text x="24" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="#20d5ec">1</text>
+<text x="48" y="53" font-size="13" fill="#ffffff">Find the proposal</text>
+<circle cx="24" cy="88" r="13" fill="#1a1a1a" stroke="#20d5ec" stroke-width="2"/>
+<text x="24" y="93" text-anchor="middle" font-size="13" font-weight="700" fill="#20d5ec">2</text>
+<text x="48" y="93" font-size="13" fill="#ffffff">Snapshot the progress bar</text>
+<circle cx="24" cy="128" r="13" fill="#1a1a1a" stroke="#20d5ec" stroke-width="2"/>
+<text x="24" y="133" text-anchor="middle" font-size="13" font-weight="700" fill="#20d5ec">3</text>
+<text x="48" y="133" font-size="13" fill="#ffffff">Capture the posts now</text>
+<circle cx="24" cy="168" r="13" fill="#1a1a1a" stroke="#20d5ec" stroke-width="2"/>
+<text x="24" y="173" text-anchor="middle" font-size="13" font-weight="700" fill="#20d5ec">4</text>
+<text x="48" y="173" font-size="13" fill="#ffffff">Re-capture after launch</text>
+<circle cx="24" cy="208" r="13" fill="#1a1a1a" stroke="#20d5ec" stroke-width="2"/>
+<text x="24" y="213" text-anchor="middle" font-size="13" font-weight="700" fill="#20d5ec">5</text>
+<text x="48" y="213" font-size="13" fill="#ffffff">Keep a log, not just files</text>
+</svg>
+</div>
+
+<ol>
+<li><strong>Find the proposal.</strong> Click the tag on the proposer's profile, or search the topic on Threads. Proposed tags appear in black; official communities are blue with an emoji. Record the tag, the proposer, and the date you found it.</li>
+<li><strong>Snapshot the progress bar.</strong> The tag search results show how close the suggestion is to becoming a real community. Save a screenshot and note the date — the bar moves as votes come in, and that movement is part of the story.</li>
+<li><strong>Capture the posts under the tag now.</strong> The posts are public on the web, so save them as Markdown or JSON with the capture time attached, before the community goes live. Do not wait for approval: the early posts are the ones most likely to be edited or deleted later.</li>
+<li><strong>Re-capture after launch.</strong> Once Meta approves the proposal, the same tag becomes an official community. Capture it again and keep both snapshots — the before-and-after pair is the record of how the community started.</li>
+<li><strong>Keep a log, not just files.</strong> One line per snapshot, in a single JSONL file, so you can see at a glance when each state was recorded.</li>
+</ol>
+
+<p>The posts under a proposed tag are public — and the photos and videos in them can be saved too. <a href="https://threadgrab.com">ThreadGrab</a> downloads videos and images from any public Threads post: paste the post link on threadgrab.com, free 3 times a day, no account needed to start. Save the media now, before the early posts are edited or deleted.</p>
+
+<p>First, record the proposal as a single-line JSON manifest — one line per snapshot, so the log stays appendable:</p>
+
+<pre><code>{"tag": "Urban Sketching", "status": "proposed", "progress_bar": "visible", "captured_at": "2026-12-07T10:00:00Z", "source": "https://www.threads.com/search?q=Urban%20Sketching"}</code></pre>
+
+<p>Then keep the log going with a small script — run it each time you re-check the proposal, and the file becomes a timeline of the vote:</p>
+
+<pre><code>import json, datetime
+
+# Snapshot a proposed community tag: record what the tag page shows today.
+snapshot = {
+    "tag": "Urban Sketching",
+    "status": "proposed",
+    "progress_bar": "visible",
+    "captured_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+}
+with open("threads-communities.jsonl", "a", encoding="utf-8") as f:
+    f.write(json.dumps(snapshot, ensure_ascii=False) + "\n")
+print("Snapshot saved:", snapshot["captured_at"])</code></pre>
+
+<div style="margin:28px 0;">
+<svg width="100%" viewBox="0 0 720 170" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+<rect x="0" y="16" width="340" height="138" rx="8" fill="#1a1a1a" stroke="#444444"/>
+<text x="170" y="48" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#20d5ec">BEFORE LAUNCH</text>
+<text x="170" y="76" text-anchor="middle" font-size="12.5" fill="#cccccc">Proposed tag — black</text>
+<text x="170" y="100" text-anchor="middle" font-size="12.5" fill="#cccccc">Progress bar visible</text>
+<text x="170" y="124" text-anchor="middle" font-size="12.5" fill="#cccccc">Posts are public</text>
+<rect x="380" y="16" width="340" height="138" rx="8" fill="#1a1a1a" stroke="#20d5ec"/>
+<text x="550" y="48" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#20d5ec">AFTER LAUNCH</text>
+<text x="550" y="76" text-anchor="middle" font-size="12.5" fill="#cccccc">Tag becomes an official community</text>
+<text x="550" y="100" text-anchor="middle" font-size="12.5" fill="#cccccc">Blue with an emoji</text>
+<text x="550" y="124" text-anchor="middle" font-size="12.5" fill="#cccccc">Capture again — keep both</text>
+<text x="370" y="92" text-anchor="middle" font-size="20" fill="#20d5ec">→</text>
+</svg>
+</div>
+
+<h2>FAQ</h2>
+
+<div class="faq-item"><h3>Can anyone propose a Threads community now?</h3><p>Yes. Since December 1, 2026, anyone can suggest a topic for a community, and other users vote on whether it becomes one. Votes alone do not decide — Meta reviews each proposal against its Community Standards and checks for duplicates before it goes live.</p></div>
+<div class="faq-item"><h3>Where can I see a proposed community?</h3><p>On the proposer's profile, where the tag is public, and by clicking the tag to browse search results for that topic. Proposed tags appear in black; official communities appear in blue with an emoji. The tag search results also show a progress bar for how close the proposal is to becoming a real community.</p></div>
+<div class="faq-item"><h3>Are posts in a proposed community public?</h3><p>Yes. The posts themselves remain public on the web. Threads offers a members-only replies option that limits who can reply, not who can read — so a proposed community's posts can be captured while it is still waiting for approval.</p></div>
+<div class="faq-item"><h3>How is this different from X Communities?</h3><p>X said earlier in 2026 that it would shut down its communities in May 2026. They are still live, but the app does not allow anyone to create new communities, and X steers users toward XChat groups instead. Threads is moving the opposite way: anyone can now propose a community, and Meta recommends communities in the For You feed and Search.</p></div>
+<div class="faq-item"><h3>What should I capture before a community goes live?</h3><p>The tag, the proposer, the proposal date, the state of the progress bar, and the posts already published under the tag. Capture again after launch and keep both snapshots — the before-and-after pair is the record of how the community started.</p></div>
+
+<h2>The bottom line</h2>
+
+<p>Communities are becoming the unit social content is organised around — on Threads by public proposal and vote, on X by a door that has quietly closed. The proposal phase is the interesting part for anyone who keeps records: it is public, it is short, and it disappears into the official community once Meta approves it. Archive it while it is still visible.</p>
+
+<p>That is the general rule behind this whole update. A community's beginning is not the launch announcement — it is the tag on someone's profile, the progress bar in search, and the first posts under a name that does not officially exist yet. Capture those, and you have the history. Wait for the launch, and you only have the press release.</p>
+
+<div class="related"><h3>Related on ThreadGrab</h3><ul>
+<li><a href="/blog/threads-meta-archive-2026">Threads Meta Archive 2026: Save Posts Before They Disappear</a></li>
+<li><a href="/blog/threads-ipad-cashtags-2026">Threads on iPad and Cashtags: What Changed for Archiving</a></li>
+<li><a href="/blog/atproto-spaces-public-beta-2026">ATProto Spaces Public Beta: Private Communities Become a Capture Target</a></li>
+<li><a href="/blog/bluesky-post-archive-2026">Bluesky Post Archive 2026</a></li>
+<li><a href="/blog/x-communities-shutdown-xchat-groups-2026">X Communities Shutdown: What Moves to XChat Groups</a></li></ul></div>
+
+<div class="cta">
+  <h3>Capture the proposal, not just the launch</h3>
+  <p style="margin-bottom: 8px;">ThreadGrab is a Threads media downloader: save videos and images from any public Threads post — free 3 times a day, no account needed to start. It also saves public Threads posts, X threads, and Bluesky posts as clean Markdown and JSON, with the capture time attached. Save a proposed community's posts while the tag is still public — the archive is what still belongs to you after the launch.</p>
+  <a href="https://threadgrab.com/" class="cta-btn">Try ThreadGrab →</a>
+</div>
+
+<div class="sources">
+
+<p><strong>Primary sources</strong></p>
+<ul>
+<li><a href="https://techcrunch.com/2026/12/01/threads-now-lets-users-propose-and-vote-on-new-communities-adds-recommendations/">TechCrunch — Threads now lets users propose and vote on new communities (verified 2026-12-07, published 2026-12-01)</a></li>
+<li><a href="https://www.threads.com/">Threads — threads.com (verified 2026-12-07, HTTP 200)</a></li></ul>
+
+</div>
+
+  </main>
+  <footer>
+    © 2026 ThreadGrab · <a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/#faq">FAQ</a> · <a href="/contact">Contact</a>
+    <br>Not affiliated with Meta or Threads.
+  </footer>
+</body>
+</html>
