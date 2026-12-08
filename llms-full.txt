@@ -156,6 +156,7 @@
 - https://threadgrab.com/blog/social-media-content-backup-strategy-2026.html
 - https://threadgrab.com/blog/spur-coalition-content-telemetry-2026.html
 - https://threadgrab.com/blog/substack-newsletter-archive-rss-2026.html
+- https://threadgrab.com/blog/threads-communities-propose-vote-archive-2026.html
 - https://threadgrab.com/blog/threads-meta-archive-2026.html
 - https://threadgrab.com/blog/track-x-posts-google-search-console-2026.html
 - https://threadgrab.com/blog/tweet-app-new-twitter-rebrand-2026.html
@@ -273,6 +274,7 @@
 - https://threadgrab.com/id/blog/social-content-repurposing-tools-2026.html
 - https://threadgrab.com/id/blog/social-media-content-backup-strategy-2026.html
 - https://threadgrab.com/id/blog/substack-newsletter-arsip-rss-2026.html
+- https://threadgrab.com/id/blog/threads-communities-propose-vote-archive-2026.html
 - https://threadgrab.com/id/blog/threads-meta-arsip-2026.html
 - https://threadgrab.com/id/blog/tombol-ai-slop-linkedin-arsip-2026.html
 - https://threadgrab.com/id/blog/tweet-app-new-twitter-rebrand-2026.html
@@ -390,6 +392,7 @@
 - https://threadgrab.com/pt/blog/social-content-repurposing-tools-2026.html
 - https://threadgrab.com/pt/blog/social-media-content-backup-strategy-2026.html
 - https://threadgrab.com/pt/blog/substack-newsletter-arquivo-rss-2026.html
+- https://threadgrab.com/pt/blog/threads-communities-propose-vote-archive-2026.html
 - https://threadgrab.com/pt/blog/threads-meta-arquivar-2026.html
 - https://threadgrab.com/pt/blog/tweet-app-new-twitter-rebrand-2026.html
 - https://threadgrab.com/pt/blog/tweet-md-api-fluxos-llm-2026.html
