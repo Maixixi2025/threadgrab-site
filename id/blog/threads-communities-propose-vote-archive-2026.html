@@ -1,0 +1,399 @@
+<!--
+DRAFT — threadgrab.com (NOT published, awaiting user approval)
+slug: threads-communities-propose-vote-archive-2026
+date: 2026-12-07
+title_en: Threads Communities You Can Propose and Vote On — Archive Them First
+title_pt: Comunidades do Threads com proposta e voto: arquive antes de lançar
+title_id: Komunitas Threads Bisa Diusulkan dan Dipilih: Arsipkan Sebelum Meluncur
+description_en: Threads now lets anyone propose a community and vote it into existence. Proposed tags are public, searchable, and archivable — here is how to capture one before it goes live.
+description_pt: O Threads agora permite propor uma comunidade e votá-la para existir. Tags propostas são públicas, pesquisáveis e arquiváveis — veja como capturar uma antes de ir ao ar.
+description_id: Threads kini memungkinkan siapa pun mengusulkan komunitas dan memilihnya hingga jadi. Tag yang diusulkan bersifat publik dan dapat diarsipkan — ini cara menangkapnya sebelum meluncur.
+target_en: en/blog/threads-communities-propose-vote-archive-2026.html
+target_pt: pt/blog/threads-communities-propose-vote-archive-2026.html
+target_id: id/blog/threads-communities-propose-vote-archive-2026.html
+heat_source: Hermes daily briefing 2026-12-02, social ⭐ item: Threads lets users propose and vote on new communities (500M MAU; X abandoned communities); Dec 2 ⭐ threadgrab topic (ATProto Spaces) already published 2026-12-02 as atproto-spaces-public-beta-2026
+source: https://techcrunch.com/2026/12/01/threads-now-lets-users-propose-and-vote-on-new-communities-adds-recommendations/ (verified 2026-12-07 via browser read, published 2026-12-01); https://www.threads.com/ and https://www.threads.com/search?q=Urban%20Sketching (verified 2026-12-07, HTTP 200 via curl)
+PUBLISH STEPS (do NOT execute until user approves): 1) copy the three files to en/blog/, pt/blog/, id/blog/ on the server; 2) update en/blog/index.html, pt/blog/index.html, id/blog/index.html posts lists; 3) if CLOUDFLARE_API_TOKEN is present: wrangler pages deploy . --project-name=threadgrab — otherwise commit + report the manual deploy command; 4) update drafts/state.json published[] (one entry per language, lang en/pt/id); 5) run regenerate-sitemap.py (verify it only picks up published blog pages, not drafts/) and confirm the three new pages are in sitemap.xml.
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Komunitas Threads Bisa Diusulkan dan Dipilih: Arsipkan Sebelum Meluncur</title>
+  <meta name="description" content="Threads kini memungkinkan siapa pun mengusulkan komunitas dan memilihnya hingga jadi. Tag yang diusulkan bersifat publik dan dapat diarsipkan — ini cara menangkapnya sebelum meluncur.">
+  <meta name="keywords" content="komunitas Threads usul pilih, arsip komunitas Threads, tag komunitas Threads, X Communities ditutup, arsip konten sosial, ThreadGrab">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="ThreadGrab">
+  <link rel="canonical" href="https://threadgrab.com/id/blog/threads-communities-propose-vote-archive-2026">
+  <link rel="alternate" hreflang="en" href="https://threadgrab.com/blog/threads-communities-propose-vote-archive-2026">
+  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/blog/threads-communities-propose-vote-archive-2026">
+  <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/blog/threads-communities-propose-vote-archive-2026">
+  <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/blog/threads-communities-propose-vote-archive-2026">
+  <meta property="og:title" content="Komunitas Threads Bisa Diusulkan dan Dipilih: Arsipkan Sebelum Meluncur">
+  <meta property="og:description" content="Threads kini memungkinkan siapa pun mengusulkan komunitas dan memilihnya hingga jadi. Tag yang diusulkan bersifat publik dan dapat diarsipkan — ini cara menangkapnya sebelum meluncur.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://threadgrab.com/id/blog/threads-communities-propose-vote-archive-2026">
+  <meta property="og:site_name" content="ThreadGrab">
+  <meta property="og:locale" content="id_ID">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Komunitas Threads Bisa Diusulkan dan Dipilih: Arsipkan Sebelum Meluncur">
+  <meta name="twitter:description" content="Threads kini memungkinkan siapa pun mengusulkan komunitas dan memilihnya hingga jadi. Tag yang diusulkan bersifat publik dan dapat diarsipkan — ini cara menangkapnya sebelum meluncur.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; line-height: 1.6; }
+    header { padding: 20px 24px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1a1a1a; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .logo span { color: #20d5ec; }
+    .lang-bar { margin-left: auto; display: flex; gap: 6px; }
+    .lang-bar a { color: #888; text-decoration: none; font-size: 0.85rem; padding: 4px 8px; border-radius: 4px; }
+    .lang-bar a:hover, .lang-bar a.active { color: #fff; background: #222; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+    .breadcrumb { color: #666; font-size: 0.85rem; margin-bottom: 24px; }
+    .breadcrumb a { color: #20d5ec; text-decoration: none; }
+    h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.25; margin-bottom: 12px; }
+    h1 span { color: #20d5ec; }
+    .meta { color: #888; font-size: 0.9rem; margin-bottom: 32px; }
+    h2 { font-size: 1.4rem; margin: 36px 0 16px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 12px; }
+    p { margin-bottom: 16px; color: #ccc; }
+    a { color: #20d5ec; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #222; }
+    th { color: #20d5ec; font-weight: 600; }
+    td { color: #ccc; }
+    pre { background: #1a1a1a; border-radius: 8px; padding: 16px; overflow-x: auto; margin: 16px 0 24px; }
+    pre code { font-family: 'SF Mono', Monaco, monospace; font-size: 0.85rem; color: #e0e0e0; }
+    ul, ol { margin: 0 0 16px 20px; color: #ccc; }
+    li { margin-bottom: 8px; }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+    .faq-item p { color: #aaa; font-size: 0.95rem; }
+    .related { background: #141414; border: 1px solid #1f1f1f; border-radius: 10px; padding: 18px 22px; margin: 28px 0; }
+    .related h3 { margin-top: 0; }
+    .related ul { list-style: none; padding: 0; margin: 0; }
+    .related a { text-decoration: none; }
+    .cta { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border-radius: 12px; padding: 28px; margin: 32px 0 24px; }
+    .cta h3 { margin-top: 0; margin-bottom: 8px; color: #fff; }
+    .cta-btn { display: inline-block; margin-top: 12px; padding: 10px 22px; background: #20d5ec; color: #000; font-weight: 600; border-radius: 6px; text-decoration: none; }
+    footer { border-top: 1px solid #1a1a1a; padding: 24px; text-align: center; color: #666; font-size: 0.85rem; }
+    footer a { color: #888; text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: #20d5ec; }
+    .sources { color: #777; font-size: 0.88rem; line-height: 1.7; }
+    .sources a { color: #20d5ec; }
+      .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+@media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="https://threadgrab.com/id/">Thread<span>Grab</span></a>
+    <nav class="site-nav" aria-label="Primary">
+    <a href="/id/">Beranda</a>
+    <a href="/id/blog/" class="active">Blog</a>
+    <a href="/id/about">Tentang</a>
+    <a href="/id/privacy">Privasi</a>
+    <a href="/id/terms">Ketentuan</a>
+    <a href="/id/#faq">FAQ</a> · <a href="/id/contact">Kontak</a>
+  </nav>
+    <div class="lang-bar">
+      <a href="https://threadgrab.com/blog/threads-communities-propose-vote-archive-2026">EN</a>
+      <a href="https://threadgrab.com/pt/blog/threads-communities-propose-vote-archive-2026">PT</a>
+      <a href="https://threadgrab.com/id/blog/threads-communities-propose-vote-archive-2026" class="active">ID</a>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb">
+      <a href="https://threadgrab.com/id/">Beranda</a> &rsaquo; <a href="/id/blog/">Blog</a> &rsaquo; Komunitas Threads Bisa Diusulkan dan Dipilih: Arsipkan Sebelum Meluncur
+    </div>
+
+    <h1>Komunitas Threads Bisa Diusulkan dan Dipilih: <span>Arsipkan Sebelum Meluncur</span></h1>
+    <p class="meta">7 Desember 2026 &middot; 8 mnt baca &middot; Alat Media Sosial</p>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Komunitas Threads Bisa Diusulkan dan Dipilih: Arsipkan Sebelum Meluncur",
+  "description": "Threads kini memungkinkan siapa pun mengusulkan komunitas dan memilihnya hingga jadi. Tag yang diusulkan bersifat publik dan dapat diarsipkan — ini cara menangkapnya sebelum meluncur.",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "author": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/id/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/id/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://threadgrab.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://threadgrab.com/id/blog/threads-communities-propose-vote-archive-2026"
+  }
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Beranda",
+      "item": "https://threadgrab.com/id/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://threadgrab.com/id/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Komunitas Threads Bisa Diusulkan dan Dipilih: Arsipkan Sebelum Meluncur",
+      "item": "https://threadgrab.com/id/blog/threads-communities-propose-vote-archive-2026"
+    }
+  ]
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Apakah siapa pun kini bisa mengusulkan komunitas Threads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ya. Sejak 1 Desember 2026, siapa pun bisa menyarankan topik untuk sebuah komunitas, dan pengguna lain memilih apakah topik itu menjadi komunitas sungguhan. Suara saja tidak menentukan — Meta meninjau setiap usulan berdasarkan Standar Komunitas dan memeriksa duplikat sebelum komunitas itu meluncur."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Di mana saya bisa melihat komunitas yang diusulkan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Di profil pengusul, tempat tag itu bersifat publik, dan dengan mengklik tag untuk menelusuri hasil pencarian topik tersebut. Tag yang diusulkan tampil hitam; komunitas resmi tampil biru dengan emoji. Hasil pencarian tag juga menampilkan bilah progres seberapa dekat usulan itu menjadi komunitas sungguhan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apakah postingan dalam komunitas yang diusulkan bersifat publik?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ya. Postingannya sendiri tetap publik di web. Threads menyediakan opsi balasan hanya anggota yang membatasi siapa yang bisa membalas, bukan siapa yang bisa membaca — jadi postingan komunitas yang diusulkan bisa ditangkap selagi masih menunggu persetujuan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apa bedanya dengan Komunitas X?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "X mengatakan pada awal 2026 bahwa mereka akan menutup komunitasnya pada Mei 2026. Komunitas itu masih aktif, tetapi aplikasi tidak lagi mengizinkan siapa pun membuat komunitas baru, dan X mengarahkan pengguna ke grup XChat. Threads bergerak ke arah berlawanan: siapa pun kini bisa mengusulkan komunitas, dan Meta merekomendasikan komunitas di feed Untuk Anda dan Pencarian."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apa yang harus saya tangkap sebelum komunitas meluncur?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tag, pengusul, tanggal usulan, kondisi bilah progres, dan postingan yang sudah diterbitkan dengan tag itu. Tangkap lagi setelah peluncuran dan simpan kedua snapshot — pasangan sebelum dan sesudah adalah catatan bagaimana komunitas itu bermula."
+      }
+    }
+  ]
+}
+    </script>
+
+
+<p>Pada 1 Desember 2026, Threads membuka pembuatan komunitas untuk semua orang. Sebelumnya hanya Meta yang bisa membuat komunitas. Kini siapa pun bisa menyarankan topik, dan pengguna lain memilih apakah topik itu menjadi komunitas sungguhan. Suara saja tidak menentukan — Meta meninjau setiap usulan berdasarkan Standar Komunitas dan memeriksa duplikat — tetapi usulannya sendiri bersifat publik sejak hari pertama.</p>
+
+<p>Fase publik itulah yang penting bagi siapa pun yang mengarsipkan konten sosial. Tag komunitas yang diusulkan terlihat di profil pengusul, bisa diklik, dan menampilkan bilah progres menuju komunitas sungguhan. Postingan di bawahnya bersifat publik di web. Dengan kata lain, seluruh sejarah awal sebuah komunitas bisa diarsipkan sebelum komunitas itu resmi ada — dan begitu meluncur, tag, suara, dan postingan awal menjadi catatan bagaimana komunitas itu bermula.</p>
+
+<p>Artikel ini menjelaskan apa yang berubah, bagaimana komunitas Threads dibandingkan dengan Komunitas X, dan cara menangkap komunitas yang diusulkan sebelum diluncurkan.</p>
+
+<h2>Apa yang berubah pada 1 Desember</h2>
+
+<p>Threads memiliki lebih dari 500 juta pengguna aktif bulanan, dan komunitas telah berkembang di aplikasi ini sejak ditambahkan lebih dari setahun lalu. Kini ada ratusan komunitas, mencakup hobi, tempat, profesi, media, olahraga, fesyen, dan gim. Komunitas besar mencakup komunitas NFL dan WNBA, dan komunitas yang lebih baru bisa cepat berkembang — komunitas GTA 6 sudah memiliki lebih dari 50.000 anggota.</p>
+
+<p>Pembaruan Desember mengubah siapa yang bisa memulai komunitas, dan bagaimana orang menemukannya:</p>
+
+<ul>
+<li><strong>Siapa pun bisa mengusulkan.</strong> Calon pembuat menyarankan topik dan membangkitkan minat dengan memposting tentangnya di Threads dan di tempat lain di web. Sebagian pengguna sudah pernah melihat ajakan memilih selama pengujian; fitur ini kini resmi tersedia untuk semua orang.</li>
+<li><strong>Usulan bersifat publik.</strong> Tag komunitas yang dipilih bersifat publik dan terlihat di profil, di samping komunitas resmi yang telah diikuti. Tag yang diusulkan tampil hitam; tag resmi berupa tautan biru dengan emoji di depan nama.</li>
+<li><strong>Progres terlihat.</strong> Mengklik tag yang diusulkan akan membuka hasil pencarian topik itu, dengan bilah progres yang menunjukkan seberapa dekat usulan itu menjadi komunitas sungguhan.</li>
+<li><strong>Penemuan sudah terintegrasi.</strong> Meta kini merekomendasikan komunitas di feed Untuk Anda dan di halaman Pencarian, dan menanyakan kepada pendatang baru apa minat mereka agar bisa menyarankan komunitas yang relevan. Bagian atas feed juga menampilkan tren terkait minat Anda, dengan tautan ke percakapan, komunitas, dan obrolan langsung.</li>
+<li><strong>Anggota mendapat kartu komunitas.</strong> Templat yang bisa dibagikan, dalam berbagai warna, agar anggota bisa memperkenalkan diri dan menyampaikan apa yang ingin diketahui anggota lain.</li>
+<li><strong>Balasan bisa hanya anggota.</strong> Berbeda dengan Komunitas X, orang yang bukan anggota bisa ikut berdiskusi — tetapi komunitas bisa membatasi balasan hanya untuk anggota. Postingannya sendiri tetap publik di web.</li>
+<li><strong>Seluler dulu, web menyusul.</strong> Postingan komunitas kini bisa dibuat di iOS dan Android; versi web menyusul segera.</li>
+</ul>
+
+<p>Pembaruan ini juga merupakan kontras yang disengaja dengan X. Pada awal 2026, X mengatakan akan menutup bagian komunitasnya pada Mei 2026. Komunitas itu masih aktif, dan X belum menerbitkan pembatalan resmi — tetapi aplikasi tidak mengizinkan siapa pun membuat komunitas baru, dan mengarahkan pengguna ke XChat untuk berjejaring seputar minat. Threads membangun ke arah berlawanan: usulan terbuka, suara publik, dan rekomendasi di mana-mana.</p>
+
+<div style="margin:28px 0;">
+<svg width="100%" viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+<text x="360" y="18" text-anchor="middle" font-size="12" letter-spacing="1.5" fill="#888888">CARA KOMUNITAS THREADS DIMULAI</text>
+<rect x="0" y="32" width="160" height="96" rx="8" fill="#1a1a1a" stroke="#20d5ec"/>
+<text x="80" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1 · Usulkan</text>
+<text x="80" y="86" text-anchor="middle" font-size="12" fill="#aaaaaa">Siapa pun</text>
+<text x="80" y="104" text-anchor="middle" font-size="12" fill="#aaaaaa">mengusulkan topik</text>
+<rect x="180" y="32" width="160" height="96" rx="8" fill="#1a1a1a" stroke="#20d5ec"/>
+<text x="260" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2 · Pilih</text>
+<text x="260" y="86" text-anchor="middle" font-size="12" fill="#aaaaaa">Pengguna memilih</text>
+<text x="260" y="104" text-anchor="middle" font-size="12" fill="#aaaaaa">Meta meninjau</text>
+<rect x="360" y="32" width="160" height="96" rx="8" fill="#1a1a1a" stroke="#20d5ec"/>
+<text x="440" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3 · Arsipkan</text>
+<text x="440" y="86" text-anchor="middle" font-size="12" fill="#aaaaaa">Postingan publik</text>
+<text x="440" y="104" text-anchor="middle" font-size="12" fill="#aaaaaa">tangkap sekarang</text>
+<rect x="540" y="32" width="160" height="96" rx="8" fill="#1a1a1a" stroke="#20d5ec"/>
+<text x="620" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4 · Meluncur</text>
+<text x="620" y="86" text-anchor="middle" font-size="12" fill="#aaaaaa">Tag menjadi</text>
+<text x="620" y="104" text-anchor="middle" font-size="12" fill="#aaaaaa">komunitas resmi</text>
+<text x="170" y="88" text-anchor="middle" font-size="20" fill="#20d5ec">→</text>
+<text x="350" y="88" text-anchor="middle" font-size="20" fill="#20d5ec">→</text>
+<text x="530" y="88" text-anchor="middle" font-size="20" fill="#20d5ec">→</text>
+</svg>
+</div>
+
+<h2>Komunitas Threads vs Komunitas X</h2>
+
+<table>
+<tr><th>Fitur</th><th>Komunitas Threads</th><th>Komunitas X</th></tr>
+<tr><td>Siapa yang bisa memulai</td><td>Siapa pun bisa mengusulkan topik; pengguna lain memilih</td><td>Tidak ada komunitas baru yang bisa dibuat</td></tr>
+<tr><td>Siapa yang memutuskan</td><td>Suara membantu, tetapi Meta meninjau setiap usulan berdasarkan Standar Komunitas dan duplikat</td><td>Fitur dibekukan setelah pengumuman penutupan Mei 2026</td></tr>
+<tr><td>Ikut berdiskusi</td><td>Bukan anggota bisa ikut; ada opsi balasan hanya anggota</td><td>Diskusi terbatas untuk anggota</td></tr>
+<tr><td>Visibilitas usulan</td><td>Tag yang diusulkan bersifat publik di profil, dengan bilah progres di hasil pencarian</td><td>Tidak ada proses usulan</td></tr>
+<tr><td>Penemuan</td><td>Direkomendasikan di Untuk Anda dan Pencarian; pendatang baru ditanya minatnya</td><td>Pengguna diarahkan ke grup XChat</td></tr>
+<tr><td>Postingan di web</td><td>Publik</td><td>Postingan publik, tetapi fiturnya sendiri tertutup untuk pembuatan baru</td></tr>
+</table>
+
+<p>Perbandingan ini penting untuk pengarsipan karena mengubah tempat catatan itu berada. Di X, komunitas adalah ruangan tertutup yang pembuatannya sudah menjadi sejarah. Di Threads, komunitas bermula sebagai usulan publik dengan jumlah suara yang terlihat dan tag publik — catatan yang sudah ada sebelum komunitasnya.</p>
+
+<h2>Cara mengarsipkan komunitas yang diusulkan sebelum meluncur</h2>
+
+<div style="margin:28px 0;">
+<svg width="100%" viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+<rect x="0" y="0" width="720" height="240" rx="12" fill="#1a1a1a"/>
+<text x="360" y="18" text-anchor="middle" font-size="12" letter-spacing="1.5" fill="#888888">LIMA LANGKAH MENGARSIPKAN</text>
+<line x1="24" y1="48" x2="24" y2="208" stroke="#20d5ec" stroke-width="2"/>
+<circle cx="24" cy="48" r="13" fill="#1a1a1a" stroke="#20d5ec" stroke-width="2"/>
+<text x="24" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="#20d5ec">1</text>
+<text x="48" y="53" font-size="13" fill="#ffffff">Temukan usulannya</text>
+<circle cx="24" cy="88" r="13" fill="#1a1a1a" stroke="#20d5ec" stroke-width="2"/>
+<text x="24" y="93" text-anchor="middle" font-size="13" font-weight="700" fill="#20d5ec">2</text>
+<text x="48" y="93" font-size="13" fill="#ffffff">Simpan snapshot bilah progres</text>
+<circle cx="24" cy="128" r="13" fill="#1a1a1a" stroke="#20d5ec" stroke-width="2"/>
+<text x="24" y="133" text-anchor="middle" font-size="13" font-weight="700" fill="#20d5ec">3</text>
+<text x="48" y="133" font-size="13" fill="#ffffff">Tangkap postingan sekarang</text>
+<circle cx="24" cy="168" r="13" fill="#1a1a1a" stroke="#20d5ec" stroke-width="2"/>
+<text x="24" y="173" text-anchor="middle" font-size="13" font-weight="700" fill="#20d5ec">4</text>
+<text x="48" y="173" font-size="13" fill="#ffffff">Tangkap lagi setelah peluncuran</text>
+<circle cx="24" cy="208" r="13" fill="#1a1a1a" stroke="#20d5ec" stroke-width="2"/>
+<text x="24" y="213" text-anchor="middle" font-size="13" font-weight="700" fill="#20d5ec">5</text>
+<text x="48" y="213" font-size="13" fill="#ffffff">Simpan log, bukan hanya berkas</text>
+</svg>
+</div>
+
+<ol>
+<li><strong>Temukan usulannya.</strong> Klik tag di profil pengusul, atau cari topik itu di Threads. Tag yang diusulkan tampil hitam; komunitas resmi berwarna biru dengan emoji. Catat tag, pengusul, dan tanggal Anda menemukannya.</li>
+<li><strong>Simpan snapshot bilah progres.</strong> Hasil pencarian tag menunjukkan seberapa dekat usulan itu menjadi komunitas sungguhan. Simpan tangkapan layar dan catat tanggalnya — bilah itu bergerak seiring suara masuk, dan pergerakan itu bagian dari ceritanya.</li>
+<li><strong>Tangkap postingan di bawah tag sekarang.</strong> Postingan itu publik di web, jadi simpan sebagai Markdown atau JSON dengan waktu tangkap terlampir, sebelum komunitas meluncur. Jangan menunggu persetujuan: postingan awal adalah yang paling mungkin diedit atau dihapus nanti.</li>
+<li><strong>Tangkap lagi setelah peluncuran.</strong> Setelah Meta menyetujui usulan, tag yang sama menjadi komunitas resmi. Tangkap lagi dan simpan kedua snapshot — pasangan sebelum dan sesudah adalah catatan bagaimana komunitas itu bermula.</li>
+<li><strong>Simpan log, bukan hanya berkas.</strong> Satu baris per snapshot, dalam satu berkas JSONL, agar Anda bisa melihat sekilas kapan setiap kondisi dicatat.</li>
+</ol>
+
+<p>Postingan di bawah tag yang diusulkan bersifat publik — dan foto serta video di dalamnya juga bisa disimpan. <a href="https://threadgrab.com">ThreadGrab</a> mengunduh video dan gambar dari postingan Threads publik mana pun: tempel tautan postingan di threadgrab.com, gratis 3 kali sehari, tanpa perlu akun untuk memulai. Simpan medianya sekarang, sebelum postingan awal diedit atau dihapus.</p>
+
+<p>Pertama, catat usulan sebagai manifes JSON satu baris — satu baris per snapshot, agar log tetap bisa ditambah:</p>
+
+<pre><code>{"tag": "Urban Sketching", "status": "proposed", "progress_bar": "visible", "captured_at": "2026-12-07T10:00:00Z", "source": "https://www.threads.com/search?q=Urban%20Sketching"}</code></pre>
+
+<p>Lalu lanjutkan log dengan skrip kecil — jalankan setiap kali Anda memeriksa ulang usulan, dan berkas itu menjadi linimasa pemungutan suara:</p>
+
+<pre><code>import json, datetime
+
+# Snapshot a proposed community tag: record what the tag page shows today.
+snapshot = {
+    "tag": "Urban Sketching",
+    "status": "proposed",
+    "progress_bar": "visible",
+    "captured_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+}
+with open("threads-communities.jsonl", "a", encoding="utf-8") as f:
+    f.write(json.dumps(snapshot, ensure_ascii=False) + "\n")
+print("Snapshot saved:", snapshot["captured_at"])</code></pre>
+
+<div style="margin:28px 0;">
+<svg width="100%" viewBox="0 0 720 170" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+<rect x="0" y="16" width="340" height="138" rx="8" fill="#1a1a1a" stroke="#444444"/>
+<text x="170" y="48" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#20d5ec">SEBELUM MELUNCUR</text>
+<text x="170" y="76" text-anchor="middle" font-size="12.5" fill="#cccccc">Tag diusulkan — hitam</text>
+<text x="170" y="100" text-anchor="middle" font-size="12.5" fill="#cccccc">Bilah progres terlihat</text>
+<text x="170" y="124" text-anchor="middle" font-size="12.5" fill="#cccccc">Postingan publik</text>
+<rect x="380" y="16" width="340" height="138" rx="8" fill="#1a1a1a" stroke="#20d5ec"/>
+<text x="550" y="48" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#20d5ec">SETELAH MELUNCUR</text>
+<text x="550" y="76" text-anchor="middle" font-size="12.5" fill="#cccccc">Tag menjadi komunitas resmi</text>
+<text x="550" y="100" text-anchor="middle" font-size="12.5" fill="#cccccc">Biru dengan emoji</text>
+<text x="550" y="124" text-anchor="middle" font-size="12.5" fill="#cccccc">Tangkap lagi — simpan keduanya</text>
+<text x="370" y="92" text-anchor="middle" font-size="20" fill="#20d5ec">→</text>
+</svg>
+</div>
+
+<h2>FAQ</h2>
+
+<div class="faq-item"><h3>Apakah siapa pun kini bisa mengusulkan komunitas Threads?</h3><p>Ya. Sejak 1 Desember 2026, siapa pun bisa menyarankan topik untuk sebuah komunitas, dan pengguna lain memilih apakah topik itu menjadi komunitas. Suara saja tidak menentukan — Meta meninjau setiap usulan berdasarkan Standar Komunitas dan memeriksa duplikat sebelum komunitas itu meluncur.</p></div>
+<div class="faq-item"><h3>Di mana saya bisa melihat komunitas yang diusulkan?</h3><p>Di profil pengusul, tempat tag itu bersifat publik, dan dengan mengklik tag untuk menelusuri hasil pencarian topik tersebut. Tag yang diusulkan tampil hitam; komunitas resmi tampil biru dengan emoji. Hasil pencarian tag juga menampilkan bilah progres seberapa dekat usulan itu menjadi komunitas sungguhan.</p></div>
+<div class="faq-item"><h3>Apakah postingan dalam komunitas yang diusulkan bersifat publik?</h3><p>Ya. Postingannya sendiri tetap publik di web. Threads menyediakan opsi balasan hanya anggota yang membatasi siapa yang bisa membalas, bukan siapa yang bisa membaca — jadi postingan komunitas yang diusulkan bisa ditangkap selagi masih menunggu persetujuan.</p></div>
+<div class="faq-item"><h3>Apa bedanya dengan Komunitas X?</h3><p>X mengatakan pada awal 2026 bahwa mereka akan menutup komunitasnya pada Mei 2026. Komunitas itu masih aktif, tetapi aplikasi tidak lagi mengizinkan siapa pun membuat komunitas baru, dan X mengarahkan pengguna ke grup XChat. Threads bergerak ke arah berlawanan: siapa pun kini bisa mengusulkan komunitas, dan Meta merekomendasikan komunitas di feed Untuk Anda dan Pencarian.</p></div>
+<div class="faq-item"><h3>Apa yang harus saya tangkap sebelum komunitas meluncur?</h3><p>Tag, pengusul, tanggal usulan, kondisi bilah progres, dan postingan yang sudah diterbitkan dengan tag itu. Tangkap lagi setelah peluncuran dan simpan kedua snapshot — pasangan sebelum dan sesudah adalah catatan bagaimana komunitas itu bermula.</p></div>
+
+<h2>Kesimpulan</h2>
+
+<p>Komunitas menjadi unit tempat konten sosial diorganisasikan — di Threads melalui usulan publik dan pemungutan suara, di X melalui pintu yang diam-diam tertutup. Fase usulan adalah bagian yang menarik bagi siapa pun yang menyimpan catatan: fase itu publik, singkat, dan menghilang ke dalam komunitas resmi begitu Meta menyetujuinya. Arsipkan selagi masih terlihat.</p>
+
+<p>Itulah aturan umum di balik seluruh pembaruan ini. Awal sebuah komunitas bukanlah pengumuman peluncuran — melainkan tag di profil seseorang, bilah progres dalam pencarian, dan postingan pertama dengan nama yang belum resmi ada. Tangkap itu, dan Anda memiliki sejarahnya. Tunggu peluncuran, dan Anda hanya memiliki siaran pers.</p>
+
+<div class="related"><h3>Terkait di ThreadGrab</h3><ul>
+<li><a href="/id/blog/threads-meta-arsip-2026">Arsip Meta Threads 2026: Simpan Postingan Sebelum Hilang</a></li>
+<li><a href="/id/blog/threads-ipad-cashtags-2026">Threads di iPad dan Cashtag: Apa yang Berubah untuk Pengarsipan</a></li>
+<li><a href="/id/blog/atproto-spaces-public-beta-2026">Beta Publik ATProto Spaces: Komunitas Privat Menjadi Target Tangkapan</a></li>
+<li><a href="/id/blog/bluesky-arsip-post-2026">Arsip Postingan Bluesky 2026</a></li>
+<li><a href="/id/blog/x-komunitas-ditutup-xchat-grup-2026">Penutupan Komunitas X: Apa yang Pindah ke Grup XChat</a></li></ul></div>
+
+<div class="cta">
+  <h3>Tangkap usulannya, bukan hanya peluncurannya</h3>
+  <p style="margin-bottom: 8px;">ThreadGrab adalah pengunduh media Threads: simpan video dan gambar dari postingan Threads publik mana pun — gratis 3 kali sehari, tanpa perlu akun untuk memulai. ThreadGrab juga menyimpan postingan publik Threads, thread X, dan postingan Bluesky sebagai Markdown dan JSON yang bersih, dengan waktu tangkap terlampir. Simpan postingan komunitas yang diusulkan selagi tag masih publik — arsip adalah milik Anda setelah peluncuran.</p>
+  <a href="https://threadgrab.com/id/" class="cta-btn">Coba ThreadGrab →</a>
+</div>
+
+<div class="sources">
+
+<p><strong>Sumber utama</strong></p>
+<ul>
+<li><a href="https://techcrunch.com/2026/12/01/threads-now-lets-users-propose-and-vote-on-new-communities-adds-recommendations/">TechCrunch — Threads now lets users propose and vote on new communities (diverifikasi 2026-12-07, diterbitkan 2026-12-01)</a></li>
+<li><a href="https://www.threads.com/">Threads — threads.com (diverifikasi 2026-12-07, HTTP 200)</a></li></ul>
+
+</div>
+
+  </main>
+  <footer>
+    © 2026 ThreadGrab · <a href="/id/">Beranda</a> · <a href="/id/blog/">Blog</a> · <a href="/id/about">Tentang</a> · <a href="/id/privacy">Privasi</a> · <a href="/id/terms">Ketentuan</a> · <a href="/id/#faq">FAQ</a> · <a href="/id/contact">Kontak</a>
+    <br>Tidak berafiliasi dengan Meta atau Threads.
+  </footer>
+</body>
+</html>
