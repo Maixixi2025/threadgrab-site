@@ -1,0 +1,282 @@
+<!--
+SELF-PUBLISH — threadgrab.com (user 2026-12-08: self-review then publish, no approval wait)
+slug: how-to-download-threads-photos-2026
+date: 2026-12-12
+title_en: How to Download Threads Photos: 4 Ways to Save Images in 2026
+title_pt: Como Baixar Fotos do Threads: 4 Maneiras de Salvar Imagens em 2026
+title_id: Cara Mengunduh Foto Threads: 4 Cara Menyimpan Gambar di 2026
+description_en: Threads has no download button for photos either. Long-press on iPhone, copy the link into a downloader, right-click on the web, or screenshot — 4 methods that work.
+description_pt: O Threads também não tem botão de download de fotos. Pressione e segure no iPhone, copie o link para um baixador, clique com o botão direito na web ou tire captura — 4 métodos.
+description_id: Threads juga tidak punya tombol unduh foto. Tekan lama di iPhone, salin tautan ke pengunduh, klik kanan di web, atau tangkapan layar — 4 cara yang berhasil.
+target_en: blog/how-to-download-threads-photos-2026.html
+target_pt: pt/blog/how-to-download-threads-photos-2026.html
+target_id: id/blog/how-to-download-threads-photos-2026.html
+heat_source: Hermes daily briefing latest is 2026-12-02 (Hermes winding down); its starred threadgrab topics already published (ATProto Spaces, Threads communities); rotation fallback: social content archiving — Threads photo download, companion to 2026-12-09 video guide, not in published slugs
+source: ghacks.net (updated ~34 days before 2026-12-12 search); guidingtech.com; thredra.com (updated May 2026); savethreadsvideo.com (checked 14 Nov 2026) — all verified via search 2026-12-12
+PUBLISH STEPS: 1) copy three files to blog/, pt/blog/, id/blog/; 2) update blog indexes; 3) serial GitHub Contents API push, blob-sha verify, never wrangler; 4) state.json published[] per language; 5) sitemap regen + verify; 6) latest==canonical, dual-domain 200, IndexNow.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Download Threads Photos: 4 Ways to Save Images in 2026</title>
+  <meta name="description" content="Threads has no download button for photos either. Long-press on iPhone, copy the link into a downloader, right-click on the web, or screenshot — 4 methods that work.">
+  <meta name="keywords" content="download Threads photo, save Threads image, Threads photo downloader, download Threads carousel, save Threads picture iPhone Android, ThreadGrab">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="ThreadGrab">
+  <link rel="canonical" href="https://threadgrab.com/blog/how-to-download-threads-photos-2026">
+  <link rel="alternate" hreflang="en" href="https://threadgrab.com/blog/how-to-download-threads-photos-2026">
+  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/blog/how-to-download-threads-photos-2026">
+  <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/blog/how-to-download-threads-photos-2026">
+  <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/blog/how-to-download-threads-photos-2026">
+  <meta property="og:title" content="How to Download Threads Photos: 4 Ways to Save Images in 2026">
+  <meta property="og:description" content="Threads has no download button for photos either. Long-press on iPhone, copy the link into a downloader, right-click on the web, or screenshot — 4 methods that work.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://threadgrab.com/blog/how-to-download-threads-photos-2026">
+  <meta property="og:site_name" content="ThreadGrab">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-12">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Download Threads Photos: 4 Ways to Save Images in 2026">
+  <meta name="twitter:description" content="Threads has no download button for photos either. Long-press on iPhone, copy the link into a downloader, right-click on the web, or screenshot — 4 methods that work.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; line-height: 1.6; }
+    header { padding: 20px 24px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1a1a1a; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .logo span { color: #20d5ec; }
+    .lang-bar { margin-left: auto; display: flex; gap: 6px; }
+    .lang-bar a { color: #888; text-decoration: none; font-size: 0.85rem; padding: 4px 8px; border-radius: 4px; }
+    .lang-bar a:hover, .lang-bar a.active { color: #fff; background: #222; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+    .breadcrumb { color: #666; font-size: 0.85rem; margin-bottom: 24px; }
+    .breadcrumb a { color: #20d5ec; text-decoration: none; }
+    h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.25; margin-bottom: 12px; }
+    h1 span { color: #20d5ec; }
+    .meta { color: #888; font-size: 0.9rem; margin-bottom: 32px; }
+    h2 { font-size: 1.4rem; margin: 36px 0 16px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 12px; }
+    p { margin-bottom: 16px; color: #ccc; }
+    a { color: #20d5ec; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #222; }
+    th { color: #20d5ec; font-weight: 600; }
+    td { color: #ccc; }
+    pre { background: #1a1a1a; border-radius: 8px; padding: 16px; overflow-x: auto; margin: 16px 0 24px; }
+    pre code { font-family: 'SF Mono', Monaco, monospace; font-size: 0.85rem; color: #e0e0e0; }
+    ul, ol { margin: 0 0 16px 20px; color: #ccc; }
+    li { margin-bottom: 8px; }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+    .faq-item p { color: #aaa; font-size: 0.95rem; }
+    .related { background: #141414; border: 1px solid #1f1f1f; border-radius: 10px; padding: 18px 22px; margin: 28px 0; }
+    .related h3 { margin-top: 0; }
+    .related ul { list-style: none; padding: 0; margin: 0; }
+    .related a { text-decoration: none; }
+    .cta { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border-radius: 12px; padding: 28px; margin: 32px 0 24px; }
+    .cta h3 { margin-top: 0; margin-bottom: 8px; color: #fff; }
+    .cta-btn { display: inline-block; margin-top: 12px; padding: 10px 22px; background: #20d5ec; color: #000; font-weight: 600; border-radius: 6px; text-decoration: none; }
+    footer { border-top: 1px solid #1a1a1a; padding: 24px; text-align: center; color: #666; font-size: 0.85rem; }
+    footer a { color: #888; text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: #20d5ec; }
+    .sources { color: #777; font-size: 0.88rem; line-height: 1.7; }
+    .sources a { color: #20d5ec; }
+      .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+@media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
+    </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="https://threadgrab.com/">Thread<span>Grab</span></a>
+    <nav class="site-nav" aria-label="Primary">
+    <a href="/">Home</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/about">About</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <a href="/#faq">FAQ</a> · <a href="/contact">Contact</a>
+  </nav>
+    <div class="lang-bar">
+      <a href="https://threadgrab.com/blog/how-to-download-threads-photos-2026" class="active">EN</a>
+      <a href="https://threadgrab.com/pt/blog/how-to-download-threads-photos-2026">PT</a>
+      <a href="https://threadgrab.com/id/blog/how-to-download-threads-photos-2026">ID</a>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb">
+      <a href="https://threadgrab.com/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; How to Download Threads Photos: 4 Ways to Save Images in 2026
+    </div>
+    <h1>How to Download Threads Photos: <span>4 Ways to Save Images in 2026</span></h1>
+    <p class="meta">December 12, 2026 &middot; 8 min read &middot; Social Media Tools</p>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Download Threads Photos: 4 Ways to Save Images in 2026",
+  "description": "Threads has no download button for photos either. Long-press on iPhone, copy the link into a downloader, right-click on the web, or screenshot — 4 methods that work.",
+  "datePublished": "2026-12-12",
+  "dateModified": "2026-12-12",
+  "author": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://threadgrab.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://threadgrab.com/blog/how-to-download-threads-photos-2026"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://threadgrab.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://threadgrab.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Download Threads Photos: 4 Ways to Save Images in 2026",
+      "item": "https://threadgrab.com/blog/how-to-download-threads-photos-2026"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Threads have a download button for photos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Threads has no native download button for photos or videos on iPhone or Android. The in-app Save option only bookmarks the post inside Threads. On iPhone you can long-press a photo and choose Save Image; on other platforms, copy the post link and use a downloader, or take a screenshot."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download photos from a private Threads account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Photos from private accounts sit behind authentication, so no external tool can fetch them and the post link will not resolve to a public file. A screenshot is the only route, and only for posts you can already see."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I save every photo in a Threads carousel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Copy the post link and paste it into a downloader. A carousel post returns one JPG per slide, so you can save each photo separately at full size instead of screenshotting them one by one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does the photo save on iPhone and Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On iPhone, a downloaded image may preview in Safari first: tap Share, then Save Image to send it to Photos. On Android, the JPG goes to the Downloads folder and shows up in your gallery shortly after."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it OK to repost a photo I downloaded from Threads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Downloading for personal reference is one thing; republishing is another. The photo still belongs to its creator, so ask permission and credit them before reposting it anywhere."
+      }
+    }
+  ]
+}
+    </script>
+
+<p>You found the photo — a reference shot, a chart, a meme worth keeping — and Threads gives you no way to save the actual file. There is no download button for photos on iPhone or Android, and the in-app <strong>Save</strong> option only bookmarks the post inside Threads. If the author deletes it or the account goes private, your bookmark points at nothing.</p>
+<p>The good news: photos are easier than videos. iPhone has a hidden long-press save, the web version lets you right-click, and a downloader turns any public post link into full-size JPG files — including every slide of a carousel. Here are the four methods that work in December 2026, from fastest to most reliable.</p>
+<svg width="100%" viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui,-apple-system,sans-serif"><rect x="10" y="35" width="160" height="80" rx="10" fill="#16213e" stroke="#20d5ec"/><text x="90" y="70" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Find photo</text><text x="90" y="94" fill="#aaa" font-size="12" text-anchor="middle">public post</text><text x="180" y="82" fill="#20d5ec" font-size="20" text-anchor="middle">&#8594;</text><rect x="190" y="35" width="160" height="80" rx="10" fill="#16213e" stroke="#20d5ec"/><text x="270" y="70" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Copy link</text><text x="270" y="94" fill="#aaa" font-size="12" text-anchor="middle">Share menu</text><text x="360" y="82" fill="#20d5ec" font-size="20" text-anchor="middle">&#8594;</text><rect x="370" y="35" width="160" height="80" rx="10" fill="#16213e" stroke="#20d5ec"/><text x="450" y="70" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Download</text><text x="450" y="94" fill="#aaa" font-size="12" text-anchor="middle">JPG file</text><text x="540" y="82" fill="#20d5ec" font-size="20" text-anchor="middle">&#8594;</text><rect x="550" y="35" width="160" height="80" rx="10" fill="#16213e" stroke="#20d5ec"/><text x="630" y="70" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Save</text><text x="630" y="94" fill="#aaa" font-size="12" text-anchor="middle">Photos / gallery</text></svg>
+<h2>The 4 methods at a glance</h2>
+<table>
+<tr><th>Method</th><th>Works on</th><th>Quality</th><th>Best for</th></tr>
+<tr><td>Long-press &rarr; Save Image</td><td>iPhone / iPad</td><td>Full size</td><td>One photo, right now</td></tr>
+<tr><td>Copy link + downloader</td><td>iPhone, Android, desktop</td><td>Original JPG</td><td>Carousels, archiving</td></tr>
+<tr><td>Right-click on the web</td><td>Desktop browser</td><td>Web size</td><td>Quick saves at your desk</td></tr>
+<tr><td>Screenshot</td><td>Everything</td><td>Screen size</td><td>Private posts you can see</td></tr>
+</table>
+<h2>Method 1: Long-press and Save Image (iPhone)</h2>
+<p>On iOS, Threads quietly lets you save a photo without any extra app. Open the post, <strong>tap and hold the photo</strong> (do not tap it open to full screen first), and a share sheet appears. Swipe up to reveal more options and tap <strong>Save Image</strong>; confirm with OK and the photo lands in your Photos app. This only works for images, not videos, and Android does not offer the same gesture — which is why most people end up at method 2.</p>
+<h2>Method 2: Copy the link, download the file (recommended)</h2>
+<p>This is the method that works everywhere and keeps the original file. Open the public post, tap the <strong>Share</strong> icon, choose <strong>Copy link</strong>, then paste the link into a Threads downloader. The tool resolves the post and lists each image as its own JPG download. That matters most for carousels: instead of screenshotting four slides one at a time, you get four separate full-size files.</p>
+<p>That is exactly what <a href="https://threadgrab.com/">ThreadGrab</a> does: paste a public Threads post link and download its videos and images — free 3 times a day, no account needed to start. It is the same flow as our <a href="/blog/how-to-download-threads-videos-2026">guide to downloading Threads videos</a>, and it works just as well for a photo-only post.</p>
+<svg width="100%" viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui,-apple-system,sans-serif"><text x="360" y="30" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">One carousel post = one JPG per slide</text><rect x="60" y="55" width="130" height="100" rx="8" fill="#16213e" stroke="#20d5ec"/><circle cx="95" cy="85" r="12" fill="#20d5ec"/><path d="M75 145 L115 105 L145 130 L165 112 L175 145 Z" fill="#0f3460"/><text x="125" y="180" fill="#ccc" font-size="13" text-anchor="middle">slide-1.jpg</text><rect x="220" y="55" width="130" height="100" rx="8" fill="#16213e" stroke="#20d5ec"/><circle cx="255" cy="85" r="12" fill="#20d5ec"/><path d="M235 145 L275 105 L305 130 L325 112 L335 145 Z" fill="#0f3460"/><text x="285" y="180" fill="#ccc" font-size="13" text-anchor="middle">slide-2.jpg</text><rect x="380" y="55" width="130" height="100" rx="8" fill="#16213e" stroke="#20d5ec"/><circle cx="415" cy="85" r="12" fill="#20d5ec"/><path d="M395 145 L435 105 L465 130 L485 112 L495 145 Z" fill="#0f3460"/><text x="445" y="180" fill="#ccc" font-size="13" text-anchor="middle">slide-3.jpg</text><rect x="540" y="55" width="130" height="100" rx="8" fill="#16213e" stroke="#20d5ec"/><circle cx="575" cy="85" r="12" fill="#20d5ec"/><path d="M555 145 L595 105 L625 130 L645 112 L655 145 Z" fill="#0f3460"/><text x="605" y="180" fill="#ccc" font-size="13" text-anchor="middle">slide-4.jpg</text></svg>
+<p>Once the files are on your device, record where they came from. A one-line JSON log per download — post URL, filename, method, time — turns a folder of loose JPGs into an archive you can search later:</p>
+<pre><code>{&quot;post&quot;: &quot;https://www.threads.com/@username/post/ABC123&quot;, &quot;saved_as&quot;: &quot;threads-photo-2026-12-12.jpg&quot;, &quot;method&quot;: &quot;downloader&quot;, &quot;saved_at&quot;: &quot;2026-12-12T10:00:00Z&quot;}</code></pre>
+<p>And if you download often, a tiny script keeps the filenames sane instead of a pile of identical names:</p>
+<pre><code>import os, glob, datetime
+# Rename downloaded Threads photos with the capture date
+today = datetime.date.today().isoformat()
+for i, path in enumerate(sorted(glob.glob(&quot;threads-photo*.jpg&quot;)), 1):
+    os.rename(path, f&quot;threads-{today}-{i:02d}.jpg&quot;)
+print(&quot;done&quot;)</code></pre>
+<h2>Method 3: Right-click on Threads for web</h2>
+<p>On a computer, open the post on threads.com, click the photo to view it full-screen, then <strong>right-click and choose Save Image As</strong>. The file (usually JPG or WebP) saves to your Downloads folder. It is quick, but the web version sometimes serves a resized copy rather than the original, so for archiving a creator's work at full quality, method 2 is safer.</p>
+<h2>Method 4: Screenshot (and exporting your own photos)</h2>
+<p>A screenshot never breaks: open the photo full-screen so the text and buttons disappear, then press <strong>Side + Volume Up</strong> on iPhone or <strong>Power + Volume Down</strong> on Android, and crop out the status bar. You get screen resolution, not the original file, but it is the only route for a private post you can already see.</p>
+<p>For your <em>own</em> photos, skip all of this: request an export of your information through Meta's Accounts Center (Settings &rarr; Account &rarr; Download your information). The archive includes the media you posted, at high quality, straight from Meta.</p>
+<h2>When a download fails</h2>
+<p>Almost every failure is one of three things. The post is <strong>private</strong>, so no tool can resolve it. The link is a <strong>profile link</strong> instead of a post link — open the specific post first, then copy. Or the post was <strong>deleted</strong> between copying and pasting. Fix the link, confirm the post opens in a private browser window, and try again.</p>
+
+<h2>FAQ</h2>
+<h3>Does Threads have a download button for photos?</h3>
+<p>No. Threads has no native download button for photos or videos on iPhone or Android. The in-app Save option only bookmarks the post inside Threads. On iPhone you can long-press a photo and choose Save Image; on other platforms, copy the post link and use a downloader, or take a screenshot.</p>
+<h3>Can I download photos from a private Threads account?</h3>
+<p>No. Photos from private accounts sit behind authentication, so no external tool can fetch them and the post link will not resolve to a public file. A screenshot is the only route, and only for posts you can already see.</p>
+<h3>How do I save every photo in a Threads carousel?</h3>
+<p>Copy the post link and paste it into a downloader. A carousel post returns one JPG per slide, so you can save each photo separately at full size instead of screenshotting them one by one.</p>
+<h3>Where does the photo save on iPhone and Android?</h3>
+<p>On iPhone, a downloaded image may preview in Safari first: tap Share, then Save Image to send it to Photos. On Android, the JPG goes to the Downloads folder and shows up in your gallery shortly after.</p>
+<h3>Is it OK to repost a photo I downloaded from Threads?</h3>
+<p>Downloading for personal reference is one thing; republishing is another. The photo still belongs to its creator, so ask permission and credit them before reposting it anywhere.</p>
+<h2>The bottom line</h2>
+<p>On iPhone, long-press and Save Image is the fastest save. For Android, for carousels, and for anything you want to keep at original quality, copy the post link and download the file. Screenshot only when nothing else can reach the photo — and remember that a downloaded photo still belongs to its creator.</p>
+<div class="cta">
+  <h3>Try ThreadGrab</h3>
+  <p style="margin-bottom: 8px;">ThreadGrab downloads videos and images from any public Threads post — free 3 times a day, no account needed to start. Copy the link, paste it, and keep the original file.</p>
+  <a href="https://threadgrab.com/" class="cta-btn">Try ThreadGrab &rarr;</a>
+</div>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://www.ghacks.net/2023/10/06/how-to-download-photos-and-videos-from-threads-on-iphone-and-android/" rel="noopener">gHacks — Threads Video Download: Shortcut, iPhone and Android (no download button for photos or videos; official export via Accounts Center)</a></li>
+<li><a href="https://www.guidingtech.com/download-photos-and-videos-from-threads/" rel="noopener">Guiding Tech — 5 Ways to Download Photos and Videos From Threads (iOS long-press Save Image; web right-click)</a></li>
+<li><a href="https://www.thredra.com/blog/how-to-save-threads-photos-to-your-camera-roll-or-gallery/" rel="noopener">Thredra — How to save Threads photos to your camera roll or gallery (copy link, carousel downloads, iPhone Share > Save Image)</a></li>
+<li><a href="https://www.savethreadsvideo.com/threads-photo-downloader/" rel="noopener">SaveThreadsVideo — Threads Photo Downloader (one JPG per carousel slide; checked 14 November 2026)</a></li>
+</ul>
+  </main>
+  <footer>
+    © 2026 ThreadGrab · <a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/#faq">FAQ</a> · <a href="/contact">Contact</a><br>Not affiliated with Meta or Threads.
+  </footer>
+</body>
+</html>
