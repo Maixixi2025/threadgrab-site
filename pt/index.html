@@ -649,7 +649,7 @@
 
     async function fetchProfile(username) {
       try {
-        const res = await fetch(API_PATH + encodeURIComponent(username));
+        const res = await fetch(API_PATH + encodeURIComponent(username), { headers: { 'X-TG-Ref': document.referrer || '' } });
         if (res.status === 429) {
           const data = await res.json().catch(() => ({}));
           const code = data.code || '';
@@ -704,7 +704,7 @@
         const res = await fetch(DOWNLOAD_PATH, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url }),
+          body: JSON.stringify({ url, ref: document.referrer || '' }),
         });
         const data = await res.json().catch(() => ({}));
         if (res.status === 429) {
