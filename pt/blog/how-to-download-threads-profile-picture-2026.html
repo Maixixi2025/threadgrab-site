@@ -1,0 +1,277 @@
+<!--
+SELF-PUBLISH — threadgrab.com (user 2026-12-08: self-review then publish, no approval wait)
+slug: how-to-download-threads-profile-picture-2026
+date: 2026-12-14
+title_en: How to Download a Threads Profile Picture in Full Size (2026)
+title_pt: Como Baixar a Foto de Perfil do Threads em Tamanho Real (2026)
+title_id: Cara Mengunduh Foto Profil Threads Ukuran Penuh (2026)
+description_en: Threads shows avatars as tiny circles with no full-size view. Open the profile on the web, use a DP downloader by username, or screenshot — 3 ways that work.
+description_pt: O Threads mostra avatares como círculos minúsculos, sem visualização ampliada. Abra o perfil na web, use um baixador de DP pelo usuário ou capture a tela — 3 maneiras.
+description_id: Threads menampilkan avatar sebagai lingkaran kecil tanpa tampilan penuh. Buka profil di web, pakai pengunduh DP lewat username, atau tangkapan layar — 3 cara.
+target_en: blog/how-to-download-threads-profile-picture-2026.html
+target_pt: pt/blog/how-to-download-threads-profile-picture-2026.html
+target_id: id/blog/how-to-download-threads-profile-picture-2026.html
+heat_source: Hermes daily briefing latest is 2026-12-02 (Hermes winding down), SEO review latest 2026-12-01; no usable starred threadgrab topic; rotation fallback: social content archiving — Threads profile picture download, companion to 2026-12-09 video and 2026-12-12 photo guides, not in published slugs
+source: geekinstructor.com; threadstools.app guide (updated 2026-06-01); threadsgrab.com DP page; postcopilot.ai (640x640 claim, attributed) — all verified via search 2026-12-14
+PUBLISH STEPS: 1) copy three files to blog/, pt/blog/, id/blog/; 2) update blog indexes; 3) serial GitHub Contents API push, blob-sha verify, never wrangler; 4) state.json published[] per language; 5) sitemap regen + verify; 6) latest==canonical, dual-domain 200, IndexNow.
+-->
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Como Baixar a Foto de Perfil do Threads em Tamanho Real (2026)</title>
+  <meta name="description" content="O Threads mostra avatares como círculos minúsculos, sem visualização ampliada. Abra o perfil na web, use um baixador de DP pelo usuário ou capture a tela — 3 maneiras.">
+  <meta name="keywords" content="baixar foto de perfil Threads, baixador DP Threads, ver avatar Threads tamanho real, baixar pfp Threads, salvar foto de perfil Threads, ThreadGrab">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="ThreadGrab">
+  <link rel="canonical" href="https://threadgrab.com/pt/blog/how-to-download-threads-profile-picture-2026">
+  <link rel="alternate" hreflang="en" href="https://threadgrab.com/blog/how-to-download-threads-profile-picture-2026">
+  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/blog/how-to-download-threads-profile-picture-2026">
+  <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/blog/how-to-download-threads-profile-picture-2026">
+  <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/blog/how-to-download-threads-profile-picture-2026">
+  <meta property="og:title" content="Como Baixar a Foto de Perfil do Threads em Tamanho Real (2026)">
+  <meta property="og:description" content="O Threads mostra avatares como círculos minúsculos, sem visualização ampliada. Abra o perfil na web, use um baixador de DP pelo usuário ou capture a tela — 3 maneiras.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://threadgrab.com/pt/blog/how-to-download-threads-profile-picture-2026">
+  <meta property="og:site_name" content="ThreadGrab">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-14">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Como Baixar a Foto de Perfil do Threads em Tamanho Real (2026)">
+  <meta name="twitter:description" content="O Threads mostra avatares como círculos minúsculos, sem visualização ampliada. Abra o perfil na web, use um baixador de DP pelo usuário ou capture a tela — 3 maneiras.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; line-height: 1.6; }
+    header { padding: 20px 24px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1a1a1a; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .logo span { color: #20d5ec; }
+    .lang-bar { margin-left: auto; display: flex; gap: 6px; }
+    .lang-bar a { color: #888; text-decoration: none; font-size: 0.85rem; padding: 4px 8px; border-radius: 4px; }
+    .lang-bar a:hover, .lang-bar a.active { color: #fff; background: #222; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+    .breadcrumb { color: #666; font-size: 0.85rem; margin-bottom: 24px; }
+    .breadcrumb a { color: #20d5ec; text-decoration: none; }
+    h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.25; margin-bottom: 12px; }
+    h1 span { color: #20d5ec; }
+    .meta { color: #888; font-size: 0.9rem; margin-bottom: 32px; }
+    h2 { font-size: 1.4rem; margin: 36px 0 16px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 12px; }
+    p { margin-bottom: 16px; color: #ccc; }
+    a { color: #20d5ec; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #222; }
+    th { color: #20d5ec; font-weight: 600; }
+    td { color: #ccc; }
+    pre { background: #1a1a1a; border-radius: 8px; padding: 16px; overflow-x: auto; margin: 16px 0 24px; }
+    pre code { font-family: 'SF Mono', Monaco, monospace; font-size: 0.85rem; color: #e0e0e0; }
+    ul, ol { margin: 0 0 16px 20px; color: #ccc; }
+    li { margin-bottom: 8px; }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+    .faq-item p { color: #aaa; font-size: 0.95rem; }
+    .related { background: #141414; border: 1px solid #1f1f1f; border-radius: 10px; padding: 18px 22px; margin: 28px 0; }
+    .related h3 { margin-top: 0; }
+    .related ul { list-style: none; padding: 0; margin: 0; }
+    .related a { text-decoration: none; }
+    .cta { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border-radius: 12px; padding: 28px; margin: 32px 0 24px; }
+    .cta h3 { margin-top: 0; margin-bottom: 8px; color: #fff; }
+    .cta-btn { display: inline-block; margin-top: 12px; padding: 10px 22px; background: #20d5ec; color: #000; font-weight: 600; border-radius: 6px; text-decoration: none; }
+    footer { border-top: 1px solid #1a1a1a; padding: 24px; text-align: center; color: #666; font-size: 0.85rem; }
+    footer a { color: #888; text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: #20d5ec; }
+    .sources { color: #777; font-size: 0.88rem; line-height: 1.7; }
+    .sources a { color: #20d5ec; }
+      .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+@media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
+    </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="https://threadgrab.com/pt/">Thread<span>Grab</span></a>
+    <nav class="site-nav" aria-label="Primary">
+    <a href="/pt/">Início</a>
+    <a href="/pt/blog/" class="active">Blog</a>
+    <a href="/pt/about">Sobre</a>
+    <a href="/pt/privacy">Privacidade</a>
+    <a href="/pt/terms">Termos</a>
+    <a href="/pt/#faq">FAQ</a> · <a href="/pt/contact">Contato</a>
+  </nav>
+    <div class="lang-bar">
+      <a href="https://threadgrab.com/blog/how-to-download-threads-profile-picture-2026">EN</a>
+      <a href="https://threadgrab.com/pt/blog/how-to-download-threads-profile-picture-2026" class="active">PT</a>
+      <a href="https://threadgrab.com/id/blog/how-to-download-threads-profile-picture-2026">ID</a>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb">
+      <a href="https://threadgrab.com/pt/">Início</a> &rsaquo; <a href="/pt/blog/">Blog</a> &rsaquo; Como Baixar a Foto de Perfil do Threads em Tamanho Real (2026)
+    </div>
+    <h1>Como Baixar a Foto de Perfil do Threads <span>em Tamanho Real (2026)</span></h1>
+    <p class="meta">14 de Dezembro, 2026 &middot; 7 min de leitura &middot; Ferramentas de Mídia Social</p>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Como Baixar a Foto de Perfil do Threads em Tamanho Real (2026)",
+  "description": "O Threads mostra avatares como círculos minúsculos, sem visualização ampliada. Abra o perfil na web, use um baixador de DP pelo usuário ou capture a tela — 3 maneiras.",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "author": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/pt/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://threadgrab.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://threadgrab.com/pt/blog/how-to-download-threads-profile-picture-2026"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://threadgrab.com/pt/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://threadgrab.com/pt/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Como Baixar a Foto de Perfil do Threads em Tamanho Real (2026)",
+      "item": "https://threadgrab.com/pt/blog/how-to-download-threads-profile-picture-2026"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Consigo ver a foto de perfil do Threads em tamanho real no app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não diretamente. O Threads mostra avatares como círculos pequenos, sem visualização ampliada nem botão de download. Abra o perfil em um navegador e salve a imagem lá, ou digite o nome de usuário em um baixador de foto de perfil para visualizar e salvar a maior cópia guardada."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual é o tamanho de uma foto de perfil do Threads baixada?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Menor do que a maioria espera. O Threads mantém os avatares com algumas centenas de pixels de lado; uma ferramenta atual relata até 640 x 640 JPG como o maior tamanho que o Threads publica. Nenhum baixador devolve mais detalhe do que foi enviado, então trate promessas de 1080p como ampliação artificial."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Preciso do link do perfil ou o nome de usuário basta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O nome de usuário basta para um baixador de DP: digite o @usuário ou cole o link do perfil, confira a prévia e salve. O método do navegador precisa do link do perfil, copiado do menu de três pontos no perfil."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Consigo baixar a foto de perfil de uma conta privada do Threads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Só o que você já consegue ver. Ferramentas públicas leem o perfil público, então uma conta privada ou excluída pode não devolver nada. Se você segue a conta e consegue abrir o perfil, ampliar o avatar e capturar a tela é o recurso de reserva."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso usar uma foto de perfil que baixei?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para referência pessoal, identificação ou um cartão de contato, em geral sim. A imagem continua pertencendo ao dono, então não se passe pela conta e peça permissão antes de usar comercialmente ou republicar como sua."
+      }
+    }
+  ]
+}
+    </script>
+
+<p>Você quer ver de perto o avatar de alguém no Threads — um logotipo que precisa ler, um rosto que reconhece pela metade, sua própria foto antiga — e o app bloqueia. O Threads exibe fotos de perfil como círculos minúsculos e não oferece nenhuma forma integrada de abrir ou baixar a imagem completa. Tocar no avatar só abre o perfil de novo.</p>
+<p>Mas a imagem por trás desse círculo é um arquivo quadrado comum, e é pública para contas públicas. Abra o perfil em um navegador, entregue o nome de usuário a um baixador de foto de perfil (DP) ou amplie e capture a tela: três caminhos, em ordem de qualidade. Um limite honesto desde já — o Threads mantém os avatares pequenos, normalmente algumas centenas de pixels de lado, então "tamanho real" significa a maior cópia que o Threads guarda, não um original pronto para pôster.</p>
+<svg width="100%" viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui,-apple-system,sans-serif"><rect x="10" y="35" width="160" height="80" rx="10" fill="#16213e" stroke="#20d5ec"/><text x="90" y="70" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Abrir perfil</text><text x="90" y="94" fill="#aaa" font-size="12" text-anchor="middle">conta pública</text><text x="180" y="82" fill="#20d5ec" font-size="20" text-anchor="middle">&#8594;</text><rect x="190" y="35" width="160" height="80" rx="10" fill="#16213e" stroke="#20d5ec"/><text x="270" y="70" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Copiar link</text><text x="270" y="94" fill="#aaa" font-size="12" text-anchor="middle">ou anotar @usuário</text><text x="360" y="82" fill="#20d5ec" font-size="20" text-anchor="middle">&#8594;</text><rect x="370" y="35" width="160" height="80" rx="10" fill="#16213e" stroke="#20d5ec"/><text x="450" y="70" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Salvar imagem</text><text x="450" y="94" fill="#aaa" font-size="12" text-anchor="middle">web ou ferramenta DP</text><text x="540" y="82" fill="#20d5ec" font-size="20" text-anchor="middle">&#8594;</text><rect x="550" y="35" width="160" height="80" rx="10" fill="#16213e" stroke="#20d5ec"/><text x="630" y="70" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Conferir tamanho</text><text x="630" y="94" fill="#aaa" font-size="12" text-anchor="middle">manter original</text></svg>
+<h2>Os 3 métodos em resumo</h2>
+<table>
+<tr><th>Método</th><th>Funciona em</th><th>Qualidade</th><th>Melhor para</th></tr>
+<tr><td>Perfil na web, salvar imagem</td><td>iPhone, Android, desktop</td><td>Maior cópia servida</td><td>Sem ferramenta extra</td></tr>
+<tr><td>Baixador de DP pelo usuário</td><td>Qualquer navegador</td><td>Maior cópia guardada</td><td>Só sabe o @usuário</td></tr>
+<tr><td>Ampliar + captura de tela</td><td>Tudo</td><td>Tamanho da tela</td><td>Olhada rápida, perfil privado visível</td></tr>
+</table>
+<h2>Método 1: Abra o perfil no navegador e salve a imagem</h2>
+<p>O caminho sem ferramentas usa a versão web. No app do Threads, abra o perfil, toque no <strong>menu de três pontos</strong> e escolha <strong>Copiar link</strong>. Cole esse link no Safari, Chrome ou qualquer navegador — não de volta no app — para o perfil carregar como página web. Depois pressione e segure a foto de perfil (clique com o botão direito no computador) e escolha <strong>Salvar em Fotos</strong> ou <strong>Salvar imagem como</strong>. Como o navegador trata o avatar como uma imagem web comum, ele salva no tamanho que a página serve, em vez do círculo minúsculo do app.</p>
+<svg width="100%" viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui,-apple-system,sans-serif"><text x="360" y="28" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">Círculo minúsculo no app, arquivo quadrado por trás</text><circle cx="200" cy="105" r="26" fill="#16213e" stroke="#20d5ec"/><circle cx="200" cy="96" r="9" fill="#20d5ec"/><path d="M182 122 Q200 104 218 122 L218 131 L182 131 Z" fill="#0f3460"/><text x="200" y="162" fill="#ccc" font-size="13" text-anchor="middle">avatar no app</text><text x="360" y="112" fill="#20d5ec" font-size="22" text-anchor="middle">&#8594;</text><rect x="470" y="48" width="110" height="110" rx="10" fill="#16213e" stroke="#20d5ec"/><circle cx="525" cy="90" r="20" fill="#20d5ec"/><path d="M492 145 Q525 108 558 145 L558 158 L492 158 Z" fill="#0f3460"/><text x="525" y="182" fill="#ccc" font-size="13" text-anchor="middle">quadrado em tamanho real</text></svg>
+<h2>Método 2: Um baixador de DP, a partir do nome de usuário</h2>
+<p>Se você só tem o nome de usuário, um baixador de foto de perfil do Threads pula a caça ao link: digite o <strong>@usuário</strong> (ou cole o link do perfil) e a ferramenta busca o perfil público e devolve a maior cópia do avatar que o Threads guarda, pronta para visualizar e salvar. As ferramentas atuais descrevem o teto como algumas centenas de pixels de lado — uma relata até 640 &times; 640 JPG como o maior tamanho que o Threads publica — e nenhuma ferramenta inventa detalhe além do que foi enviado, digam o que disserem as promessas de "1080p". Confira se o nome e a foto da prévia são da conta certa antes de salvar; nomes parecidos são a confusão usual.</p>
+<p>Note o limite: avatar não é mídia de post. Para as fotos e vídeos <em>dentro</em> de um post, copie o link do post e use o <a href="https://threadgrab.com/pt/">ThreadGrab</a> — ele baixa vídeos e imagens de qualquer post público do Threads, grátis 3 vezes por dia, sem conta para começar. Nossos guias de <a href="/pt/blog/how-to-download-threads-photos-2026">como baixar fotos do Threads</a> e <a href="/pt/blog/how-to-download-threads-videos-2026">como baixar vídeos do Threads</a> cobrem esse lado.</p>
+<p>Qualquer que seja o caminho, registre de onde o arquivo veio. Um registro JSON de uma linha por avatar — usuário, URL do perfil, nome do arquivo, hora — mantém uma pasta de quadrados parecidos pesquisável:</p>
+<pre><code>{&quot;username&quot;: &quot;@username&quot;, &quot;profile&quot;: &quot;https://www.threads.com/@username&quot;, &quot;saved_as&quot;: &quot;username-avatar-2026-12-14.jpg&quot;, &quot;saved_at&quot;: &quot;2026-12-14T10:00:00Z&quot;}</code></pre>
+<p>E confira o que você realmente obteve antes de projetar em cima disso. Este trecho imprime as dimensões reais, para uma prévia esticada nunca enganar você:</p>
+<pre><code>from PIL import Image
+# Check the real size of a downloaded avatar before using it
+img = Image.open(&quot;username-avatar-2026-12-14.jpg&quot;)
+print(img.size, img.format)  # e.g. (640, 640) JPEG
+# Upscaling adds pixels, not detail: keep the original file as-is</code></pre>
+<h2>Método 3: Ampliar e capturar a tela</h2>
+<p>O recurso de reserva nunca quebra. Abra o perfil no app, <strong>pressione e segure a foto de perfil</strong> para ampliá-la, depois capture a tela — <strong>Lateral + Volume para cima</strong> no iPhone, <strong>Energia + Volume para baixo</strong> no Android — e recorte no quadrado. Você obtém a resolução da tela com uma segunda rodada de compressão, então trate como cópia de referência, não arquivo. É também o único caminho para uma conta cujo perfil você vê, mas cuja foto nenhuma ferramenta pública consegue buscar.</p>
+<h2>Sua própria foto de perfil, e quando o salvamento falha</h2>
+<p>Para o seu <em>próprio</em> avatar, a fonte mais limpa é o arquivo original que você enviou; a cópia que o Threads devolve já vem redimensionada e comprimida. Se esse arquivo se perdeu, o método 1 ou 2 devolve a maior cópia guardada.</p>
+<p>As falhas costumam ser banais: um erro de digitação no nome de usuário, um link de perfil colado onde se esperava o usuário (ou o contrário), ou uma conta privada ou excluída, sem foto pública para buscar. Confirme que o perfil abre em uma janela privada do navegador, corrija o nome e tente de novo. Por fim, um avatar salvo continua pertencendo ao dono — tudo bem para referência e identificação, não para se passar pela conta ou republicar como seu.</p>
+<h2>FAQ</h2>
+<h3>Consigo ver a foto de perfil do Threads em tamanho real no app?</h3>
+<p>Não diretamente. O Threads mostra avatares como círculos pequenos, sem visualização ampliada nem botão de download. Abra o perfil em um navegador e salve a imagem lá, ou digite o nome de usuário em um baixador de foto de perfil para visualizar e salvar a maior cópia guardada.</p>
+<h3>Qual é o tamanho de uma foto de perfil do Threads baixada?</h3>
+<p>Menor do que a maioria espera. O Threads mantém os avatares com algumas centenas de pixels de lado; uma ferramenta atual relata até 640 x 640 JPG como o maior tamanho que o Threads publica. Nenhum baixador devolve mais detalhe do que foi enviado, então trate promessas de 1080p como ampliação artificial.</p>
+<h3>Preciso do link do perfil ou o nome de usuário basta?</h3>
+<p>O nome de usuário basta para um baixador de DP: digite o @usuário ou cole o link do perfil, confira a prévia e salve. O método do navegador precisa do link do perfil, copiado do menu de três pontos no perfil.</p>
+<h3>Consigo baixar a foto de perfil de uma conta privada do Threads?</h3>
+<p>Só o que você já consegue ver. Ferramentas públicas leem o perfil público, então uma conta privada ou excluída pode não devolver nada. Se você segue a conta e consegue abrir o perfil, ampliar o avatar e capturar a tela é o recurso de reserva.</p>
+<h3>Posso usar uma foto de perfil que baixei?</h3>
+<p>Para referência pessoal, identificação ou um cartão de contato, em geral sim. A imagem continua pertencendo ao dono, então não se passe pela conta e peça permissão antes de usar comercialmente ou republicar como sua.</p>
+<h2>Conclusão</h2>
+<p>O Threads não mostra o avatar completo, mas o arquivo é público: abra o perfil na web e salve a imagem, ou entregue o @usuário a um baixador de DP para a maior cópia guardada. Capture a tela só como reserva, espere algumas centenas de pixels de lado e mantenha o arquivo original em vez de uma cópia ampliada.</p>
+<div class="cta">
+  <h3>Experimente o ThreadGrab</h3>
+  <p style="margin-bottom: 8px;">Vai salvar a mídia dentro de um post? O ThreadGrab baixa vídeos e imagens de qualquer post público do Threads — grátis 3 vezes por dia, sem conta para começar. Copie o link, cole e mantenha o arquivo original.</p>
+  <a href="https://threadgrab.com/pt/" class="cta-btn">Experimente o ThreadGrab &rarr;</a>
+</div>
+<h2>Fontes</h2>
+<ul class="sources">
+<li><a href="https://www.geekinstructor.com/download-threads-profile-picture/" rel="noopener">Geek Instructor — Como baixar a foto de perfil do Threads (sem visualização ampliada no app; copiar link do perfil, salvar no navegador, ampliar + capturar)</a></li>
+<li><a href="https://threadstools.app/guides/how-to-download-threads-profile-picture" rel="noopener">ThreadsTools — Como baixar uma foto de perfil do Threads (entrada por usuário; maior cópia guardada, algumas centenas de pixels)</a></li>
+<li><a href="https://www.threadsgrab.com/threads-profile-picture-downloader" rel="noopener">ThreadsGrab — Baixador de foto de perfil do Threads (maior versão acessível; dimensões variam por conta)</a></li>
+<li><a href="https://www.postcopilot.ai/post-downloader" rel="noopener">PostCopilot — Baixador de perfil do Threads (relata 640 x 640 JPG como maior tamanho de avatar publicado)</a></li>
+</ul>
+  </main>
+  <footer>
+    © 2026 ThreadGrab · <a href="/pt/">Início</a> · <a href="/pt/blog/">Blog</a> · <a href="/pt/about">Sobre</a> · <a href="/pt/privacy">Privacidade</a> · <a href="/pt/terms">Termos</a> · <a href="/pt/#faq">FAQ</a> · <a href="/pt/contact">Contato</a><br>Não afiliado a Meta ou Threads.
+  </footer>
+</body>
+</html>
