@@ -15,6 +15,7 @@ const RATE_WINDOW_SECONDS = 60; // 60 秒窗口
 
 // Phase 2: daily $5 cost breaker + D1 usage ledger (see ./_lib/cost.js).
 import { getCostConfig, getCostState, recordBreakerTrip, costDayKey, costMonthUnitsKey } from '../_lib/cost.js';
+import { requestSource } from '../_lib/source.js';
 
 async function sha256Hex(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -29,14 +30,14 @@ function secondsUntilMidnight() {
 // Best-effort D1 ledger row for the Phase 2 usage ledger (one batch):
 // parse_calls (every upstream attempt, for the daily cost report) +
 // daily_usage (per-IP per-day counts). Never fails the request.
-async function writeLedger(env, ipHash, username, status) {
+async function writeLedger(env, ipHash, username, status, src) {
   try {
     if (!env.DB) return;
     const now = new Date().toISOString();
     await env.DB.batch([
       env.DB.prepare(
-        'INSERT INTO parse_calls (source, ip_hash, ref, status, created_at) VALUES (?, ?, ?, ?, ?)'
-      ).bind('profile', ipHash, username, status, now),
+        'INSERT INTO parse_calls (source, ip_hash, ref, status, created_at, referrer_host, ua_class) VALUES (?, ?, ?, ?, ?, ?, ?)'
+      ).bind('profile', ipHash, username, status, now, (src && src.referrerHost) || null, (src && src.uaClass) || null),
       env.DB.prepare(
         'INSERT INTO daily_usage (ip_hash, date, count) VALUES (?, ?, 1) ON CONFLICT(ip_hash, date) DO UPDATE SET count = count + 1'
       ).bind(ipHash, now.slice(0, 10)),
@@ -48,7 +49,7 @@ function corsHeaders() {
   return {
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, X-TG-Ref',
     'Access-Control-Max-Age': '86400',
   };
 }
@@ -128,6 +129,9 @@ export const onRequestGet = async (context) => {
 
   // 1. Rate Limiting (KV-backed, multi-instance safe)
   const clientIp = request.headers.get('cf-connecting-ip') || 'unknown';
+  // Privacy-light source for the ledger (see ../_lib/source.js);
+  // X-TG-Ref carries the frontend's document.referrer.
+  const src = requestSource(request, request.headers.get('x-tg-ref'));
   const rl = await checkRateLimit(env, clientIp);
   if (rl.failClosed) {
     return jsonResponse(
@@ -221,7 +225,7 @@ export const onRequestGet = async (context) => {
     } catch { /* monthly accounting is best-effort */ }
 
     if (!upstream.ok) {
-      await writeLedger(env, ipHash, username, 'parse_failed');
+      await writeLedger(env, ipHash, username, 'parse_failed', src);
       return jsonResponse(
         { error: 'Upstream error', status: upstream.status },
         upstream.status
@@ -235,25 +239,25 @@ export const onRequestGet = async (context) => {
     //    - Explicit error → 404 with message  (NEW: was previously leaking raw upstream)
     //    - Empty/null user → 404 (NEW: was previously 200 + empty, indistinguishable from success)
     if (data?.data?.user) {
-      await writeLedger(env, ipHash, username, 'ok');
+      await writeLedger(env, ipHash, username, 'ok', src);
       return jsonResponse(data.data.user, 200);
     } else if (data?.data?.user === null) {
       // RapidAPI returns data.user=null when not found
-      await writeLedger(env, ipHash, username, 'not_found');
+      await writeLedger(env, ipHash, username, 'not_found', src);
       return jsonResponse({ error: 'User not found' }, 404);
     } else if (data?.error) {
-      await writeLedger(env, ipHash, username, 'not_found');
+      await writeLedger(env, ipHash, username, 'not_found', src);
       return jsonResponse(
         { error: data.error.message || 'User not found' },
         404
       );
     } else {
       // Unknown shape — pass through but normalize content-type
-      await writeLedger(env, ipHash, username, 'ok');
+      await writeLedger(env, ipHash, username, 'ok', src);
       return jsonResponse(data, 200);
     }
   } catch (err) {
-    await writeLedger(env, ipHash, username, 'parse_failed');
+    await writeLedger(env, ipHash, username, 'parse_failed', src);
     return jsonResponse(
       { error: 'Internal server error', detail: err.message },
       500
@@ -266,7 +270,7 @@ export const onRequestOptions = async () => {
     headers: {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Allow-Headers': 'Content-Type, X-TG-Ref',
       'Access-Control-Max-Age': '86400',
     },
   });
