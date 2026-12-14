@@ -51,6 +51,7 @@ import { getCostConfig, getCostState, recordBreakerTrip, costDayKey, costMonthUn
 import { getSession } from './auth/_lib.js';
 import { spendCredit, refundCredit } from './_lib/credits.js';
 import { tryEasyDownParse, EASYDOWN_COST_UNITS, EASYDOWN_COST_PER_PARSE_USD } from './_lib/easydown.js';
+import { requestSource } from './_lib/source.js';
 
 const DAILY_LIMIT = 3;
 const MONTHLY_LIMIT = 100;
@@ -302,15 +303,15 @@ function normalizeUpstream(body, shortcode) {
 //                    reconciles the vendor='rapidapi' rows against the KV
 //                    pool counter, so every pool-consuming attempt must
 //                    leave exactly one rapidapi row)
-async function writeOutcome(env, ipHash, shortcode, mediaCount, status) {
+async function writeOutcome(env, ipHash, shortcode, mediaCount, status, src) {
   try {
     if (!env.DB) return;
     const now = new Date().toISOString();
     const day = now.slice(0, 10);
     await env.DB.batch([
       env.DB.prepare(
-        'INSERT INTO downloads (ip_hash, post_id, shortcode, media_count, status, created_at) VALUES (?, ?, ?, ?, ?, ?)'
-      ).bind(ipHash, shortcode, shortcode, mediaCount, status, now),
+        'INSERT INTO downloads (ip_hash, post_id, shortcode, media_count, status, created_at, referrer_host, ua_class) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+      ).bind(ipHash, shortcode, shortcode, mediaCount, status, now, (src && src.referrerHost) || null, (src && src.uaClass) || null),
       env.DB.prepare(
         'INSERT INTO daily_usage (ip_hash, date, count) VALUES (?, ?, 1) ON CONFLICT(ip_hash, date) DO UPDATE SET count = count + 1'
       ).bind(ipHash, day),
@@ -318,12 +319,12 @@ async function writeOutcome(env, ipHash, shortcode, mediaCount, status) {
   } catch { /* ledger is best-effort */ }
 }
 
-async function writeParseCall(env, ipHash, ref, status, vendor) {
+async function writeParseCall(env, ipHash, ref, status, vendor, src) {
   try {
     if (!env.DB) return;
     await env.DB.prepare(
-      'INSERT INTO parse_calls (source, ip_hash, ref, status, vendor, created_at) VALUES (?, ?, ?, ?, ?, ?)'
-    ).bind('download', ipHash, ref, status, vendor || 'rapidapi', new Date().toISOString()).run();
+      'INSERT INTO parse_calls (source, ip_hash, ref, status, vendor, created_at, referrer_host, ua_class) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+    ).bind('download', ipHash, ref, status, vendor || 'rapidapi', new Date().toISOString(), (src && src.referrerHost) || null, (src && src.uaClass) || null).run();
   } catch { /* ledger is best-effort */ }
 }
 
@@ -356,6 +357,9 @@ export async function onRequest(context) {
   }
   const rawInput = typeof body.url === 'string' ? body.url.trim() : '';
   const postUrl = /^https?:\/\//i.test(rawInput) ? rawInput : 'https://' + rawInput;
+  // Privacy-light source for the ledger: referrer host only + UA class
+  // (see ./_lib/source.js). body.ref is the frontend's document.referrer.
+  const src = requestSource(request, body && body.ref);
 
   const kv = env.THREADGRAB_KV;
   if (!kv) return json({ error: 'Service temporarily unavailable. Please try again later.', code: 'unavailable' }, 503);
@@ -475,10 +479,10 @@ export async function onRequest(context) {
       } catch { /* cost accounting is best-effort; the parse still proceeds */ }
       const fb = await tryEasyDownParse(env, postUrl, shortcode);
       if (fb && fb.ok) {
-        await writeParseCall(env, ipHash, shortcode, 'ok', 'easydown');
+        await writeParseCall(env, ipHash, shortcode, 'ok', 'easydown', src);
         return fb.parsed;
       }
-      if (fb) await writeParseCall(env, ipHash, shortcode, 'parse_failed', 'easydown');
+      if (fb) await writeParseCall(env, ipHash, shortcode, 'parse_failed', 'easydown', src);
       return null;
     };
 
@@ -533,8 +537,8 @@ export async function onRequest(context) {
           // A missing post is not a fallback case: EasyDown would fail too.
           // No credit refund (bad link counts, same as the free daily count).
           await kvIncr(kv, dayKey, secondsUntilMidnight());
-          await writeOutcome(env, ipHash, shortcode, 0, 'not_found');
-          await writeParseCall(env, ipHash, shortcode, 'not_found', 'rapidapi');
+          await writeOutcome(env, ipHash, shortcode, 0, 'not_found', src);
+          await writeParseCall(env, ipHash, shortcode, 'not_found', 'rapidapi', src);
           return json({ error: 'Post not found. It may have been deleted or set to private.', code: 'not_found' }, 404);
         } else if (!upstream.ok) {
           failResp = { status: 502, body: { error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' } };
@@ -550,8 +554,8 @@ export async function onRequest(context) {
               const msg = String((upBody.error && upBody.error.message) || upBody.message || upBody.error || '');
               if (/not found|private|unavailable|does not exist/i.test(msg)) {
                 await kvIncr(kv, dayKey, secondsUntilMidnight());
-                await writeOutcome(env, ipHash, shortcode, 0, 'not_found');
-                await writeParseCall(env, ipHash, shortcode, 'not_found', 'rapidapi');
+                await writeOutcome(env, ipHash, shortcode, 0, 'not_found', src);
+                await writeParseCall(env, ipHash, shortcode, 'not_found', 'rapidapi', src);
                 return json({ error: 'Post not found. It may have been deleted or set to private.', code: 'not_found' }, 404);
               }
               failResp = { status: 502, body: { error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' } };
@@ -563,8 +567,8 @@ export async function onRequest(context) {
                 primaryStatus = 'parse_failed';
               } else if (p.notFound) {
                 await kvIncr(kv, dayKey, secondsUntilMidnight());
-                await writeOutcome(env, ipHash, shortcode, 0, 'not_found');
-                await writeParseCall(env, ipHash, shortcode, 'not_found', 'rapidapi');
+                await writeOutcome(env, ipHash, shortcode, 0, 'not_found', src);
+                await writeParseCall(env, ipHash, shortcode, 'not_found', 'rapidapi', src);
                 return json({ error: 'Post not found. It may have been deleted or set to private.', code: 'not_found' }, 404);
               } else {
                 parsed = p;
@@ -594,8 +598,8 @@ export async function onRequest(context) {
       // refund a spent credit — an outage must never eat a paid credit.
       // (404s return earlier and keep the credit, same as the free count.)
       if (primaryStatus) {
-        await writeOutcome(env, ipHash, shortcode, 0, primaryStatus);
-        await writeParseCall(env, ipHash, shortcode, primaryStatus, 'rapidapi');
+        await writeOutcome(env, ipHash, shortcode, 0, primaryStatus, src);
+        await writeParseCall(env, ipHash, shortcode, primaryStatus, 'rapidapi', src);
       }
       if (spentCredit) await refundCredit(env.DB, spentCredit.userId, spentCredit.grantId);
       return json(failResp.body, failResp.status);
@@ -619,11 +623,11 @@ export async function onRequest(context) {
     try {
       await kv.put(cacheKey, JSON.stringify({ post: parsed.post, media: parsed.media, has_media: parsed.has_media }), { expirationTtl: CACHE_TTL });
     } catch { /* cache is best-effort */ }
-    await writeOutcome(env, ipHash, shortcode, parsed.media.length, 'ok');
+    await writeOutcome(env, ipHash, shortcode, parsed.media.length, 'ok', src);
     if (primaryStatus) {
-      await writeParseCall(env, ipHash, shortcode, primaryStatus, 'rapidapi');
+      await writeParseCall(env, ipHash, shortcode, primaryStatus, 'rapidapi', src);
     } else if (!viaFallback) {
-      await writeParseCall(env, ipHash, shortcode, 'ok', 'rapidapi');
+      await writeParseCall(env, ipHash, shortcode, 'ok', 'rapidapi', src);
     }
     // The fallback attempt's own parse_calls row ('ok', vendor easydown) was
     // already written inside tryFallback.
