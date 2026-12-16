@@ -1,0 +1,289 @@
+<!--
+SELF-PUBLISH — threadgrab.com (user 2026-12-08: self-review then publish, no approval wait)
+slug: how-to-save-threads-post-as-pdf-2026
+date: 2026-12-16
+title_en: How to Save a Threads Post as a PDF (2026)
+title_pt: Como Salvar um Post do Threads em PDF (2026)
+title_id: Cara Menyimpan Postingan Threads sebagai PDF (2026)
+description_en: Threads has no per-post PDF button. Print the post page to PDF, use your phone share sheet, or build one from screenshots — 4 ways to archive a post.
+description_pt: O Threads não tem botão de PDF por post. Imprima a página em PDF, use o compartilhamento do celular ou monte um PDF de capturas — 4 maneiras.
+description_id: Threads tidak punya tombol PDF per postingan. Cetak halaman jadi PDF, pakai menu bagikan di ponsel, atau buat dari tangkapan layar — 4 cara.
+target_en: blog/how-to-save-threads-post-as-pdf-2026.html
+target_pt: pt/blog/how-to-save-threads-post-as-pdf-2026.html
+target_id: id/blog/how-to-save-threads-post-as-pdf-2026.html
+heat_source: Hermes daily briefing latest is 2026-12-02 (starred ATProto Spaces topic already published 2026-12-02), SEO review latest 2026-12-01 (no action); rotation fallback: social content archiving — save a Threads post as PDF, companion to 2026-12-09/12/14 download guides, not in published slugs
+source: takeoutday.org Threads export guide (updated 2026-11-14); socialguardian.app backup guide; marqly.com saved-posts export; threadstools.app backup guide — verified via search 2026-12-16
+PUBLISH STEPS: 1) copy three files to blog/, pt/blog/, id/blog/; 2) update blog indexes; 3) serial GitHub Contents API push, blob-sha verify, never wrangler; 4) state.json published[] per language; 5) sitemap regen + verify; 6) latest==canonical, dual-domain 200, IndexNow.
+-->
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Como Salvar um Post do Threads em PDF (2026)</title>
+  <meta name="description" content="O Threads não tem botão de PDF por post. Imprima a página em PDF, use o compartilhamento do celular ou monte um PDF de capturas — 4 maneiras.">
+  <meta name="keywords" content="salvar post do Threads em PDF, Threads para PDF, arquivar post do Threads, baixar post do Threads, exportar Threads, ThreadGrab">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="ThreadGrab">
+  <link rel="canonical" href="https://threadgrab.com/pt/blog/how-to-save-threads-post-as-pdf-2026">
+  <link rel="alternate" hreflang="en" href="https://threadgrab.com/blog/how-to-save-threads-post-as-pdf-2026">
+  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/blog/how-to-save-threads-post-as-pdf-2026">
+  <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/blog/how-to-save-threads-post-as-pdf-2026">
+  <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/blog/how-to-save-threads-post-as-pdf-2026">
+  <meta property="og:title" content="Como Salvar um Post do Threads em PDF (2026)">
+  <meta property="og:description" content="O Threads não tem botão de PDF por post. Imprima a página em PDF, use o compartilhamento do celular ou monte um PDF de capturas — 4 maneiras.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://threadgrab.com/pt/blog/how-to-save-threads-post-as-pdf-2026">
+  <meta property="og:site_name" content="ThreadGrab">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-16">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Como Salvar um Post do Threads em PDF (2026)">
+  <meta name="twitter:description" content="O Threads não tem botão de PDF por post. Imprima a página em PDF, use o compartilhamento do celular ou monte um PDF de capturas — 4 maneiras.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; line-height: 1.6; }
+    header { padding: 20px 24px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1a1a1a; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .logo span { color: #20d5ec; }
+    .lang-bar { margin-left: auto; display: flex; gap: 6px; }
+    .lang-bar a { color: #888; text-decoration: none; font-size: 0.85rem; padding: 4px 8px; border-radius: 4px; }
+    .lang-bar a:hover, .lang-bar a.active { color: #fff; background: #222; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+    .breadcrumb { color: #666; font-size: 0.85rem; margin-bottom: 24px; }
+    .breadcrumb a { color: #20d5ec; text-decoration: none; }
+    h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.25; margin-bottom: 12px; }
+    h1 span { color: #20d5ec; }
+    .meta { color: #888; font-size: 0.9rem; margin-bottom: 32px; }
+    h2 { font-size: 1.4rem; margin: 36px 0 16px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 12px; }
+    p { margin-bottom: 16px; color: #ccc; }
+    a { color: #20d5ec; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #222; }
+    th { color: #20d5ec; font-weight: 600; }
+    td { color: #ccc; }
+    pre { background: #1a1a1a; border-radius: 8px; padding: 16px; overflow-x: auto; margin: 16px 0 24px; }
+    pre code { font-family: 'SF Mono', Monaco, monospace; font-size: 0.85rem; color: #e0e0e0; }
+    ul, ol { margin: 0 0 16px 20px; color: #ccc; }
+    li { margin-bottom: 8px; }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+    .faq-item p { color: #aaa; font-size: 0.95rem; }
+    .related { background: #141414; border: 1px solid #1f1f1f; border-radius: 10px; padding: 18px 22px; margin: 28px 0; }
+    .related h3 { margin-top: 0; }
+    .related ul { list-style: none; padding: 0; margin: 0; }
+    .related a { text-decoration: none; }
+    .cta { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border-radius: 12px; padding: 28px; margin: 32px 0 24px; }
+    .cta h3 { margin-top: 0; margin-bottom: 8px; color: #fff; }
+    .cta-btn { display: inline-block; margin-top: 12px; padding: 10px 22px; background: #20d5ec; color: #000; font-weight: 600; border-radius: 6px; text-decoration: none; }
+    footer { border-top: 1px solid #1a1a1a; padding: 24px; text-align: center; color: #666; font-size: 0.85rem; }
+    footer a { color: #888; text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: #20d5ec; }
+    .sources { color: #777; font-size: 0.88rem; line-height: 1.7; }
+    .sources a { color: #20d5ec; }
+      .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+@media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
+    </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="https://threadgrab.com/pt/">Thread<span>Grab</span></a>
+    <nav class="site-nav" aria-label="Primary">
+    <a href="/pt/">Início</a>
+    <a href="/pt/blog/" class="active">Blog</a>
+    <a href="/pt/about">Sobre</a>
+    <a href="/pt/privacy">Privacidade</a>
+    <a href="/pt/terms">Termos</a>
+    <a href="/pt/#faq">FAQ</a> · <a href="/pt/contact">Contato</a>
+  </nav>
+    <div class="lang-bar">
+      <a href="https://threadgrab.com/blog/how-to-save-threads-post-as-pdf-2026">EN</a>
+      <a href="https://threadgrab.com/pt/blog/how-to-save-threads-post-as-pdf-2026" class="active">PT</a>
+      <a href="https://threadgrab.com/id/blog/how-to-save-threads-post-as-pdf-2026">ID</a>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb">
+      <a href="https://threadgrab.com/pt/">Início</a> &rsaquo; <a href="/pt/blog/">Blog</a> &rsaquo; Como Salvar um Post do Threads em PDF (2026)
+    </div>
+    <h1>Como Salvar um Post do Threads <span>em PDF (2026)</span></h1>
+    <p class="meta">16 de Dezembro, 2026 &middot; 7 min de leitura &middot; Ferramentas de Mídia Social</p>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Como Salvar um Post do Threads em PDF (2026)",
+  "description": "O Threads não tem botão de PDF por post. Imprima a página em PDF, use o compartilhamento do celular ou monte um PDF de capturas — 4 maneiras.",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "author": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://threadgrab.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://threadgrab.com/pt/blog/how-to-save-threads-post-as-pdf-2026"
+  }
+}
+    </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://threadgrab.com/pt/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://threadgrab.com/pt/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Como Salvar um Post do Threads em PDF (2026)",
+      "item": "https://threadgrab.com/pt/blog/how-to-save-threads-post-as-pdf-2026"
+    }
+  ]
+}
+    </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O Threads tem botão nativo de salvar em PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. O Threads permite salvar (favoritar) um post dentro do app e oferece exportação de dados da conta pela Central de Contas da Meta, mas não há botão de PDF por post. Imprimir em PDF pelo navegador ou celular é a alternativa padrão."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O PDF inclui o vídeo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não — o PDF captura uma imagem parada onde o vídeo está. Baixe os arquivos originais de vídeo e imagem separadamente e guarde-os ao lado do PDF para o arquivo ficar completo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso salvar em PDF o post de uma conta privada?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Só o que você já consegue ver. Se você segue a conta e consegue abrir o post, o navegador ou celular imprime o que está na sua tela. Ferramentas que leem links públicos não alcançam posts privados, e você deve respeitar a escolha do autor de manter a conta privada."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por que meu PDF ficou em branco onde iam as fotos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As imagens não tinham carregado, ou os gráficos de fundo estavam desligados. Role pelo post primeiro para cada imagem carregar, ative Gráficos de fundo na caixa de impressão e confira a prévia antes de salvar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso arquivar o post de outra pessoa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para referência pessoal, pesquisa ou registro, geralmente sim. O conteúdo continua sendo do autor, então peça permissão antes de republicar, usar comercialmente ou apresentar como seu."
+      }
+    }
+  ]
+}
+    </script>
+
+<p>Um post do Threads pode sumir mais rápido do que você imagina: o autor apaga, a conta fica privada ou o link para de funcionar. Salvar dentro do app só cria um favorito no Threads — não gera um arquivo seu. Se você precisa de uma cópia para arquivar, enviar ou citar depois, o PDF é o formato prático, e dá para criar um em menos de um minuto.</p>
+<p>Um limite honesto primeiro: o Threads não oferece um botão &quot;salvar em PDF&quot; por post, e a exportação oficial da Meta cobre os dados da sua própria conta, não o post de outra pessoa. Por isso, todos os métodos abaixo são de captura — imprimir a página, imprimir pelo celular ou montar capturas de tela — mais uma regra importante: o PDF transforma vídeo em imagem parada, então baixe os arquivos de mídia originais junto.</p>
+<svg width="100%" viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui,-apple-system,sans-serif"><rect x="10" y="35" width="160" height="80" rx="10" fill="#16213e" stroke="#20d5ec"/><text x="90" y="70" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Abrir o post</text><text x="90" y="94" fill="#aaa" font-size="12" text-anchor="middle">link público</text><text x="180" y="82" fill="#20d5ec" font-size="20" text-anchor="middle">&#8594;</text><rect x="190" y="35" width="160" height="80" rx="10" fill="#16213e" stroke="#20d5ec"/><text x="270" y="70" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Imprimir</text><text x="270" y="94" fill="#aaa" font-size="12" text-anchor="middle">Ctrl/Cmd + P</text><text x="360" y="82" fill="#20d5ec" font-size="20" text-anchor="middle">&#8594;</text><rect x="370" y="35" width="160" height="80" rx="10" fill="#16213e" stroke="#20d5ec"/><text x="450" y="70" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Salvar em PDF</text><text x="450" y="94" fill="#aaa" font-size="12" text-anchor="middle">conferir páginas</text><text x="540" y="82" fill="#20d5ec" font-size="20" text-anchor="middle">&#8594;</text><rect x="550" y="35" width="160" height="80" rx="10" fill="#16213e" stroke="#20d5ec"/><text x="630" y="70" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Guardar mídia</text><text x="630" y="94" fill="#aaa" font-size="12" text-anchor="middle">arquivos originais</text></svg>
+<h2>Os 4 métodos em resumo</h2>
+<table><tr><th>Método</th><th>Melhor para</th><th>Texto selecionável?</th><th>Vídeo</th></tr>
+<tr><td>Imprimir no navegador</td><td>A maioria dos posts públicos</td><td>Geralmente sim</td><td>Só imagem parada</td></tr>
+<tr><td>Compartilhar/imprimir no celular</td><td>Captura rápida</td><td>Às vezes</td><td>Só imagem parada</td></tr>
+<tr><td>Capturas virando PDF</td><td>Threads longas, layout exato</td><td>Não (imagens)</td><td>Não</td></tr>
+<tr><td>Exportação da conta Meta</td><td>Seus próprios posts, em massa</td><td>HTML ou JSON</td><td>Arquivos de mídia incluídos</td></tr></table>
+<h2>Método 1: Imprimir a página do post em PDF (recomendado)</h2>
+<ol>
+<li>Abra o post na web, em threads.com, para ver o post completo e as respostas numa página só. Role uma vez para carregar as imagens.</li>
+<li>Pressione <strong>Ctrl+P</strong> (Windows) ou <strong>Cmd+P</strong> (Mac) e defina o destino como <strong>Salvar como PDF</strong>.</li>
+<li>Ative <strong>Gráficos de fundo</strong>, se o navegador oferecer, para as fotos imprimirem em vez de caixas vazias.</li>
+<li>Confira o número de páginas na prévia. Cadeias longas de respostas paginam; tudo bem, mas garanta que o post em si não seja cortado numa quebra de página.</li>
+<li>Salve com um nome descritivo, por exemplo <code>2026-12-16-usuario-post-threads.pdf</code>, e abra o arquivo uma vez para confirmar que as imagens apareceram.</li>
+</ol>
+<p>É o único método que geralmente mantém o texto selecionável e pesquisável, o que importa se você pretende citar ou buscar no arquivo depois. A troca é o layout: o navegador imprime também os elementos da página, então espere navegação ao redor do post.</p>
+<svg width="100%" viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui,-apple-system,sans-serif"><text x="360" y="28" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">O PDF guarda o texto; guarde também a mídia</text><rect x="120" y="50" width="170" height="120" rx="12" fill="#16213e" stroke="#20d5ec"/><circle cx="155" cy="82" r="14" fill="#20d5ec"/><rect x="180" y="72" width="85" height="10" rx="5" fill="#fff"/><rect x="140" y="108" width="130" height="8" rx="4" fill="#888"/><rect x="140" y="126" width="105" height="8" rx="4" fill="#888"/><rect x="140" y="144" width="120" height="8" rx="4" fill="#0f3460"/><text x="205" y="195" fill="#ccc" font-size="13" text-anchor="middle">Post do Threads</text><text x="360" y="118" fill="#20d5ec" font-size="22" text-anchor="middle">&#8594;</text><path d="M470 50 L580 50 L620 90 L620 170 L470 170 Z" fill="#16213e" stroke="#20d5ec"/><path d="M580 50 L580 90 L620 90" fill="none" stroke="#20d5ec"/><text x="545" y="128" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">PDF</text><text x="545" y="195" fill="#ccc" font-size="13" text-anchor="middle">PDF arquivado</text></svg>
+<p>Antes de arquivar o PDF, pegue a mídia em qualidade total: o <a href="https://threadgrab.com/pt/">ThreadGrab</a> baixa vídeos e imagens de qualquer post público do Threads — grátis 3 vezes por dia, sem precisar de conta para começar. Cole o mesmo link do post, salve os arquivos originais ao lado do PDF e seu arquivo guarda o texto e o vídeo.</p>
+<h2>Método 2: Imprimir pelo celular</h2>
+<p>No iPhone, abra o post, toque em compartilhar e procure <strong>Imprimir</strong>; na prévia de impressão, faça o gesto de pinça para fora na página (ou toque em compartilhar de novo) para virar um PDF salvável em Arquivos. No Android, abra o post no Chrome, toque no menu de três pontos, escolha <strong>Compartilhar</strong> ou <strong>Imprimir</strong> e defina a impressora como <strong>Salvar como PDF</strong>. Os rótulos variam conforme a versão do app; se Imprimir não aparecer, abra o link do post no navegador do celular em vez do app — o navegador quase sempre mostra a opção.</p>
+<h2>Método 3: Capturas de tela montadas em PDF</h2>
+<p>Para uma thread longa em que o layout exato importa — ou um post que você só vê dentro do app — capture cada tela com uma pequena sobreposição e junte as imagens num PDF só. Com Python e Pillow instalados, são poucas linhas:</p>
+<pre><code>python3 - <<'PY'
+from PIL import Image
+pages = [Image.open(f).convert("RGB") for f in ["shot-1.png", "shot-2.png"]]
+pages[0].save("threads-post.pdf", save_all=True, append_images=pages[1:])
+print("saved threads-post.pdf with", len(pages), "pages")
+PY</code></pre>
+<p>O resultado fica idêntico ao que você viu, mas o texto vira pixel: não selecionável, não pesquisável e maior em disco. Corte a barra de status e o teclado antes de juntar, e mantenha a sobreposição consistente para nenhuma linha se perder entre as páginas.</p>
+<h2>Método 4: Seus próprios posts — exportação da conta Meta</h2>
+<p>Se os posts são seus, pule a captura. O fluxo <strong>Exportar suas informações</strong> da Meta, na Central de Contas (Suas informações e permissões), gera um arquivo do seu conteúdo e atividade no Threads em HTML ou JSON, com os arquivos de mídia. Escolha HTML se quiser navegar e imprimir páginas em PDF depois; JSON se alguma ferramenta for processar. Dois avisos dos guias atuais: a preparação pode demorar (a Meta fala em até 30 dias, embora costume ser bem mais rápido) e o download pronto fica disponível só por cerca de quatro dias, então baixe logo. Essa exportação cobre a sua conta — não inclui posts de outras pessoas que você salvou ou curtiu como cópias legíveis.</p>
+<h2>Mantenha o arquivo fácil de encontrar</h2>
+<p>Uma pasta de PDFs chamados <code>download (3).pdf</code> é onde arquivos vão para morrer. Guarde um pequeno arquivo de metadados ao lado de cada PDF, com autor, URL original e data em que salvou:</p>
+<pre><code>mkdir -p threads-archive
+cat > threads-archive/meta.json <<'JSON'
+{"platform":"Threads","author":"@username","url":"https://www.threads.com/@username/post/POST_ID","saved":"2026-12-16","files":["threads-post.pdf","video.mp4"]}
+JSON
+python3 -m json.tool threads-archive/meta.json</code></pre>
+<p>É esse arquivo que permite reencontrar a fonte, provar quando você capturou e baixar a mídia de novo se algum arquivo corromper.</p>
+<h2>Perguntas frequentes</h2>
+
+<div class="faq-item"><h3>O Threads tem botão nativo de salvar em PDF?</h3><p>Não. O Threads permite salvar (favoritar) um post dentro do app e oferece exportação de dados da conta pela Central de Contas da Meta, mas não há botão de PDF por post. Imprimir em PDF pelo navegador ou celular é a alternativa padrão.</p></div>
+<div class="faq-item"><h3>O PDF inclui o vídeo?</h3><p>Não — o PDF captura uma imagem parada onde o vídeo está. Baixe os arquivos originais de vídeo e imagem separadamente e guarde-os ao lado do PDF para o arquivo ficar completo.</p></div>
+<div class="faq-item"><h3>Posso salvar em PDF o post de uma conta privada?</h3><p>Só o que você já consegue ver. Se você segue a conta e consegue abrir o post, o navegador ou celular imprime o que está na sua tela. Ferramentas que leem links públicos não alcançam posts privados, e você deve respeitar a escolha do autor de manter a conta privada.</p></div>
+<div class="faq-item"><h3>Por que meu PDF ficou em branco onde iam as fotos?</h3><p>As imagens não tinham carregado, ou os gráficos de fundo estavam desligados. Role pelo post primeiro para cada imagem carregar, ative Gráficos de fundo na caixa de impressão e confira a prévia antes de salvar.</p></div>
+<div class="faq-item"><h3>Posso arquivar o post de outra pessoa?</h3><p>Para referência pessoal, pesquisa ou registro, geralmente sim. O conteúdo continua sendo do autor, então peça permissão antes de republicar, usar comercialmente ou apresentar como seu.</p></div>
+<h2>Resumindo</h2><p>Abra o post na web, imprima em PDF com gráficos de fundo ativados e baixe o vídeo e as imagens originais junto — essa dupla é um arquivo completo. Use a impressão do celular para capturas rápidas, capturas de tela quando o layout importa e a exportação da Meta para seus próprios posts em massa. Nomeie os arquivos de forma descritiva e guarde uma nota de metadados, e a cópia continuará fazendo sentido daqui a um ano.</p>
+<div class="related"><h3>Guias relacionados</h3><ul>
+<li><a href="/pt/blog/how-to-download-threads-videos-2026">Como Baixar Vídeos do Threads: 4 Maneiras de Salvar em 2026</a></li>
+<li><a href="/pt/blog/how-to-download-threads-photos-2026">Como Baixar Fotos do Threads: 4 Maneiras de Salvar Imagens em 2026</a></li>
+<li><a href="/pt/blog/how-to-download-threads-profile-picture-2026">Como Baixar a Foto de Perfil do Threads em Tamanho Real (2026)</a></li>
+</ul></div>
+<div class="cta">
+  <h3>Experimente o ThreadGrab</h3>
+  <p style="margin-bottom: 8px;">Precisa da mídia dentro do post, não só de uma imagem parada? O ThreadGrab baixa vídeos e imagens de qualquer post público do Threads — grátis 3 vezes por dia, sem precisar de conta para começar. Copie o link, cole e guarde o arquivo original ao lado do seu PDF.</p>
+  <a href="https://threadgrab.com/pt/" class="cta-btn">Experimentar o ThreadGrab &rarr;</a>
+</div>
+<h2>Fontes</h2>
+<ul class="sources">
+<li><a href="https://takeoutday.org/guides/how-to-export-threads-data" rel="noopener">Digital Takeout Day — Export Threads Data (Threads export scope, JSON vs HTML, up to 30 days, 4-day download window)</a></li>
+<li><a href="https://www.socialguardian.app/blog/how-to-back-up-a-threads-account/" rel="noopener">SocialGuardian — How to Back Up a Threads Account (Meta Export your information flow, 4-day availability)</a></li>
+<li><a href="https://www.marqly.com/blog/export-threads-posts" rel="noopener">Marqly — Export Threads Saved Posts (saves have no export path; Accounts Center is the official exit)</a></li>
+<li><a href="https://threadstools.app/guides/back-up-threads-before-account-ban" rel="noopener">ThreadsTools — Back Up Your Threads Posts (Meta export covers your own posts, likes and saves; HTML vs JSON)</a></li>
+</ul>
+  </main>
+  <footer>
+    © 2026 ThreadGrab · <a href="/pt/">Início</a> · <a href="/pt/blog/">Blog</a> · <a href="/pt/about">Sobre</a> · <a href="/pt/privacy">Privacidade</a> · <a href="/pt/terms">Termos</a> · <a href="/pt/#faq">FAQ</a> · <a href="/pt/contact">Contato</a><br>Não afiliado a Meta ou Threads.
+  </footer>
+</body>
+</html>
