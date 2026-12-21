@@ -1,0 +1,14 @@
+-- ThreadGrab: failure-detail logging on the parse ledger.
+--
+-- Applied 2026-12-21 via the D1 query API (second Cloudflare account,
+-- database threadgrab-db ec98f771-73b9-4910-8170-d07f7ed1ac30), BEFORE the
+-- code that writes this column was deployed. As with 001/002, this file is
+-- the record of the DDL, not a migration-runner input.
+--
+-- detail: compact JSON for failed attempts, e.g.
+--   {"reason":"not_found","status":404,"code":"...","msg":"..."}
+-- reason is one of not_found | no_media | code_mismatch | empty |
+-- upstream_error | upstream_busy | invalid_json | unrecognized_shape |
+-- network. Supplier status/code/msg are truncated in code; no URLs, no
+-- secrets. NULL on success rows and on rows written before 2026-12-21.
+ALTER TABLE parse_calls ADD COLUMN detail TEXT;
