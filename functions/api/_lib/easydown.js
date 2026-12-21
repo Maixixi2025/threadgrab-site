@@ -76,12 +76,40 @@ export function normalizeEasyDown(data, shortcode) {
   };
 }
 
+// Failure classification (2026-12-21): every failure carries a `reason`
+// so the caller can log WHY in parse_calls.detail and answer the user
+// honestly instead of a generic 502:
+//   'not_found'    — supplier says the post is gone/private (HTTP 404, or
+//                    code/msg matching not-found wording) -> user gets 404
+//   'no_media'     — 200 with the requested post but no usable media
+//                    (text-only post) -> user gets a clear no-media message
+//   'code_mismatch'— 200 but for a different post than requested
+//   'empty'        — 200 but no post data at all
+//   'upstream_error' — supplier error status/code (our-side failure)
+//   'invalid_json' — unparseable supplier body (our-side failure)
+//   'network'      — network error / timeout (our-side failure)
+const NOT_FOUND_RE = /not[ _-]?found|private|deleted|unavailable|does not exist|no longer available/i;
+
+function clip(v, n) {
+  return typeof v === 'string' ? v.slice(0, n) : (v == null ? '' : String(v).slice(0, n));
+}
+
+function classifyError(status, code, msg) {
+  if (status === 404 || NOT_FOUND_RE.test(String(code || '')) || NOT_FOUND_RE.test(String(msg || ''))) {
+    return 'not_found';
+  }
+  return 'upstream_error';
+}
+
 // One fallback attempt. Returns:
 //   null                       — fallback not configured (no key)
 //   { ok: true, parsed }       — EasyDown parsed the post
-//   { ok: false, status, code }— EasyDown answered an error (no charge per docs)
-//   { ok: false, status: 0 }   — network/timeout (no charge)
-//   { ok: false, empty: true } — 200 but no usable media (may have been
+//   { ok: false, status, code, msg, reason }
+//                              — EasyDown answered an error (no charge per docs)
+//   { ok: false, status: 0, reason: 'network' }
+//                              — network/timeout (no charge)
+//   { ok: false, empty: true, reason: 'no_media' | 'code_mismatch' | 'empty' }
+//                              — 200 but no usable media (may have been
 //                                charged; the caller still counts the cost)
 export async function tryEasyDownParse(env, url, shortcode) {
   if (!env.EASYDOWN_API_KEY) return null;
@@ -101,17 +129,35 @@ export async function tryEasyDownParse(env, url, shortcode) {
       });
     } finally { clearTimeout(timer); }
   } catch {
-    return { ok: false, status: 0 };
+    return { ok: false, status: 0, code: '', msg: '', reason: 'network' };
   }
   if (!res.ok) {
     let code = '';
-    try { const b = await res.json(); code = (b && b.code) || ''; } catch { /* ignore */ }
-    return { ok: false, status: res.status, code };
+    let msg = '';
+    try {
+      const b = await res.json();
+      code = clip(b && b.code, 80);
+      msg = clip(b && (b.msg || b.message), 200);
+    } catch { /* ignore */ }
+    return { ok: false, status: res.status, code, msg, reason: classifyError(res.status, code, msg) };
   }
   let body;
-  try { body = await res.json(); } catch { return { ok: false, status: res.status }; }
-  if (!body || body.status !== 200 || !body.data) return { ok: false, status: res.status };
+  try { body = await res.json(); } catch {
+    return { ok: false, status: res.status, code: '', msg: '', reason: 'invalid_json' };
+  }
+  if (!body || body.status !== 200 || !body.data) {
+    const code = clip(body && body.code, 80);
+    const msg = clip(body && (body.msg || body.message), 200);
+    const bodyStatus = body && typeof body.status === 'number' ? body.status : res.status;
+    return { ok: false, status: bodyStatus, code, msg, reason: classifyError(bodyStatus, code, msg) };
+  }
   const parsed = normalizeEasyDown(body.data, shortcode);
-  if (!parsed) return { ok: false, status: res.status, empty: true };
+  if (!parsed) {
+    const pd = body.data.platformData || {};
+    const reason = pd.code && shortcode && pd.code !== shortcode
+      ? 'code_mismatch'
+      : (pd.code || pd.id ? 'no_media' : 'empty');
+    return { ok: false, status: res.status, code: '', msg: clip(body.msg, 200), empty: true, reason };
+  }
   return { ok: true, parsed };
 }
