@@ -319,13 +319,33 @@ async function writeOutcome(env, ipHash, shortcode, mediaCount, status, src) {
   } catch { /* ledger is best-effort */ }
 }
 
-async function writeParseCall(env, ipHash, ref, status, vendor, src) {
+// Compact failure detail for parse_calls.detail (migration 003): supplier
+// HTTP status / error code / classified reason, never URLs or secrets.
+// Capped so a verbose supplier message cannot bloat the ledger.
+function failureDetail(reason, status, code, msg) {
+  const d = { reason: reason || 'unknown' };
+  if (status) d.status = status;
+  if (code) d.code = String(code).slice(0, 80);
+  if (msg) d.msg = String(msg).slice(0, 200);
+  return JSON.stringify(d).slice(0, 500);
+}
+
+async function writeParseCall(env, ipHash, ref, status, vendor, src, detail) {
+  if (!env.DB) return;
+  const now = new Date().toISOString();
   try {
-    if (!env.DB) return;
     await env.DB.prepare(
-      'INSERT INTO parse_calls (source, ip_hash, ref, status, vendor, created_at, referrer_host, ua_class) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-    ).bind('download', ipHash, ref, status, vendor || 'rapidapi', new Date().toISOString(), (src && src.referrerHost) || null, (src && src.uaClass) || null).run();
-  } catch { /* ledger is best-effort */ }
+      'INSERT INTO parse_calls (source, ip_hash, ref, status, vendor, created_at, referrer_host, ua_class, detail) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    ).bind('download', ipHash, ref, status, vendor || 'rapidapi', now, (src && src.referrerHost) || null, (src && src.uaClass) || null, detail || null).run();
+  } catch {
+    // detail column not migrated yet (or transient D1 error): retry without
+    // it so the attempt still leaves its reconciliation row.
+    try {
+      await env.DB.prepare(
+        'INSERT INTO parse_calls (source, ip_hash, ref, status, vendor, created_at, referrer_host, ua_class) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+      ).bind('download', ipHash, ref, status, vendor || 'rapidapi', now, (src && src.referrerHost) || null, (src && src.uaClass) || null).run();
+    } catch { /* ledger is best-effort */ }
+  }
 }
 
 // Phase 3: spend 1 credit for a signed-in user. Returns
@@ -465,6 +485,9 @@ export async function onRequest(context) {
     // so the breakers see it even if the attempt fails midway. Leaves its
     // own parse_calls row (vendor 'easydown'); never touches the RapidAPI
     // monthly pool. Returns the parsed result or null.
+    // Returns { parsed } on success, { failure } when EasyDown answered
+    // with a classified failure (reason drives the user-facing message),
+    // or null when the fallback never ran (no key / budget).
     const tryFallback = async () => {
       if (!env.EASYDOWN_API_KEY) return null;
       try {
@@ -480,9 +503,13 @@ export async function onRequest(context) {
       const fb = await tryEasyDownParse(env, postUrl, shortcode);
       if (fb && fb.ok) {
         await writeParseCall(env, ipHash, shortcode, 'ok', 'easydown', src);
-        return fb.parsed;
+        return { parsed: fb.parsed };
       }
-      if (fb) await writeParseCall(env, ipHash, shortcode, 'parse_failed', 'easydown', src);
+      if (fb) {
+        await writeParseCall(env, ipHash, shortcode, 'parse_failed', 'easydown', src,
+          failureDetail(fb.reason, fb.status, fb.code, fb.msg));
+        return { failure: fb };
+      }
       return null;
     };
 
@@ -500,6 +527,7 @@ export async function onRequest(context) {
     let viaFallback = false;
     let failResp = null; // { status, body } — returned if no fallback succeeds
     let primaryStatus = null; // parse_calls status for the primary attempt
+    let primaryDetail = null; // parse_calls.detail JSON for the primary attempt
 
     if (!poolExhausted && !cbPaused) {
       // --- Primary attempt (RapidAPI) ---
@@ -522,6 +550,7 @@ export async function onRequest(context) {
       } catch (e) {
         failResp = { status: 502, body: { error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' } };
         primaryStatus = 'parse_failed';
+        primaryDetail = failureDetail('network', 0, '', e && e.name === 'AbortError' ? 'timeout' : '');
       }
 
       if (!failResp && upstream) {
@@ -533,6 +562,7 @@ export async function onRequest(context) {
           }
           failResp = { status: 429, body: { error: 'The parse service is busy right now. Please try again in a few minutes.', code: 'busy', retry_after: 60 } };
           primaryStatus = 'upstream_busy';
+          primaryDetail = failureDetail('upstream_busy', 429, '', '');
         } else if (upstream.status === 404) {
           // A missing post is not a fallback case: EasyDown would fail too.
           // No credit refund (bad link counts, same as the free daily count).
@@ -543,11 +573,13 @@ export async function onRequest(context) {
         } else if (!upstream.ok) {
           failResp = { status: 502, body: { error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' } };
           primaryStatus = 'parse_failed';
+          primaryDetail = failureDetail('upstream_error', upstream.status, '', '');
         } else {
           let upBody;
           try { upBody = await upstream.json(); } catch {
             failResp = { status: 502, body: { error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' } };
             primaryStatus = 'parse_failed';
+            primaryDetail = failureDetail('invalid_json', upstream.status, '', '');
           }
           if (!failResp) {
             if (upBody && (upBody.error || upBody.status === 'error')) {
@@ -560,11 +592,13 @@ export async function onRequest(context) {
               }
               failResp = { status: 502, body: { error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' } };
               primaryStatus = 'parse_failed';
+              primaryDetail = failureDetail('upstream_error', upstream.status, '', msg);
             } else {
               const p = normalizeUpstream(upBody, shortcode);
               if (!p) {
                 failResp = { status: 502, body: { error: 'Failed to parse this post. Please try again later.', code: 'parse_failed' } };
                 primaryStatus = 'parse_failed';
+                primaryDetail = failureDetail('unrecognized_shape', upstream.status, '', '');
               } else if (p.notFound) {
                 await kvIncr(kv, dayKey, secondsUntilMidnight());
                 await writeOutcome(env, ipHash, shortcode, 0, 'not_found', src);
@@ -587,19 +621,48 @@ export async function onRequest(context) {
     }
 
     // EasyDown fallback on any our-side primary failure (or when no primary
-    // attempt happened). A 404/not_found never reaches here.
+    // attempt happened). A primary 404/not_found never reaches here.
+    let fbFailure = null;
     if (!parsed && failResp) {
-      const fbParsed = await tryFallback();
-      if (fbParsed) { parsed = fbParsed; viaFallback = true; }
+      const fb = await tryFallback();
+      if (fb && fb.parsed) { parsed = fb.parsed; viaFallback = true; }
+      else if (fb && fb.failure) fbFailure = fb.failure;
+    }
+
+    // Text-only post via the primary: parsed fine but carries no media.
+    // Answer with the clear no-media message instead of an empty success.
+    if (parsed && !parsed.has_media) {
+      await writeOutcome(env, ipHash, shortcode, 0, 'no_media', src);
+      if (primaryStatus) {
+        await writeParseCall(env, ipHash, shortcode, primaryStatus, 'rapidapi', src, primaryDetail);
+      } else if (!viaFallback) {
+        await writeParseCall(env, ipHash, shortcode, 'ok', 'rapidapi', src,
+          failureDetail('no_media', 200, '', ''));
+      }
+      if (spentCredit) await refundCredit(env.DB, spentCredit.userId, spentCredit.grantId);
+      return json({ error: 'This post has no video or photos to download — it looks like a text-only post.', code: 'no_media' }, 422);
     }
 
     if (!parsed) {
       // Final failure: ledger for the primary attempt (if one happened) and
-      // refund a spent credit — an outage must never eat a paid credit.
-      // (404s return earlier and keep the credit, same as the free count.)
+      // refund a spent credit — a failure must never eat a paid credit or
+      // the free daily count. (Primary 404s return earlier and keep both,
+      // same as before; fallback-classified failures refund like outages.)
+      // When EasyDown classified the post itself (deleted/private or
+      // text-only), say so instead of the generic parse/busy message.
+      let outcomeStatus = primaryStatus;
+      if (fbFailure && fbFailure.reason === 'not_found') {
+        failResp = { status: 404, body: { error: 'Post not found. It may have been deleted or set to private.', code: 'not_found' } };
+        outcomeStatus = 'not_found';
+      } else if (fbFailure && fbFailure.reason === 'no_media') {
+        failResp = { status: 422, body: { error: 'This post has no video or photos to download — it looks like a text-only post.', code: 'no_media' } };
+        outcomeStatus = 'no_media';
+      }
       if (primaryStatus) {
-        await writeOutcome(env, ipHash, shortcode, 0, primaryStatus, src);
-        await writeParseCall(env, ipHash, shortcode, primaryStatus, 'rapidapi', src);
+        await writeOutcome(env, ipHash, shortcode, 0, outcomeStatus, src);
+        await writeParseCall(env, ipHash, shortcode, primaryStatus, 'rapidapi', src, primaryDetail);
+      } else if (outcomeStatus) {
+        await writeOutcome(env, ipHash, shortcode, 0, outcomeStatus, src);
       }
       if (spentCredit) await refundCredit(env.DB, spentCredit.userId, spentCredit.grantId);
       return json(failResp.body, failResp.status);
@@ -625,7 +688,7 @@ export async function onRequest(context) {
     } catch { /* cache is best-effort */ }
     await writeOutcome(env, ipHash, shortcode, parsed.media.length, 'ok', src);
     if (primaryStatus) {
-      await writeParseCall(env, ipHash, shortcode, primaryStatus, 'rapidapi', src);
+      await writeParseCall(env, ipHash, shortcode, primaryStatus, 'rapidapi', src, primaryDetail);
     } else if (!viaFallback) {
       await writeParseCall(env, ipHash, shortcode, 'ok', 'rapidapi', src);
     }
