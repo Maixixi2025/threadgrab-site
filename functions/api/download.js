@@ -52,6 +52,7 @@ import { getSession } from './auth/_lib.js';
 import { spendCredit, refundCredit } from './_lib/credits.js';
 import { tryEasyDownParse, EASYDOWN_COST_UNITS, EASYDOWN_COST_PER_PARSE_USD } from './_lib/easydown.js';
 import { requestSource } from './_lib/source.js';
+import { tryDirectParse } from './_lib/direct.js';
 
 const DAILY_LIMIT = 3;
 const MONTHLY_LIMIT = 100;
@@ -61,6 +62,8 @@ const BURST_KEY_TTL = 60; // KV expirationTtl minimum is 60s
 const CB_PAUSE_TTL = 15 * 60; // 15 min
 const CB_MAX_429 = 2; // consecutive upstream 429s before pausing
 const UPSTREAM_TIMEOUT_MS = 20000;
+const DIRECT_CB_MAX_FAILS = 5; // consecutive our-side direct failures -> pause
+const DIRECT_CB_PAUSE_TTL = 30 * 60; // 30 min, then direct retries
 
 function json(body, status, extraHeaders = {}) {
   return new Response(JSON.stringify(body), {
@@ -513,23 +516,56 @@ export async function onRequest(context) {
       return null;
     };
 
+    // Dual-route (2026-12-30): direct anonymous GraphQL first (free,
+    // ~0.6s median in pilot), existing RapidAPI -> EasyDown chain as
+    // fallback on any direct failure. Direct has its own breaker: 5
+    // consecutive our-side failures (http/graphql/timeout/network — the
+    // doc_id-drift signature) pause direct for 30 min, all traffic then
+    // goes through the paid chain; post-side answers (not_found /
+    // no_media) never trip it. Kill switch: env DIRECT_DISABLED=1 or KV
+    // dl:direct:paused. Free limit unchanged (3/day/IP).
+    let directParsed = null;
+    if (!env.DIRECT_DISABLED && !(await kv.get('dl:direct:paused'))) {
+      const dr = await tryDirectParse(kv, shortcode);
+      if (dr.ok) {
+        directParsed = dr.parsed;
+        try { await kv.delete('dl:direct:failcount'); } catch { /* best-effort */ }
+        await writeParseCall(env, ipHash, shortcode, 'ok', 'direct', src,
+          failureDetail('via_' + dr.via, 200, '', dr.ms + 'ms'));
+      } else {
+        const postSide = dr.reason === 'not_found' || dr.reason === 'no_media';
+        await writeParseCall(env, ipHash, shortcode,
+          postSide ? dr.reason : 'parse_failed', 'direct', src,
+          failureDetail(dr.reason, 0, '', (dr.detail || '') + ' ' + dr.ms + 'ms'));
+        if (!postSide) {
+          const n = await kvIncr(kv, 'dl:direct:failcount', DIRECT_CB_PAUSE_TTL);
+          if (n >= DIRECT_CB_MAX_FAILS) {
+            await kv.put('dl:direct:paused', String(Date.now() + DIRECT_CB_PAUSE_TTL * 1000),
+              { expirationTtl: DIRECT_CB_PAUSE_TTL });
+            try { await kv.delete('dl:direct:failcount'); } catch { /* best-effort */ }
+          }
+        }
+      }
+    }
+
     // Reserve one monthly pool slot + cost counters, then call upstream.
     // Both counters count attempts (the ledger records the same attempt),
     // so the daily report can reconcile KV against D1 exactly. Skipped when
     // no primary attempt will happen (pool exhausted / breaker paused).
-    if (!poolExhausted && !cbPaused) {
+    if (!directParsed && !poolExhausted && !cbPaused) {
       await kvIncr(kv, monthKey, secondsUntilNextMonth());
       await kvIncr(kv, costDayKey(day), secondsUntilMidnight());
       await kvIncr(kv, costMonthUnitsKey(month), secondsUntilNextMonth());
     }
 
-    let parsed = null;
+    let parsed = directParsed;
+    let viaDirect = !!directParsed;
     let viaFallback = false;
     let failResp = null; // { status, body } — returned if no fallback succeeds
     let primaryStatus = null; // parse_calls status for the primary attempt
     let primaryDetail = null; // parse_calls.detail JSON for the primary attempt
 
-    if (!poolExhausted && !cbPaused) {
+    if (!parsed && !poolExhausted && !cbPaused) {
       // --- Primary attempt (RapidAPI) ---
       let upstream = null;
       try {
@@ -611,7 +647,7 @@ export async function onRequest(context) {
           }
         }
       }
-    } else {
+    } else if (!parsed) {
       // No primary attempt (pool exhausted or breaker paused): the fallback
       // is the only way to serve this request.
       failResp = cbPaused
@@ -670,7 +706,7 @@ export async function onRequest(context) {
 
     // Success: count toward the day, cache 6h, reset the breaker, ledger.
     await kvIncr(kv, dayKey, secondsUntilMidnight());
-    if (!viaFallback) {
+    if (!viaFallback && !viaDirect) {
       try { await kv.delete(cbCountKey); } catch { /* best-effort */ }
     }
     const result = {
@@ -682,6 +718,7 @@ export async function onRequest(context) {
       reset_at: resetAt,
     };
     if (viaFallback) result.via_fallback = true;
+    if (viaDirect) result.via_direct = true;
     if (spentCredit) { result.credits_spent = true; result.credits_remaining = spentCredit.balance; }
     try {
       await kv.put(cacheKey, JSON.stringify({ post: parsed.post, media: parsed.media, has_media: parsed.has_media }), { expirationTtl: CACHE_TTL });
@@ -689,7 +726,7 @@ export async function onRequest(context) {
     await writeOutcome(env, ipHash, shortcode, parsed.media.length, 'ok', src);
     if (primaryStatus) {
       await writeParseCall(env, ipHash, shortcode, primaryStatus, 'rapidapi', src, primaryDetail);
-    } else if (!viaFallback) {
+    } else if (!viaFallback && !viaDirect) {
       await writeParseCall(env, ipHash, shortcode, 'ok', 'rapidapi', src);
     }
     // The fallback attempt's own parse_calls row ('ok', vendor easydown) was
