@@ -1,0 +1,279 @@
+<!--
+SELF-PUBLISH — threadgrab.com (user 2026-12-08: self-review then publish, no approval wait)
+slug: how-to-download-threads-audio-2026
+date: 2026-12-30
+title_en: How to Download Threads Audio as MP3 (2026)
+title_pt: Como Baixar Áudio do Threads em MP3 (2026)
+title_id: Cara Mengunduh Audio Threads Jadi MP3 (2026)
+description_en: Threads has no audio download button. Save a public post's sound as MP3: download the MP4 first, then extract the track with ffmpeg or VLC, step by step.
+description_pt: O Threads não tem botão para baixar áudio. Salve o som de um post público em MP3: baixe o MP4 primeiro e extraia a faixa com ffmpeg ou VLC, passo a passo.
+description_id: Threads tidak punya tombol unduh audio. Simpan suara postingan publik sebagai MP3: unduh MP4 dulu, lalu ekstrak treknya dengan ffmpeg atau VLC.
+target_en: blog/how-to-download-threads-audio-2026.html
+target_pt: pt/blog/how-to-download-threads-audio-2026.html
+target_id: id/blog/how-to-download-threads-audio-2026.html
+heat_source: Hermes daily briefing latest is 2026-12-02 and SEO review latest 2026-12-01 (both stale, starred topics already published); rotation fallback: social content archiving — audio companion to the Dec 2026 Threads download series (videos/photos/carousel/iPhone/Android/PC), slug not in published list and live URL 404 before publish; ThreadGrab homepage verified live 2026-12-30 states 3 free downloads/day, no sign-up, no install, no watermark, public post videos (MP4) and photos; article does not claim ThreadGrab outputs MP3 — extraction via ffmpeg/VLC; no prices or statistics claimed
+sources: https://threadgrab.com/ (tool claims, verified 2026-12-30)
+PUBLISH STEPS: 1) copy three files to blog/, pt/blog/, id/blog/; 2) update blog indexes; 3) serial GitHub push, blob-sha verify, never wrangler; 4) state.json published[] per language; 5) sitemap regen + verify; 6) latest==canonical, dual-domain 200, IndexNow.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Download Threads Audio as MP3 (2026)</title>
+  <meta name="description" content="Threads has no audio download button. Save a public post&#x27;s sound as MP3: download the MP4 first, then extract the track with ffmpeg or VLC, step by step.">
+  <meta name="keywords" content="download Threads audio, Threads to MP3, extract audio from Threads video, save Threads voice post, Threads audio downloader, ThreadGrab">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="ThreadGrab">
+  <link rel="canonical" href="https://threadgrab.com/blog/how-to-download-threads-audio-2026">
+  <link rel="alternate" hreflang="en" href="https://threadgrab.com/blog/how-to-download-threads-audio-2026">
+  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/blog/how-to-download-threads-audio-2026">
+  <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/blog/how-to-download-threads-audio-2026">
+  <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/blog/how-to-download-threads-audio-2026">
+  <meta property="og:title" content="How to Download Threads Audio as MP3 (2026)">
+  <meta property="og:description" content="Threads has no audio download button. Save a public post&#x27;s sound as MP3: download the MP4 first, then extract the track with ffmpeg or VLC, step by step.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://threadgrab.com/blog/how-to-download-threads-audio-2026">
+  <meta property="og:site_name" content="ThreadGrab">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Download Threads Audio as MP3 (2026)">
+  <meta name="twitter:description" content="Threads has no audio download button. Save a public post&#x27;s sound as MP3: download the MP4 first, then extract the track with ffmpeg or VLC, step by step.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; line-height: 1.6; }
+    header { padding: 20px 24px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1a1a1a; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .logo span { color: #20d5ec; }
+    .lang-bar { margin-left: auto; display: flex; gap: 6px; }
+    .lang-bar a { color: #888; text-decoration: none; font-size: 0.85rem; padding: 4px 8px; border-radius: 4px; }
+    .lang-bar a:hover, .lang-bar a.active { color: #fff; background: #222; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+    .breadcrumb { color: #666; font-size: 0.85rem; margin-bottom: 24px; }
+    .breadcrumb a { color: #20d5ec; text-decoration: none; }
+    h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.25; margin-bottom: 12px; }
+    h1 span { color: #20d5ec; }
+    .meta { color: #888; font-size: 0.9rem; margin-bottom: 32px; }
+    h2 { font-size: 1.4rem; margin: 36px 0 16px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 12px; }
+    p { margin-bottom: 16px; color: #ccc; }
+    a { color: #20d5ec; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #222; }
+    th { color: #20d5ec; font-weight: 600; }
+    td { color: #ccc; }
+    pre { background: #1a1a1a; border-radius: 8px; padding: 16px; overflow-x: auto; margin: 16px 0 24px; }
+    pre code { font-family: 'SF Mono', Monaco, monospace; font-size: 0.85rem; color: #e0e0e0; }
+    ul, ol { margin: 0 0 16px 20px; color: #ccc; }
+    li { margin-bottom: 8px; }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+    .faq-item p { color: #aaa; font-size: 0.95rem; }
+    .related { background: #141414; border: 1px solid #1f1f1f; border-radius: 10px; padding: 18px 22px; margin: 28px 0; }
+    .related h3 { margin-top: 0; }
+    .related ul { list-style: none; padding: 0; margin: 0; }
+    .related a { text-decoration: none; }
+    .cta { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border-radius: 12px; padding: 28px; margin: 32px 0 24px; }
+    .cta h3 { margin-top: 0; margin-bottom: 8px; color: #fff; }
+    .cta-btn { display: inline-block; margin-top: 12px; padding: 10px 22px; background: #20d5ec; color: #000; font-weight: 600; border-radius: 6px; text-decoration: none; }
+    footer { border-top: 1px solid #1a1a1a; padding: 24px; text-align: center; color: #666; font-size: 0.85rem; }
+    footer a { color: #888; text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: #20d5ec; }
+    .sources { color: #777; font-size: 0.88rem; line-height: 1.7; }
+    .sources a { color: #20d5ec; }
+      .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+@media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
+    </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="https://threadgrab.com/">Thread<span>Grab</span></a>
+    <nav class="site-nav" aria-label="Primary">
+    <a href="/">Home</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/about">About</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <a href="/#faq">FAQ</a> · <a href="/contact">Contact</a>
+  </nav>
+    <div class="lang-bar">
+      <a href="https://threadgrab.com/blog/how-to-download-threads-audio-2026" class="active">EN</a>
+      <a href="https://threadgrab.com/pt/blog/how-to-download-threads-audio-2026">PT</a>
+      <a href="https://threadgrab.com/id/blog/how-to-download-threads-audio-2026">ID</a>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb">
+      <a href="https://threadgrab.com/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; How to Download Threads Audio as MP3 (2026)
+    </div>
+    <h1>How to Download Threads Audio as MP3 <span>(2026)</span></h1>
+    <p class="meta">December 30, 2026 &middot; 7 min read &middot; Social Media Tools</p>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Download Threads Audio as MP3 (2026)",
+  "description": "Threads has no audio download button. Save a public post's sound as MP3: download the MP4 first, then extract the track with ffmpeg or VLC, step by step.",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://threadgrab.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://threadgrab.com/blog/how-to-download-threads-audio-2026"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://threadgrab.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://threadgrab.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Download Threads Audio as MP3 (2026)",
+      "item": "https://threadgrab.com/blog/how-to-download-threads-audio-2026"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I download Threads audio directly as MP3 without the video step?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Threads itself offers no audio download, and the sound is stored inside the post's media file, so saving that file first is the dependable route."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does extracting audio lose quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Copying the track to M4A loses nothing; encoding to MP3 at -q:a 2 is effectively inaudible versus the source for speech and social-video music."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is there no audio in my extracted file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Silent clips, slideshows with removed audio, and photo posts contain no audio track to extract."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I save audio from a private Threads account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Link tools only reach public posts; recording your own screen is the only route for private posts you follow."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is downloading Threads audio free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — 3 free ThreadGrab downloads a day with no sign-up to start, and ffmpeg and VLC are free and open source."
+      }
+    }
+  ]
+}
+    </script>
+<p>Threads has no "download audio" button — not for the soundtrack of a video post, and not for a voice post either. The sound you hear is stored inside the post's media file, so the reliable route is two short steps: first save the video file itself, then pull the audio track out of it as an MP3 or M4A. That gives you a clean audio file for offline listening, transcription, or your own archive, without recording your speakers and picking up every notification along the way.</p>
+<p>This guide walks through the whole flow: downloading the MP4 from a public post, extracting the audio with one ffmpeg command (or with VLC if you prefer clicking to typing), and the fallbacks for when a post is not public. It also covers what to do when there is no audio to extract at all.</p>
+<h2>Your options at a glance</h2>
+<table>
+<tr><th>Method</th><th>What you end up with</th><th>Needs</th><th>Best for</th></tr>
+<tr><td>Download MP4, then extract with ffmpeg</td><td>MP3 or M4A at the original quality</td><td>Public post link + ffmpeg</td><td>Archiving, transcription, editing</td></tr>
+<tr><td>Download MP4, then convert in VLC</td><td>MP3 via a graphical converter</td><td>Public post link + VLC</td><td>Anyone who avoids the command line</td></tr>
+<tr><td>Record your screen or system audio</td><td>A re-recorded copy, room noise included</td><td>Anything you can play</td><td>Private posts you follow</td></tr>
+<tr><td>Save the post inside Threads</td><td>A bookmark, no audio file</td><td>Threads account</td><td>Finding the post again later</td></tr>
+</table>
+<p>One honest limit up front: extraction only works when the post actually has a soundtrack. A silent clip, a slideshow with the sound removed, or a photo-only post has no audio track, and no tool can invent one. Voice posts and videos with speech or music always carry one.</p>
+<svg width="100%" viewBox="0 0 720 215" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui,-apple-system,sans-serif"><text x="360" y="30" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">From post link to MP3</text><rect x="70" y="48" width="580" height="118" rx="14" fill="#16213e" stroke="#20d5ec"/><rect x="96" y="132" width="10" height="36" rx="5" fill="#20d5ec" opacity="0.45"/><rect x="118" y="118" width="10" height="64" rx="5" fill="#20d5ec" opacity="0.60"/><rect x="140" y="104" width="10" height="92" rx="5" fill="#20d5ec" opacity="0.75"/><rect x="162" y="124" width="10" height="52" rx="5" fill="#20d5ec" opacity="0.90"/><rect x="184" y="95" width="10" height="110" rx="5" fill="#20d5ec" opacity="0.45"/><rect x="206" y="112" width="10" height="76" rx="5" fill="#20d5ec" opacity="0.60"/><rect x="228" y="128" width="10" height="44" rx="5" fill="#20d5ec" opacity="0.75"/><rect x="250" y="101" width="10" height="98" rx="5" fill="#20d5ec" opacity="0.90"/><rect x="272" y="120" width="10" height="60" rx="5" fill="#20d5ec" opacity="0.45"/><rect x="294" y="90" width="10" height="120" rx="5" fill="#20d5ec" opacity="0.60"/><rect x="316" y="115" width="10" height="70" rx="5" fill="#20d5ec" opacity="0.75"/><rect x="338" y="130" width="10" height="40" rx="5" fill="#20d5ec" opacity="0.90"/><rect x="360" y="106" width="10" height="88" rx="5" fill="#20d5ec" opacity="0.45"/><rect x="382" y="122" width="10" height="56" rx="5" fill="#20d5ec" opacity="0.60"/><rect x="404" y="98" width="10" height="104" rx="5" fill="#20d5ec" opacity="0.75"/><rect x="426" y="117" width="10" height="66" rx="5" fill="#20d5ec" opacity="0.90"/><rect x="448" y="133" width="10" height="34" rx="5" fill="#20d5ec" opacity="0.45"/><rect x="470" y="110" width="10" height="80" rx="5" fill="#20d5ec" opacity="0.60"/><rect x="492" y="125" width="10" height="50" rx="5" fill="#20d5ec" opacity="0.75"/><rect x="514" y="102" width="10" height="96" rx="5" fill="#20d5ec" opacity="0.90"/><rect x="536" y="121" width="10" height="58" rx="5" fill="#20d5ec" opacity="0.45"/><rect x="558" y="129" width="10" height="42" rx="5" fill="#20d5ec" opacity="0.60"/><rect x="580" y="114" width="10" height="72" rx="5" fill="#20d5ec" opacity="0.75"/><rect x="602" y="126" width="10" height="48" rx="5" fill="#20d5ec" opacity="0.90"/><text x="105" y="196" fill="#ccc" font-size="13" text-anchor="middle">1. copy link</text><text x="275" y="196" fill="#ccc" font-size="13" text-anchor="middle">2. download MP4</text><text x="445" y="196" fill="#ccc" font-size="13" text-anchor="middle">3. extract audio</text><text x="615" y="196" fill="#ccc" font-size="13" text-anchor="middle">4. save MP3</text><text x="360" y="212" fill="#888" font-size="12" text-anchor="middle">the sound lives inside the video file — pull it out, don't re-record it</text></svg>
+<h2>Step 1: Download the video file from the post</h2>
+<p>Everything starts with the MP4, because that is where the audio lives. Copy the link of the specific post — tap the share icon under the post and choose <strong>Copy link</strong>, or copy the address from your browser. Use the post link, not the author's profile page, so the tool fetches the right media.</p>
+<ol>
+<li>Open the Threads post and copy its link from the share menu.</li>
+<li>Go to <a href="https://threadgrab.com/">ThreadGrab</a> in your browser — it downloads the video and images from any public Threads post, free 3 times a day, with no sign-up needed to start and nothing to install.</li>
+<li>Paste the link, start the download, and save the MP4. It usually lands in your <strong>Downloads</strong> folder.</li>
+<li>Play the file once and confirm the sound is there before you extract anything.</li>
+</ol>
+<p>The post must be public: link-based tools cannot see inside private accounts, and they never ask for your Threads password. If a post asks you to log in to view it, treat any site promising to fetch it anyway with suspicion.</p>
+<h2>Step 2: Extract the audio as MP3 with ffmpeg</h2>
+<p>ffmpeg is a free, open-source media tool for Windows, Mac, and Linux. One command reads the MP4, drops the video stream (<code>-vn</code>), and encodes the audio as a high-quality MP3:</p>
+<pre><code>ffmpeg -i threads-video.mp4 -vn -codec:a libmp3lame -q:a 2 threads-audio.mp3</code></pre>
+<p>Replace <code>threads-video.mp4</code> with your file's name. The <code>-q:a 2</code> setting targets roughly 170–210 kbps variable bitrate, which is more than enough for speech and music from a social post. The conversion takes seconds, even for a long clip, because ffmpeg is not re-recording anything — it is reading the track that is already in the file.</p>
+<p>If you would rather keep the original audio exactly as Threads served it, copy the track without re-encoding. The result is an M4A (AAC) file, which plays natively on phones and in most editors:</p>
+<pre><code>ffmpeg -i threads-video.mp4 -vn -c:a copy threads-audio.m4a
+ffprobe -v error -show_entries format=duration,size \
+  -show_entries stream=codec_name,sample_rate,channels \
+  -of default=noprint_wrappers=1 threads-audio.m4a</code></pre>
+<p>The second command is a ten-second sanity check: it prints the codec, sample rate, channels, and duration, so you can confirm the extraction worked before you delete or file away the video.</p>
+<h2>Step 3 (no command line): Convert with VLC</h2>
+<p>VLC, the free media player, can do the same job through menus. Open <strong>Media &rarr; Convert / Save</strong> (on a Mac, <strong>File &rarr; Convert / Stream</strong>), add your MP4, choose an audio profile such as <strong>Audio - MP3</strong>, pick a destination file ending in <code>.mp3</code>, and start. VLC re-encodes in real time on some setups, so a long video can take a while; ffmpeg is faster, but VLC is fine for a clip or two.</p>
+<h2>What about voice posts?</h2>
+<p>Voice posts are audio-first: a short recording that appears in the feed like any other post. There is still no download button on them, so the same two-step logic applies — save the post's media file from its public link, then extract or convert the track. If the saved file is already audio-only, you may only need to rename or convert it to MP3 with the ffmpeg command above. Either way, you end up with the original recording rather than a re-recorded copy of your own speakers.</p>
+<h2>When the post is not public</h2>
+<p>If the account is private and you follow it, no link tool can fetch the file. Recording your own screen while the post plays is the remaining option, and both Windows (Win + Alt + R) and Mac (Shift + Command + 5) include a recorder. Expect a quality drop and the risk of capturing a notification sound; and respect the author's choice — a private post was not meant to travel. For public posts, extraction is cleaner in every way.</p>
+<h2>Name it so future-you can find it</h2>
+<p>An MP3 called <code>threads-audio.mp3</code> tells you nothing in six months. Rename it with the date, author, and a few words about the content, and keep a one-line source note next to it with the post URL. That small habit is what turns a pile of downloads into an archive you can actually search — and it keeps credit attached to the person who made the recording.</p>
+<h2>FAQ</h2>
+<div class="faq-item"><h3>Can I download Threads audio directly as MP3 without the video step?</h3><p>Threads itself offers no audio download, and the sound is stored inside the post's media file, so saving that file first is the dependable route. The extraction step is a single command and takes seconds; skipping it usually means trusting an unknown converter site with the link instead.</p></div>
+<div class="faq-item"><h3>Does extracting audio lose quality?</h3><p>Copying the track to M4A with <code>-c:a copy</code> loses nothing — it is the original audio, untouched. Encoding to MP3 is a re-encode, but at <code>-q:a 2</code> the difference from the source is effectively inaudible for speech and social-video music.</p></div>
+<div class="faq-item"><h3>Why is there no audio in my extracted file?</h3><p>Most likely the post had no soundtrack: silent clips and slideshows with removed audio contain no audio track, and photo posts never do. Play the downloaded MP4 first — if it is silent there, there is nothing to extract.</p></div>
+<div class="faq-item"><h3>Can I save audio from a private Threads account?</h3><p>Not with a link tool: those only reach public posts and never ask for your password. If you follow the account, recording your own screen is the only route, and the author's privacy choice should be respected.</p></div>
+<div class="faq-item"><h3>Is downloading Threads audio free?</h3><p>Yes. ThreadGrab gives you 3 free downloads a day with no sign-up needed to start, and ffmpeg and VLC are both free and open source. The whole flow costs nothing and installs nothing beyond tools you may already have.</p></div>
+<h2>The bottom line</h2>
+<p>Copy the public post link, download the MP4, and pull the soundtrack out with one ffmpeg command — or VLC if you prefer menus. You get a clean MP3 or M4A at original quality, ready for offline listening, transcription, or your archive. Just remember the two limits: the post must be public, and it must actually contain sound.</p>
+<div class="related"><h3>Related guides</h3><ul>
+<li><a href="/blog/how-to-download-threads-videos-2026">How to Download Threads Videos: 4 Ways to Save Them in 2026</a></li>
+<li><a href="/blog/how-to-download-threads-videos-pc-2026">How to Download Threads Videos on PC &amp; Mac (2026)</a></li>
+<li><a href="/blog/how-to-copy-text-from-threads-post-2026">How to Copy Text from a Threads Post (2026)</a></li>
+</ul></div>
+<div class="cta">
+  <h3>Try ThreadGrab</h3>
+  <p style="margin-bottom: 8px;">Need the MP4 before you can extract the audio? ThreadGrab downloads videos and images from any public Threads post — free 3 times a day, no sign-up needed to start, and it runs right in your browser. Copy the post link, paste it, save the video, then pull the MP3 out of it.</p>
+  <a href="https://threadgrab.com/" class="cta-btn">Try ThreadGrab &rarr;</a>
+</div>
+  </main>
+  <footer>
+    © 2026 ThreadGrab · <a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/#faq">FAQ</a> · <a href="/contact">Contact</a><br>Not affiliated with Meta or Threads.
+  </footer>
+</body>
+</html>
