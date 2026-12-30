@@ -89,6 +89,14 @@ function mediaOf(post) {
     }
     if (out.length) return { media: out, via: 'linked_inline_carousel' };
   }
+  const share = (post.text_post_app_info && post.text_post_app_info.share_info) || {};
+  for (const [key, label] of [['quoted_post', 'quoted'], ['reposted_post', 'reposted']]) {
+    const inner = share[key];
+    if (inner && typeof inner === 'object') {
+      const sub = mediaOf(inner);
+      if (sub.media.length) return { media: sub.media, via: label + '_' + sub.via };
+    }
+  }
   return { media: out, via: 'none' };
 }
 
