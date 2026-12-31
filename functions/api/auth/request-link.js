@@ -3,7 +3,7 @@
 // emails the sign-in link. Returns ok:true on success; never reveals
 // whether the address was already registered.
 
-import { jsonResponse, nowSec, getOrCreateUser, createMagicToken, sendMagicLink } from './_lib.js';
+import { jsonResponse, nowSec, getOrCreateUser, createMagicToken, sendMagicLink, parseSourceCookie } from './_lib.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PER_EMAIL_PER_HOUR = 5;
@@ -19,7 +19,7 @@ export const onRequestPost = async (context) => {
   if (!EMAIL_RE.test(email)) return jsonResponse({ error: 'invalid_email' }, 400);
 
   // Per-email throttle: max 5 magic links per hour (D1, authoritative).
-  const user = await getOrCreateUser(env.DB, email);
+  const user = await getOrCreateUser(env.DB, email, parseSourceCookie(request), 'magic_link');
   const recent = await env.DB.prepare(
     'SELECT COUNT(*) AS n FROM magic_tokens WHERE user_id = ? AND created_at > ?'
   ).bind(user.id, nowSec() - 3600).first();

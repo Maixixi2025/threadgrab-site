@@ -8,6 +8,20 @@
   gtag('js', new Date());
   gtag('config', 'G-FGX6DV7YDB');
 </script>
+<script>
+  // GA4 sign_up: auth redirects land here with ?login=success&signup=<method>
+  // for brand-new accounts only. Fire once, then clean the URL.
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('login') === 'success' && q.get('signup') && window.gtag) {
+        gtag('event', 'sign_up', { method: q.get('signup') });
+        q.delete('signup');
+        history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q.toString() : ''));
+      }
+    } catch (e) { /* analytics must never break the page */ }
+  })();
+</script>
   <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" href="/favicon.ico">

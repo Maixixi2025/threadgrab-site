@@ -36,21 +36,50 @@ export function parseSessionCookie(request) {
   return m ? m[1] : null;
 }
 
-export async function getOrCreateUser(db, email) {
+// First-touch source from the tg_src cookie set by functions/_middleware.js
+// ({r: referrer, us/um/uc: utm_*, lp: landing page}). Returns null when the
+// cookie is missing or malformed; values are length-capped, landing page
+// must be a same-site path.
+export function parseSourceCookie(request) {
+  try {
+    const cookie = request.headers.get('Cookie') || '';
+    const m = cookie.match(/(?:^|;\s*)tg_src=([^;]+)/);
+    if (!m) return null;
+    const src = JSON.parse(decodeURIComponent(m[1]));
+    const clean = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+    const landing = clean(src.lp, 200);
+    return {
+      referrer: clean(src.r, 500) || null,
+      utmSource: clean(src.us, 100) || null,
+      utmMedium: clean(src.um, 100) || null,
+      utmCampaign: clean(src.uc, 100) || null,
+      landingPage: landing.startsWith('/') ? landing : null,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function getOrCreateUser(db, email, source = null, method = null) {
   const existing = await db.prepare('SELECT * FROM users WHERE email = ?').bind(email).first();
-  if (existing) return existing;
+  if (existing) return { ...existing, created: false };
   const id = crypto.randomUUID();
   try {
     await db.prepare(
-      "INSERT INTO users (id, email, created_at, plan, credits_balance) VALUES (?, ?, ?, 'free', 0)"
-    ).bind(id, email, nowSec()).run();
+      "INSERT INTO users (id, email, created_at, plan, credits_balance, first_referrer, utm_source, utm_medium, utm_campaign, landing_page, signup_method) VALUES (?, ?, ?, 'free', 0, ?, ?, ?, ?, ?, ?)"
+    ).bind(
+      id, email, nowSec(),
+      source?.referrer ?? null, source?.utmSource ?? null,
+      source?.utmMedium ?? null, source?.utmCampaign ?? null,
+      source?.landingPage ?? null, method
+    ).run();
   } catch (_) {
     // Lost a race with a parallel sign-in for the same email; re-read.
     const raced = await db.prepare('SELECT * FROM users WHERE email = ?').bind(email).first();
-    if (raced) return raced;
+    if (raced) return { ...raced, created: false };
     throw _;
   }
-  return { id, email };
+  return { id, email, created: true };
 }
 
 export async function createMagicToken(db, userId) {

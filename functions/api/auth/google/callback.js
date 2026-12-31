@@ -8,7 +8,7 @@
 // account instead of creating a duplicate. Any failure redirects home with
 // ?login=failed and leaks no detail.
 
-import { nowSec, createSession, sessionCookie } from '../_lib.js';
+import { nowSec, createSession, sessionCookie, parseSourceCookie } from '../_lib.js';
 import { claimPendingCredits } from '../../_lib/credits.js';
 
 export const onRequestGet = async (context) => {
@@ -72,12 +72,20 @@ export const onRequestGet = async (context) => {
       await env.DB.prepare('UPDATE users SET google_id = ? WHERE id = ?').bind(googleId, user.id).run();
     }
   }
+  let isNewUser = false;
   if (!user) {
     const id = crypto.randomUUID();
+    const source = parseSourceCookie(request);
     try {
       await env.DB.prepare(
-        "INSERT INTO users (id, email, google_id, created_at, plan, credits_balance) VALUES (?, ?, ?, ?, 'free', 0)"
-      ).bind(id, email, googleId, nowSec()).run();
+        "INSERT INTO users (id, email, google_id, created_at, plan, credits_balance, first_referrer, utm_source, utm_medium, utm_campaign, landing_page, signup_method) VALUES (?, ?, ?, ?, 'free', 0, ?, ?, ?, ?, ?, 'google')"
+      ).bind(
+        id, email, googleId, nowSec(),
+        source?.referrer ?? null, source?.utmSource ?? null,
+        source?.utmMedium ?? null, source?.utmCampaign ?? null,
+        source?.landingPage ?? null
+      ).run();
+      isNewUser = true;
     } catch (_) {
       user = await env.DB.prepare('SELECT * FROM users WHERE email = ?').bind(email).first();
       if (!user) return fail();
@@ -97,7 +105,7 @@ export const onRequestGet = async (context) => {
   return new Response(null, {
     status: 302,
     headers: {
-      Location: `${origin}/?login=success`,
+      Location: `${origin}/?login=success${isNewUser ? '&signup=google' : ''}`,
       'Set-Cookie': sessionCookie(sessionToken),
     },
   });
