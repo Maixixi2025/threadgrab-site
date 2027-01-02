@@ -1,0 +1,267 @@
+<!--
+SELF-PUBLISH — threadgrab.com (user 2026-12-08: self-review then publish, no approval wait)
+slug: how-to-download-gif-from-threads-2027
+date: 2027-01-02
+title_en: How to Download a GIF from Threads (2027)
+title_pt: Como Baixar um GIF do Threads (2027)
+title_id: Cara Mengunduh GIF dari Threads (2027)
+description_en: Threads has no GIF download button, and most looping clips are really MP4 video. Save the clip from a public post, then convert it to a true .gif with ffmpeg.
+description_pt: O Threads não tem botão para baixar GIF, e a maioria dos clipes em loop é na verdade vídeo MP4. Salve o clipe de um post público e converta para .gif com ffmpeg.
+description_id: Threads tidak punya tombol unduh GIF, dan kebanyakan klip loop sebenarnya video MP4. Simpan klip dari postingan publik, lalu ubah jadi .gif asli dengan ffmpeg.
+target_en: blog/how-to-download-gif-from-threads-2027.html
+target_pt: pt/blog/how-to-download-gif-from-threads-2027.html
+target_id: id/blog/how-to-download-gif-from-threads-2027.html
+heat_source: Hermes daily briefing latest is 2026-12-02 and SEO review latest 2026-12-01 (both stale, no usable starred topic); rotation fallback: social content archiving — GIF companion to the Dec 2026 Threads download series (videos/photos/carousel/iPhone/Android/PC/audio), slug not in published list and live URL 404 before publish; ThreadGrab homepage verified live 2027-01-02 states 3 free downloads/day, no sign-up, no watermark, public post videos and photos; article does not claim ThreadGrab outputs GIF — conversion via ffmpeg (palette command tested locally 2027-01-02); GIPHY-powered GIF picker per Engadget; no prices or statistics claimed
+sources: https://threadgrab.com/ (tool claims, verified 2027-01-02); https://www.engadget.com/threads-now-has-polls-and-an-easy-way-to-post-gifs-184330729.html (GIPHY picker)
+PUBLISH STEPS: 1) copy three files to blog/, pt/blog/, id/blog/; 2) update blog indexes; 3) serial GitHub push, blob-sha verify, never wrangler; 4) state.json published[] per language; 5) sitemap regen + verify; 6) latest==canonical, dual-domain 200, IndexNow.
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cara Mengunduh GIF dari Threads (2027)</title>
+  <meta name="description" content="Threads tidak punya tombol unduh GIF, dan kebanyakan klip loop sebenarnya video MP4. Simpan klip dari postingan publik, lalu ubah jadi .gif asli dengan ffmpeg.">
+  <meta name="keywords" content="unduh GIF dari Threads, simpan GIF Threads, pengunduh GIF Threads, ubah video Threads jadi GIF, Threads ke GIF, ThreadGrab">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="ThreadGrab">
+  <link rel="canonical" href="https://threadgrab.com/id/blog/how-to-download-gif-from-threads-2027">
+  <link rel="alternate" hreflang="en" href="https://threadgrab.com/blog/how-to-download-gif-from-threads-2027">
+  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/blog/how-to-download-gif-from-threads-2027">
+  <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/blog/how-to-download-gif-from-threads-2027">
+  <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/blog/how-to-download-gif-from-threads-2027">
+  <meta property="og:title" content="Cara Mengunduh GIF dari Threads (2027)">
+  <meta property="og:description" content="Threads tidak punya tombol unduh GIF, dan kebanyakan klip loop sebenarnya video MP4. Simpan klip dari postingan publik, lalu ubah jadi .gif asli dengan ffmpeg.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://threadgrab.com/id/blog/how-to-download-gif-from-threads-2027">
+  <meta property="og:site_name" content="ThreadGrab">
+  <meta property="og:locale" content="id_ID">
+  <meta property="article:published_time" content="2027-01-02">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cara Mengunduh GIF dari Threads (2027)">
+  <meta name="twitter:description" content="Threads tidak punya tombol unduh GIF, dan kebanyakan klip loop sebenarnya video MP4. Simpan klip dari postingan publik, lalu ubah jadi .gif asli dengan ffmpeg.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; line-height: 1.6; }
+    header { padding: 20px 24px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1a1a1a; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .logo span { color: #20d5ec; }
+    .lang-bar { margin-left: auto; display: flex; gap: 6px; }
+    .lang-bar a { color: #888; text-decoration: none; font-size: 0.85rem; padding: 4px 8px; border-radius: 4px; }
+    .lang-bar a:hover, .lang-bar a.active { color: #fff; background: #222; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+    .breadcrumb { color: #666; font-size: 0.85rem; margin-bottom: 24px; }
+    .breadcrumb a { color: #20d5ec; text-decoration: none; }
+    h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.25; margin-bottom: 12px; }
+    h1 span { color: #20d5ec; }
+    .meta { color: #888; font-size: 0.9rem; margin-bottom: 32px; }
+    h2 { font-size: 1.4rem; margin: 36px 0 16px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 12px; }
+    p { margin-bottom: 16px; color: #ccc; }
+    a { color: #20d5ec; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #222; }
+    th { color: #20d5ec; font-weight: 600; }
+    td { color: #ccc; }
+    pre { background: #1a1a1a; border-radius: 8px; padding: 16px; overflow-x: auto; margin: 16px 0 24px; }
+    pre code { font-family: 'SF Mono', Monaco, monospace; font-size: 0.85rem; color: #e0e0e0; }
+    ul, ol { margin: 0 0 16px 20px; color: #ccc; }
+    li { margin-bottom: 8px; }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+    .faq-item p { color: #aaa; font-size: 0.95rem; }
+    .related { background: #141414; border: 1px solid #1f1f1f; border-radius: 10px; padding: 18px 22px; margin: 28px 0; }
+    .related h3 { margin-top: 0; }
+    .related ul { list-style: none; padding: 0; margin: 0; }
+    .related a { text-decoration: none; }
+    .cta { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border-radius: 12px; padding: 28px; margin: 32px 0 24px; }
+    .cta h3 { margin-top: 0; margin-bottom: 8px; color: #fff; }
+    .cta-btn { display: inline-block; margin-top: 12px; padding: 10px 22px; background: #20d5ec; color: #000; font-weight: 600; border-radius: 6px; text-decoration: none; }
+    footer { border-top: 1px solid #1a1a1a; padding: 24px; text-align: center; color: #666; font-size: 0.85rem; }
+    footer a { color: #888; text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: #20d5ec; }
+    .sources { color: #777; font-size: 0.88rem; line-height: 1.7; }
+    .sources a { color: #20d5ec; }
+      .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+@media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
+    </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="https://threadgrab.com/id/">Thread<span>Grab</span></a>
+    <nav class="site-nav" aria-label="Primary">
+    <a href="/id/">Beranda</a>
+    <a href="/id/blog/" class="active">Blog</a>
+    <a href="/id/about">Tentang</a>
+    <a href="/id/privacy">Privasi</a>
+    <a href="/id/terms">Ketentuan</a>
+    <a href="/id/#faq">FAQ</a> · <a href="/id/contact">Kontak</a>
+  </nav>
+    <div class="lang-bar">
+      <a href="https://threadgrab.com/blog/how-to-download-gif-from-threads-2027">EN</a>
+      <a href="https://threadgrab.com/pt/blog/how-to-download-gif-from-threads-2027">PT</a>
+      <a href="https://threadgrab.com/id/blog/how-to-download-gif-from-threads-2027" class="active">ID</a>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb">
+      <a href="https://threadgrab.com/id/">Beranda</a> &rsaquo; <a href="/id/blog/">Blog</a> &rsaquo; Cara Mengunduh GIF dari Threads (2027)
+    </div>
+    <h1>Cara Mengunduh GIF dari Threads <span>(2027)</span></h1>
+    <p class="meta">2 Januari 2027 &middot; 7 mnt baca &middot; Alat Media Sosial</p>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cara Mengunduh GIF dari Threads (2027)",
+  "description": "Threads tidak punya tombol unduh GIF, dan kebanyakan klip loop sebenarnya video MP4. Simpan klip dari postingan publik, lalu ubah jadi .gif asli dengan ffmpeg.",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://threadgrab.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://threadgrab.com/id/blog/how-to-download-gif-from-threads-2027"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Beranda",
+      "item": "https://threadgrab.com/id/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://threadgrab.com/id/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Cara Mengunduh GIF dari Threads (2027)",
+      "item": "https://threadgrab.com/id/blog/how-to-download-gif-from-threads-2027"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Mengapa GIF Threads saya terunduh sebagai MP4?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Karena Threads biasanya menyimpan dan menyajikan klip loop tersebut sebagai video MP4, bukan file GIF asli. Label GIF berasal dari pemilihnya; file di baliknya adalah video, yang lebih kecil dan lebih tajam."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bisakah saya mengunduh GIF dari akun Threads privat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tidak. Alat unduh hanya bisa menjangkau postingan publik. Untuk akun privat yang kamu ikuti, minta filenya kepada pemiliknya, atau simpan postingan di dalam Threads agar mudah ditemukan lagi nanti."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apakah menyimpan klip Threads itu gratis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ya. ThreadGrab memungkinkan unduhan dari postingan publik gratis 3 kali sehari tanpa daftar untuk mulai, dan ffmpeg gratis serta sumber terbuka, jadi seluruh prosesnya tidak berbiaya."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bagaimana cara membuat GIF lebih kecil?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Turunkan frame rate (fps=10), kurangi lebar (scale=360:-1), dan potong durasinya. Tiga pengaturan itu mengendalikan hampir seluruh ukuran file GIF."
+      }
+    }
+  ]
+}
+    </script>
+<p>Threads tidak punya tombol "unduh GIF". Tekan dan tahan klip loop dan kamu akan melihat opsi simpan, bagikan, dan laporkan — tetapi tidak ada file. Ada kejutan kedua di baliknya: kebanyakan klip loop yang kamu lihat di Threads sebenarnya bukan file GIF. Pemilih GIF di aplikasi ditenagai GIPHY, dan seperti platform modern lainnya, Threads biasanya menyajikan loop tersebut sebagai video MP4 kecil tanpa suara, karena MP4 jauh lebih kecil dan lebih tajam daripada format GIF yang terbatas pada 256 warna.</p>
+<p>Itu kabar baik. Artinya cara yang andal hanya dua langkah singkat: pertama simpan klip dari postingan publik sebagai MP4, lalu ubah MP4 itu menjadi .gif asli hanya jika kamu benar-benar membutuhkannya. Panduan ini membahas kedua langkah, kapan sebaiknya mempertahankan MP4 saja, dan cara mengendalikan ukuran file GIF.</p>
+<svg width="100%" viewBox="0 0 720 215" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui,-apple-system,sans-serif"><text x="360" y="30" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">Dari tautan postingan ke GIF</text><rect x="70" y="48" width="580" height="118" rx="14" fill="#16213e" stroke="#20d5ec"/><rect x="96" y="66" width="118" height="78" rx="10" fill="#0f2a3d" stroke="#20d5ec"/><circle cx="155" cy="105" r="16" fill="none" stroke="#20d5ec" stroke-width="4" opacity="0.45"/><text x="155" y="196" fill="#ccc" font-size="13" text-anchor="middle">1. salin tautan</text><rect x="246" y="66" width="118" height="78" rx="10" fill="#0f2a3d" stroke="#20d5ec"/><circle cx="305" cy="105" r="21" fill="none" stroke="#20d5ec" stroke-width="4" opacity="0.60"/><text x="305" y="196" fill="#ccc" font-size="13" text-anchor="middle">2. unduh MP4</text><rect x="396" y="66" width="118" height="78" rx="10" fill="#0f2a3d" stroke="#20d5ec"/><circle cx="455" cy="105" r="26" fill="none" stroke="#20d5ec" stroke-width="4" opacity="0.75"/><text x="455" y="196" fill="#ccc" font-size="13" text-anchor="middle">3. konversi</text><rect x="546" y="66" width="118" height="78" rx="10" fill="#0f2a3d" stroke="#20d5ec"/><circle cx="605" cy="105" r="31" fill="none" stroke="#20d5ec" stroke-width="4" opacity="0.90"/><text x="605" y="196" fill="#ccc" font-size="13" text-anchor="middle">4. simpan .gif</text><text x="222" y="112" fill="#20d5ec" font-size="20" text-anchor="middle">&#8594;</text><text x="372" y="112" fill="#20d5ec" font-size="20" text-anchor="middle">&#8594;</text><text x="522" y="112" fill="#20d5ec" font-size="20" text-anchor="middle">&#8594;</text><text x="360" y="212" fill="#888" font-size="12" text-anchor="middle">loop yang kamu lihat biasanya video — simpan MP4-nya, lalu buat GIF-nya</text></svg>
+<h2>MP4 atau GIF: file mana yang sebenarnya kamu butuhkan?</h2>
+<table>
+<tr><th>Format</th><th>Paling cocok untuk</th><th>Perhatian</th></tr>
+<tr><td>MP4 (yang disajikan Threads)</td><td>Menonton, posting ulang, mengirim ke orang lain, arsip</td><td>Butuh pemutar video untuk loop; bukan gambar</td></tr>
+<tr><td>GIF (hasil konversi)</td><td>Aplikasi chat, dokumen, slide, dan email yang mengharapkan gambar animasi</td><td>File besar, 256 warna, gradasi terlihat bergaris</td></tr>
+<tr><td>WebP animasi</td><td>Halaman web yang mementingkan ukuran kecil dan warna lebih baik</td><td>Dukungan tidak merata di aplikasi dan editor lama</td></tr>
+</table>
+<p>Aturan praktisnya: jika klip akan <em>ditonton</em>, pertahankan MP4. Ubah ke GIF hanya jika tujuan mengharuskan gambar animasi dan tidak bisa memutar video.</p>
+<h2>Langkah 1: Simpan klip dari postingan publik</h2>
+<ol>
+<li>Buka postingan Threads yang berisi klip loop dan salin tautannya (ikon bagikan, lalu salin tautan). Postingannya harus publik.</li>
+<li>Buka <a href="https://threadgrab.com/id/">ThreadGrab</a> dan tempel tautannya. ThreadGrab mengunduh video dan gambar dari postingan Threads publik mana pun — gratis 3 kali sehari, tanpa daftar untuk mulai — jadi loop tersebut turun sebagai file MP4 yang disajikan Threads sendiri, tanpa watermark dan tanpa merekam layar.</li>
+<li>Unduh MP4-nya dan ganti namanya menjadi sesuatu yang sederhana seperti <code>threads-clip.mp4</code> agar perintah di bawah bekerja apa adanya.</li>
+</ol>
+<p>Jika postingan juga berisi foto atau carousel, file-file itu juga akan muncul dalam daftar; pilih entri video, yaitu klip loop-nya.</p>
+<h2>Langkah 2: Ubah MP4 menjadi GIF asli</h2>
+<p>Dengan <a href="https://ffmpeg.org/download.html">ffmpeg</a> terpasang (gratis di Windows, macOS, dan Linux), satu perintah membuat GIF pada 15 frame per detik dan lebar 480 piksel — keseimbangan yang baik untuk aplikasi chat:</p>
+<pre><code>ffmpeg -i threads-clip.mp4 -vf "fps=15,scale=480:-1:flags=lanczos" threads-clip.gif</code></pre>
+<p>Untuk warna yang lebih bersih, gunakan metode palet dua tahap dalam satu perintah. Perintah ini membuat palet 256 warna khusus dari klipmu terlebih dahulu, lalu menerapkannya, sehingga garis-garis warna berkurang secara nyata:</p>
+<pre><code>ffmpeg -i threads-clip.mp4 -vf "fps=15,scale=480:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse" threads-clip.gif
+ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 threads-clip.gif</code></pre>
+<p>Baris <code>ffprobe</code> menampilkan durasi dan ukuran file agar kamu bisa memeriksa hasilnya sebelum mengirim. Jika GIF terlalu besar, turunkan frame rate menjadi <code>fps=10</code>, kecilkan lebar menjadi <code>scale=360:-1</code>, atau potong klip menjadi beberapa detik yang benar-benar kamu butuhkan — ukuran GIF bertambah di setiap frame, jadi lebih pendek berarti jauh lebih kecil.</p>
+<h2>Pemecahan masalah</h2>
+<ul>
+<li><strong>Hasil unduhan berupa MP4, bukan GIF.</strong> Itu memang seharusnya: MP4 adalah file yang disajikan Threads. Ubah dengan perintah di atas jika kamu butuh .gif.</li>
+<li><strong>GIF terlihat berbintik atau bergaris.</strong> Gunakan perintah palet, dan hindari mengubah klip yang sejak awal beresolusi rendah.</li>
+<li><strong>Postingan tidak bisa dimuat.</strong> Akun privat dan postingan yang sudah dihapus tidak bisa diunduh. Hanya postingan publik yang bisa, dan gunakan ulang hanya klip yang haknya kamu miliki.</li>
+<li><strong>GIF-nya sangat besar.</strong> Kurangi fps dan lebar terlebih dahulu; GIF 480px pada 15fps selama beberapa detik biasanya hanya beberapa megabita.</li>
+</ul>
+<h2>Pertanyaan yang sering diajukan</h2>
+<h3>Mengapa GIF Threads saya terunduh sebagai MP4?</h3>
+<p>Karena Threads biasanya menyimpan dan menyajikan klip loop tersebut sebagai video MP4, bukan file GIF asli. Label "GIF" berasal dari pemilihnya; file di baliknya adalah video, yang lebih kecil dan lebih tajam.</p>
+<h3>Bisakah saya mengunduh GIF dari akun Threads privat?</h3>
+<p>Tidak. Alat unduh hanya bisa menjangkau postingan publik. Untuk akun privat yang kamu ikuti, minta filenya kepada pemiliknya, atau simpan postingan di dalam Threads agar mudah ditemukan lagi nanti.</p>
+<h3>Apakah menyimpan klip Threads itu gratis?</h3>
+<p>Ya. ThreadGrab memungkinkan unduhan dari postingan publik gratis 3 kali sehari tanpa daftar untuk mulai, dan ffmpeg gratis serta sumber terbuka, jadi seluruh prosesnya tidak berbiaya.</p>
+<h3>Bagaimana cara membuat GIF lebih kecil?</h3>
+<p>Turunkan frame rate (fps=10), kurangi lebar (scale=360:-1), dan potong durasinya. Tiga pengaturan itu mengendalikan hampir seluruh ukuran file GIF.</p>
+<h2>Kesimpulan</h2>
+<p>Menyimpan GIF dari Threads pada dasarnya adalah menyimpan MP4 pendek dan, bila perlu, mengubahnya. Pertahankan MP4 untuk menonton dan mengarsip — itu file yang lebih baik — dan buat .gif hanya untuk tempat yang mengharuskan gambar animasi. Dengan tautan postingan, satu unduhan, dan satu perintah ffmpeg, seluruh pekerjaan selesai dalam waktu kurang dari semenit.</p>
+<div class="related"><h3>Panduan terkait</h3><ul>
+<li><a href="/id/blog/how-to-download-threads-videos-2026">Cara Mengunduh Video Threads: 4 Cara Menyimpannya di 2026</a></li>
+<li><a href="/id/blog/how-to-download-threads-photos-2026">Cara Mengunduh Foto Threads Ukuran Penuh (2026)</a></li>
+<li><a href="/id/blog/how-to-download-threads-audio-2026">Cara Mengunduh Audio Threads Jadi MP3 (2026)</a></li>
+</ul></div>
+<div class="cta">
+  <h3>Coba ThreadGrab</h3>
+  <p style="margin-bottom: 8px;">Butuh file klipnya dulu sebelum membuat GIF? ThreadGrab mengunduh video dan gambar dari postingan Threads publik mana pun — gratis 3 kali sehari, tanpa daftar untuk mulai, langsung di browser. Salin tautan postingan, tempel, simpan MP4-nya, lalu ubah dengan perintah ffmpeg di atas.</p>
+  <a href="https://threadgrab.com/id/" class="cta-btn">Coba ThreadGrab &rarr;</a>
+</div>
+  </main>
+  <footer>
+    © 2026 ThreadGrab · <a href="/id/">Beranda</a> · <a href="/id/blog/">Blog</a> · <a href="/id/about">Tentang</a> · <a href="/id/privacy">Privasi</a> · <a href="/id/terms">Ketentuan</a> · <a href="/id/#faq">FAQ</a> · <a href="/id/contact">Kontak</a><br>Tidak berafiliasi dengan Meta atau Threads.
+  </footer>
+</body>
+</html>
