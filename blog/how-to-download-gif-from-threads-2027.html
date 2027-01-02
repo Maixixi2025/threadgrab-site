@@ -1,0 +1,267 @@
+<!--
+SELF-PUBLISH — threadgrab.com (user 2026-12-08: self-review then publish, no approval wait)
+slug: how-to-download-gif-from-threads-2027
+date: 2027-01-02
+title_en: How to Download a GIF from Threads (2027)
+title_pt: Como Baixar um GIF do Threads (2027)
+title_id: Cara Mengunduh GIF dari Threads (2027)
+description_en: Threads has no GIF download button, and most looping clips are really MP4 video. Save the clip from a public post, then convert it to a true .gif with ffmpeg.
+description_pt: O Threads não tem botão para baixar GIF, e a maioria dos clipes em loop é na verdade vídeo MP4. Salve o clipe de um post público e converta para .gif com ffmpeg.
+description_id: Threads tidak punya tombol unduh GIF, dan kebanyakan klip loop sebenarnya video MP4. Simpan klip dari postingan publik, lalu ubah jadi .gif asli dengan ffmpeg.
+target_en: blog/how-to-download-gif-from-threads-2027.html
+target_pt: pt/blog/how-to-download-gif-from-threads-2027.html
+target_id: id/blog/how-to-download-gif-from-threads-2027.html
+heat_source: Hermes daily briefing latest is 2026-12-02 and SEO review latest 2026-12-01 (both stale, no usable starred topic); rotation fallback: social content archiving — GIF companion to the Dec 2026 Threads download series (videos/photos/carousel/iPhone/Android/PC/audio), slug not in published list and live URL 404 before publish; ThreadGrab homepage verified live 2027-01-02 states 3 free downloads/day, no sign-up, no watermark, public post videos and photos; article does not claim ThreadGrab outputs GIF — conversion via ffmpeg (palette command tested locally 2027-01-02); GIPHY-powered GIF picker per Engadget; no prices or statistics claimed
+sources: https://threadgrab.com/ (tool claims, verified 2027-01-02); https://www.engadget.com/threads-now-has-polls-and-an-easy-way-to-post-gifs-184330729.html (GIPHY picker)
+PUBLISH STEPS: 1) copy three files to blog/, pt/blog/, id/blog/; 2) update blog indexes; 3) serial GitHub push, blob-sha verify, never wrangler; 4) state.json published[] per language; 5) sitemap regen + verify; 6) latest==canonical, dual-domain 200, IndexNow.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Download a GIF from Threads (2027)</title>
+  <meta name="description" content="Threads has no GIF download button, and most looping clips are really MP4 video. Save the clip from a public post, then convert it to a true .gif with ffmpeg.">
+  <meta name="keywords" content="download GIF from Threads, save Threads GIF, Threads GIF downloader, convert Threads video to GIF, Threads to GIF, ThreadGrab">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="ThreadGrab">
+  <link rel="canonical" href="https://threadgrab.com/blog/how-to-download-gif-from-threads-2027">
+  <link rel="alternate" hreflang="en" href="https://threadgrab.com/blog/how-to-download-gif-from-threads-2027">
+  <link rel="alternate" hreflang="pt" href="https://threadgrab.com/pt/blog/how-to-download-gif-from-threads-2027">
+  <link rel="alternate" hreflang="id" href="https://threadgrab.com/id/blog/how-to-download-gif-from-threads-2027">
+  <link rel="alternate" hreflang="x-default" href="https://threadgrab.com/blog/how-to-download-gif-from-threads-2027">
+  <meta property="og:title" content="How to Download a GIF from Threads (2027)">
+  <meta property="og:description" content="Threads has no GIF download button, and most looping clips are really MP4 video. Save the clip from a public post, then convert it to a true .gif with ffmpeg.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://threadgrab.com/blog/how-to-download-gif-from-threads-2027">
+  <meta property="og:site_name" content="ThreadGrab">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2027-01-02">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Download a GIF from Threads (2027)">
+  <meta name="twitter:description" content="Threads has no GIF download button, and most looping clips are really MP4 video. Save the clip from a public post, then convert it to a true .gif with ffmpeg.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; line-height: 1.6; }
+    header { padding: 20px 24px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1a1a1a; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .logo span { color: #20d5ec; }
+    .lang-bar { margin-left: auto; display: flex; gap: 6px; }
+    .lang-bar a { color: #888; text-decoration: none; font-size: 0.85rem; padding: 4px 8px; border-radius: 4px; }
+    .lang-bar a:hover, .lang-bar a.active { color: #fff; background: #222; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+    .breadcrumb { color: #666; font-size: 0.85rem; margin-bottom: 24px; }
+    .breadcrumb a { color: #20d5ec; text-decoration: none; }
+    h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.25; margin-bottom: 12px; }
+    h1 span { color: #20d5ec; }
+    .meta { color: #888; font-size: 0.9rem; margin-bottom: 32px; }
+    h2 { font-size: 1.4rem; margin: 36px 0 16px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 12px; }
+    p { margin-bottom: 16px; color: #ccc; }
+    a { color: #20d5ec; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #222; }
+    th { color: #20d5ec; font-weight: 600; }
+    td { color: #ccc; }
+    pre { background: #1a1a1a; border-radius: 8px; padding: 16px; overflow-x: auto; margin: 16px 0 24px; }
+    pre code { font-family: 'SF Mono', Monaco, monospace; font-size: 0.85rem; color: #e0e0e0; }
+    ul, ol { margin: 0 0 16px 20px; color: #ccc; }
+    li { margin-bottom: 8px; }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+    .faq-item p { color: #aaa; font-size: 0.95rem; }
+    .related { background: #141414; border: 1px solid #1f1f1f; border-radius: 10px; padding: 18px 22px; margin: 28px 0; }
+    .related h3 { margin-top: 0; }
+    .related ul { list-style: none; padding: 0; margin: 0; }
+    .related a { text-decoration: none; }
+    .cta { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border-radius: 12px; padding: 28px; margin: 32px 0 24px; }
+    .cta h3 { margin-top: 0; margin-bottom: 8px; color: #fff; }
+    .cta-btn { display: inline-block; margin-top: 12px; padding: 10px 22px; background: #20d5ec; color: #000; font-weight: 600; border-radius: 6px; text-decoration: none; }
+    footer { border-top: 1px solid #1a1a1a; padding: 24px; text-align: center; color: #666; font-size: 0.85rem; }
+    footer a { color: #888; text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: #20d5ec; }
+    .sources { color: #777; font-size: 0.88rem; line-height: 1.7; }
+    .sources a { color: #20d5ec; }
+      .site-nav { display: flex; gap: 18px; margin: 0 auto; padding: 0 20px; max-width: 1100px; }
+    .site-nav a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .site-nav a:hover { color: #20d5ec; border-bottom-color: #20d5ec; }
+    .site-nav a.active { color: #20d5ec; border-bottom-color: #20d5ec; }
+@media (max-width: 720px) { .site-nav { gap: 12px; padding: 0 16px; overflow-x: auto; } .site-nav a { font-size: 0.85rem; white-space: nowrap; } header { flex-wrap: wrap; } }
+    </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="https://threadgrab.com/">Thread<span>Grab</span></a>
+    <nav class="site-nav" aria-label="Primary">
+    <a href="/">Home</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/about">About</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <a href="/#faq">FAQ</a> · <a href="/contact">Contact</a>
+  </nav>
+    <div class="lang-bar">
+      <a href="https://threadgrab.com/blog/how-to-download-gif-from-threads-2027" class="active">EN</a>
+      <a href="https://threadgrab.com/pt/blog/how-to-download-gif-from-threads-2027">PT</a>
+      <a href="https://threadgrab.com/id/blog/how-to-download-gif-from-threads-2027">ID</a>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb">
+      <a href="https://threadgrab.com/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; How to Download a GIF from Threads (2027)
+    </div>
+    <h1>How to Download a GIF from Threads <span>(2027)</span></h1>
+    <p class="meta">January 2, 2027 &middot; 7 min read &middot; Social Media Tools</p>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Download a GIF from Threads (2027)",
+  "description": "Threads has no GIF download button, and most looping clips are really MP4 video. Save the clip from a public post, then convert it to a true .gif with ffmpeg.",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ThreadGrab",
+    "url": "https://threadgrab.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://threadgrab.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://threadgrab.com/blog/how-to-download-gif-from-threads-2027"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://threadgrab.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://threadgrab.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Download a GIF from Threads (2027)",
+      "item": "https://threadgrab.com/blog/how-to-download-gif-from-threads-2027"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does my Threads GIF download as an MP4?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because Threads typically stores and serves those looping clips as MP4 video rather than real GIF files. The GIF label comes from the picker; the file underneath is video, which is smaller and sharper."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download a GIF from a private Threads account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Download tools can only reach public posts. For private accounts you follow, ask the owner for the file, or save the post inside Threads to find it again later."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free to save a Threads clip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. ThreadGrab lets you download from public posts free 3 times a day with no sign-up to start, and ffmpeg is free and open source, so the whole flow costs nothing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I make the GIF smaller?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lower the frame rate (fps=10), reduce the width (scale=360:-1), and trim the duration. Those three knobs control nearly all of a GIF's file size."
+      }
+    }
+  ]
+}
+    </script>
+<p>Threads has no "download GIF" button. Tap and hold a looping clip and you get save, share, and report options — but no file. There is a second surprise waiting behind that: most of the looping clips you see on Threads are not GIF files at all. The in-app GIF picker is powered by GIPHY, and like other modern platforms Threads typically serves those loops as small, silent MP4 video, because MP4 is far smaller and sharper than the decades-old GIF format, which is limited to 256 colors.</p>
+<p>That is actually good news. It means the reliable route is two short steps: first save the clip from the public post as an MP4, then convert that MP4 into a true .gif only if you really need one. This guide covers both steps, when you should simply keep the MP4, and how to keep the GIF file size under control.</p>
+<svg width="100%" viewBox="0 0 720 215" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui,-apple-system,sans-serif"><text x="360" y="30" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">From post link to GIF</text><rect x="70" y="48" width="580" height="118" rx="14" fill="#16213e" stroke="#20d5ec"/><rect x="96" y="66" width="118" height="78" rx="10" fill="#0f2a3d" stroke="#20d5ec"/><circle cx="155" cy="105" r="16" fill="none" stroke="#20d5ec" stroke-width="4" opacity="0.45"/><text x="155" y="196" fill="#ccc" font-size="13" text-anchor="middle">1. copy link</text><rect x="246" y="66" width="118" height="78" rx="10" fill="#0f2a3d" stroke="#20d5ec"/><circle cx="305" cy="105" r="21" fill="none" stroke="#20d5ec" stroke-width="4" opacity="0.60"/><text x="305" y="196" fill="#ccc" font-size="13" text-anchor="middle">2. download MP4</text><rect x="396" y="66" width="118" height="78" rx="10" fill="#0f2a3d" stroke="#20d5ec"/><circle cx="455" cy="105" r="26" fill="none" stroke="#20d5ec" stroke-width="4" opacity="0.75"/><text x="455" y="196" fill="#ccc" font-size="13" text-anchor="middle">3. convert</text><rect x="546" y="66" width="118" height="78" rx="10" fill="#0f2a3d" stroke="#20d5ec"/><circle cx="605" cy="105" r="31" fill="none" stroke="#20d5ec" stroke-width="4" opacity="0.90"/><text x="605" y="196" fill="#ccc" font-size="13" text-anchor="middle">4. save .gif</text><text x="222" y="112" fill="#20d5ec" font-size="20" text-anchor="middle">&#8594;</text><text x="372" y="112" fill="#20d5ec" font-size="20" text-anchor="middle">&#8594;</text><text x="522" y="112" fill="#20d5ec" font-size="20" text-anchor="middle">&#8594;</text><text x="360" y="212" fill="#888" font-size="12" text-anchor="middle">the loop you see is usually video — save the MP4, then make the GIF</text></svg>
+<h2>MP4 or GIF: which file do you actually need?</h2>
+<table>
+<tr><th>Format</th><th>Best for</th><th>Watch out</th></tr>
+<tr><td>MP4 (what Threads serves)</td><td>Watching, re-posting, sending to someone, archiving</td><td>Needs a video player to loop; not an image</td></tr>
+<tr><td>GIF (converted)</td><td>Chat apps, docs, slides, and email that expect an animated image</td><td>Big files, 256 colors, visible banding in gradients</td></tr>
+<tr><td>Animated WebP</td><td>Web pages where small size and better color matter</td><td>Patchy support in older apps and editors</td></tr>
+</table>
+<p>Rule of thumb: if the clip will be <em>watched</em>, keep the MP4. Convert to GIF only when the destination insists on an animated image and will not play video.</p>
+<h2>Step 1: Save the clip from the public post</h2>
+<ol>
+<li>Open the Threads post with the looping clip and copy its link (share icon, then copy link). The post needs to be public.</li>
+<li>Go to <a href="https://threadgrab.com/">ThreadGrab</a> and paste the link. ThreadGrab downloads videos and images from any public Threads post — free 3 times a day, no sign-up needed to start — so the loop comes down as the MP4 file Threads itself serves, with no watermark and no screen recording.</li>
+<li>Download the MP4 and rename it to something simple like <code>threads-clip.mp4</code> so the commands below work as written.</li>
+</ol>
+<p>If the post also contains photos or a carousel, you will see those files listed too; pick the video entry, which is the looping clip.</p>
+<h2>Step 2: Convert the MP4 to a true GIF</h2>
+<p>With <a href="https://ffmpeg.org/download.html">ffmpeg</a> installed (free on Windows, macOS, and Linux), one command makes a GIF at 15 frames per second and 480 pixels wide — a good balance for chat apps:</p>
+<pre><code>ffmpeg -i threads-clip.mp4 -vf "fps=15,scale=480:-1:flags=lanczos" threads-clip.gif</code></pre>
+<p>For cleaner colors, use the two-pass palette method in a single command. It builds a custom 256-color palette from your clip first, then applies it, which noticeably reduces banding:</p>
+<pre><code>ffmpeg -i threads-clip.mp4 -vf "fps=15,scale=480:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse" threads-clip.gif
+ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 threads-clip.gif</code></pre>
+<p>The <code>ffprobe</code> line prints the duration and file size so you can check the result before sending it. If the GIF is too large, lower the frame rate to <code>fps=10</code>, shrink the width to <code>scale=360:-1</code>, or trim the clip to the few seconds you actually need — GIF size grows with every frame, so shorter is dramatically smaller.</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>The download is an MP4, not a GIF.</strong> That is expected: the MP4 is the file Threads serves. Convert it with the commands above if you need a .gif.</li>
+<li><strong>The GIF looks grainy or banded.</strong> Use the palette command, and avoid converting a clip that was already low resolution.</li>
+<li><strong>The post will not load.</strong> Private accounts and deleted posts cannot be downloaded. Only public posts work, and you should only reuse clips you have the rights to.</li>
+<li><strong>The GIF is huge.</strong> Reduce fps and width first; a 480px, 15fps GIF of a few seconds is usually a few megabytes at most.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>Why does my Threads GIF download as an MP4?</h3>
+<p>Because Threads typically stores and serves those looping clips as MP4 video rather than real GIF files. The "GIF" label comes from the picker; the file underneath is video, which is smaller and sharper.</p>
+<h3>Can I download a GIF from a private Threads account?</h3>
+<p>No. Download tools can only reach public posts. For private accounts you follow, ask the owner for the file, or save the post inside Threads to find it again later.</p>
+<h3>Is it free to save a Threads clip?</h3>
+<p>Yes. ThreadGrab lets you download from public posts free 3 times a day with no sign-up to start, and ffmpeg is free and open source, so the whole flow costs nothing.</p>
+<h3>How do I make the GIF smaller?</h3>
+<p>Lower the frame rate (fps=10), reduce the width (scale=360:-1), and trim the duration. Those three knobs control nearly all of a GIF's file size.</p>
+<h2>Conclusion</h2>
+<p>Saving a GIF from Threads is really saving a short MP4 and, when necessary, converting it. Keep the MP4 for watching and archiving — it is the better file — and produce a .gif only for places that demand an animated image. With the post link, one download, and one ffmpeg command, the whole job takes under a minute.</p>
+<div class="related"><h3>Related guides</h3><ul>
+<li><a href="/blog/how-to-download-threads-videos-2026">How to Download Threads Videos: 4 Ways to Save Them in 2026</a></li>
+<li><a href="/blog/how-to-download-threads-photos-2026">How to Download Threads Photos in Full Size (2026)</a></li>
+<li><a href="/blog/how-to-download-threads-audio-2026">How to Download Threads Audio as MP3 (2026)</a></li>
+</ul></div>
+<div class="cta">
+  <h3>Try ThreadGrab</h3>
+  <p style="margin-bottom: 8px;">Need the clip file before you can make your GIF? ThreadGrab downloads videos and images from any public Threads post — free 3 times a day, no sign-up needed to start, and it runs right in your browser. Copy the post link, paste it, save the MP4, then convert it with the ffmpeg commands above.</p>
+  <a href="https://threadgrab.com/" class="cta-btn">Try ThreadGrab &rarr;</a>
+</div>
+  </main>
+  <footer>
+    © 2026 ThreadGrab · <a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/#faq">FAQ</a> · <a href="/contact">Contact</a><br>Not affiliated with Meta or Threads.
+  </footer>
+</body>
+</html>
